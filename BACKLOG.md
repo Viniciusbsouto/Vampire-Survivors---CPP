@@ -42,7 +42,7 @@ Este arquivo é a fonte principal das tarefas. A [Fase 02](#fase-02) está organ
 - **Identificador:** 02.
 - **Objetivo:** Avaliar e selecionar as tecnologias necessárias para desenvolver e executar o jogo.
 - **Dependências:** [Fase 01](#fase-01).
-- **Status:** ⚪ PENDENTE.
+- **Status:** 🔵 EM ANDAMENTO.
 - **Critérios de conclusão:** Tarefas 02.01 a 02.09 concluídas, com escolhas técnicas registradas e revisadas quanto à compatibilidade mútua, aos requisitos e ao ambiente Windows.
 
 Executar as tarefas abaixo na ordem indicada, uma por vez e mediante autorização. As dependências de cada tarefa indicam os insumos técnicos que ela precisa consultar. As escolhas desta fase serão documentadas. A configuração do ambiente fica para a [Fase 06](#fase-06).
@@ -55,9 +55,12 @@ Executar as tarefas abaixo na ordem indicada, uma por vez e mediante autorizaç�
 - **Decisões relacionadas** — [DP-01](docs/DECISOES_PENDENTES.md#dp-01).
 - **Critérios de aceite** — Alternativas comparadas pelos mesmos critérios, edição escolhida com justificativa e restrições registradas para orientar a escolha do compilador. Identificar os recursos previstos pertinentes à entrega acadêmica.
 - **Responsáveis** — Desenvolvimento: A definir · Revisão técnica: A definir · Validação funcional: A definir.
-- **Data de início** — A definir.
-- **Evidências de validação e referência Git** — A registrar.
-- **Estado** — ⚪ PENDENTE.
+- **Data de início** — 2026-12-26.
+- **Entrega técnica** — Concluída. C++20 selecionado tecnicamente, com matriz, fontes, restrições e exemplos acadêmicos documentados. [Tecnologias](docs/TECNOLOGIAS.md#padrão-de-c)
+- **Evidências de validação** — Conferência documental dos critérios de aceite, dos links internos, da codificação, dos indicadores e do escopo do diff. Validação prática de compilação prevista para a Fase 06.
+- **Revisão e validação humanas** — Pendentes.
+- **Referência Git** — Branch `docs/02.01-padrao-cpp`, commit com a mensagem `docs: define padrão de C++ para o projeto`.
+- **Estado** — 🟠 AGUARDANDO REVISÃO.
 
 ### 02.02 — Definição do compilador
 

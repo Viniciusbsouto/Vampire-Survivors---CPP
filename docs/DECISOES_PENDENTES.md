@@ -2,7 +2,7 @@
 
 [Início](../README.md) · [Requisitos](REQUISITOS.md) · [Análise](ANALISE_REQUISITOS.md)
 
-O registro reúne escolhas do grupo e pontos cuja interpretação precisa ser confirmada com o professor. **RESOLVIDA** indica uma escolha de design adotada. **PROVISÓRIA** indica uma escolha usada no planejamento com parâmetros ou efeitos a validar experimentalmente. **PENDENTE** indica uma decisão sem escolha registrada. A Fase 01 documentou 9 escolhas resolvidas e 5 provisórias. As outras 12 decisões continuam pendentes.
+O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser confirmada com o professor. **RESOLVIDA** indica que a escolha foi registrada. Quando houver revisão humana pendente, ela é indicada junto à decisão. **PROVISÓRIA** indica uma escolha usada no planejamento com parâmetros ou efeitos a validar experimentalmente. **PENDENTE** indica uma decisão sem escolha registrada. [Contagens e revisão de tarefas](../STATUS.md#indicadores-de-progresso)
 
 | Tema | Decisões |
 | --- | --- |
@@ -19,12 +19,15 @@ O registro reúne escolhas do grupo e pontos cuja interpretação precisa ser co
 **Padrão de C++**
 
 - **Questão** — Qual edição adotar no Windows?
-- **Contexto** — O jogo é em C++ e o relatório deve explicar os recursos do padrão adotado. A versão fica em aberto.
-- **Alternativas e trade-offs** — C++17 amplia a compatibilidade, com menos recursos recentes. C++20 permite recursos adicionais, mas exige verificar compiladores e dependências. C++23 amplia as opções, com maior esforço de validação do ambiente.
-- **Impacto** — Afeta compilação, exemplos do relatório e portabilidade.
-- **Recomendação preliminar** — Comparar C++17 e C++20 usando os requisitos reais e a instalação disponível para avaliação.
-- **Requisitos relacionados** — [DA-01](REQUISITOS.md#da-01).
-- **Status** — PENDENTE.
+- **Contexto** — O jogo é em C++ para Windows e o relatório deve explicar os recursos da edição usada. A equipe possui três ambientes de desenvolvimento a confirmar.
+- **Escolha técnica** — C++20.
+- **Justificativa** — Oferece `std::span` para sequências contíguas sem transferência de posse, concepts para contratos genéricos e ranges para consultas simples, com suporte documentado nos principais compiladores por recurso. Mantém os recursos básicos suficientes para o jogo e para a defesa acadêmica. [Comparação e fontes](TECNOLOGIAS.md#padrão-de-c)
+- **Alternativas descartadas** — C++17 tem maior margem para ferramentas antigas, com perda das vistas e restrições padronizadas de C++20. C++23 acrescenta recursos sem uso necessário neste escopo e eleva o risco de diferenças de suporte.
+- **Impacto** — A escolha do compilador deverá conferir o suporte aos recursos usados nas máquinas da equipe e no ambiente de apresentação. Bibliotecas e binários serão conferidos nas tarefas respectivas. Reavaliar se um ambiente necessário não puder atender ao padrão adotado.
+- **Requisitos relacionados** — [DA-01](REQUISITOS.md#da-01), [RNF02](REQUISITOS.md#rnf02) e [RNF06](REQUISITOS.md#rnf06).
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Aprovação humana** — Revisão técnica e validação funcional pendentes. [Tarefa 02.01](../BACKLOG.md#0201--definição-do-padrão-de-c)
 
 ### DP-02
 
