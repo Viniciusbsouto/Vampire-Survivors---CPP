@@ -105,11 +105,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Como estruturar as responsabilidades do jogo?
 - **Contexto** — Modularidade é obrigatória. O professor cita MVC como exemplo.
-- **Alternativas e trade-offs** — MVC oferece uma separação conhecida e exige adaptar o laço do jogo. Módulos por sistema com estado explícito favorecem a ordem da simulação e exigem contratos claros. Uma organização por entidades e componentes pode facilitar composições e acrescentar complexidade inicial.
-- **Impacto** — Afeta manutenção, reprodução de eventos e isolamento de testes.
-- **Recomendação preliminar** — Comparar com base em dois fluxos concretos, derrota de inimigo até a subida de nível e resultado até o ranking.
+- **Escolha técnica** — Executável único modular, com coordenação em `application`, simulação determinística em `gameplay` e adaptadores independentes para apresentação, áudio e persistência.
+- **Alternativas e efeitos** — MVC oferece uma separação conhecida. A divisão por módulos explicita o ciclo de simulação e as fronteiras de teste. Um ECS acrescentaria armazenamento e consultas próprios antes de medir a necessidade. [Escolha arquitetural](ARQUITETURA.md#1-escolha-arquitetural)
+- **Impacto** — As fronteiras usam comandos, resultados e fatos explícitos. A aplicação coordena a passagem de eliminação a evolução e de resultado a ranking. `gameplay` pode ser exercitado sem dependências de plataforma.
 - **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02), [RF03](REQUISITOS.md#rf03), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão e validação humanas** — Pendentes. As fronteiras serão verificadas com código e build quando a base técnica existir.
 
 ### DP-08
 
@@ -117,12 +119,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Quais níveis de teste adotar e qual a expectativa de avaliação de RNF03?
 - **Contexto** — O título de RNF03 indica boa prática opcional e o corpo usa ‘deverá’.
-- **Alternativas e trade-offs** — Roteiros manuais tornam a demonstração visível, com maior custo de repetição. Testes unitários cobrem fórmulas e temporizadores com baixo custo por execução. Testes de integração e carga cobrem persistência e hordas, com maior preparação.
-- **Impacto** — Afeta evidência de aceite e detecção de regressões.
-- **Ferramenta selecionada** — CTest do pacote CMake UCRT64 como executor dos testes previstos. A escolha é documental. Cobertura, níveis de teste, framework adicional e expectativa de RNF03 continuam a definir. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
-- **Recomendação preliminar** — Confirmar RNF03 e considerar testes unitários para regras críticas, integração do ranking e roteiro manual para os fluxos gráficos.
+- **Escolha técnica** — CTest como executor para testes unitários, integração, regressão, simulações determinísticas e desempenho. Usar validação manual para interface e áudio. Iniciar com executáveis pequenos e decidir sobre framework adicional a partir das necessidades da suíte. [Estratégia de testes](ARQUITETURA.md#7-estratégia-de-testes)
+- **Alternativas e efeitos** — Validação manual isolada é mais difícil de repetir para regras de negócio. Um framework desde o início facilitaria fixtures e diagnósticos, com custo de integração. O arranjo escolhido permite começar com verificação isolada de regras, ranking e transições.
+- **Impacto** — A estratégia interna inclui testes unitários das regras principais. A classificação e a ambiguidade acadêmicas de RNF03 continuam registradas. O cenário e as metas de desempenho seguem em DP-24.
 - **Requisitos relacionados** — [RNF03](REQUISITOS.md#rnf03), [RNF06](REQUISITOS.md#rnf06), [RNF01](REQUISITOS.md#rnf01).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão e validação humanas** — Pendentes. O executor está selecionado e as suítes e evidências práticas serão criadas nas fases aplicáveis.
 
 ### DP-09
 
@@ -130,11 +133,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Como organizar fontes, testes, recursos e arquivos de distribuição quando existirem?
 - **Contexto** — A estrutura atual cobre a documentação da Fase 00.
-- **Alternativas e trade-offs** — Pastas pela função do arquivo facilitam localização inicial, com maior dispersão de mudanças em um sistema. Organização por sistema aproxima arquivos relacionados e exige convenção para recursos e código compartilhados.
-- **Impacto** — Afeta descoberta de arquivos, compilação, testes e revisão.
-- **Recomendação preliminar** — Definir a organização junto com os limites de responsabilidade e o fluxo de compilação.
+- **Escolha técnica** — Fontes por módulo em `src/`, cabeçalhos públicos junto aos módulos, recursos estáticos em `assets/`, testes por nível em `tests/` e documentação em `docs/`.
+- **Alternativas e efeitos** — Separar todos os arquivos por extensão dispersaria mudanças de um mesmo sistema. A organização por módulo concentra revisão e ownership. [Diretórios e colaboração](ARQUITETURA.md#6-diretórios-e-colaboração)
+- **Impacto** — A estrutura orienta a inicialização técnica e a divisão de trabalho. Builds e dados de execução ficam fora das fontes versionadas. O empacotamento permanece em DP-20.
 - **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão e validação humanas** — Pendentes. Os diretórios propostos serão criados conforme necessário na inicialização e no desenvolvimento.
 
 ### DP-10
 

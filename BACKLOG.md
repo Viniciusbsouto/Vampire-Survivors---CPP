@@ -134,8 +134,15 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Identificador:** 03.
 - **Objetivo:** Definir a organização do sistema, suas responsabilidades e os padrões de desenvolvimento.
 - **Dependências:** [Fase 02](#fase-02).
-- **Status:** ⚪ PENDENTE.
+- **Status:** 🟠 AGUARDANDO REVISÃO.
 - **Critérios de conclusão:** Arquitetura, responsabilidades, dependências e padrões registrados e revisados à luz das decisões técnicas e dos requisitos.
+- **Insumo técnico:** A stack documentada da Fase 02 foi usada na elaboração autorizada da arquitetura. As revisões e validações humanas de 02.01 e 02.02 continuam pendentes.
+- **Decisões relacionadas:** [DP-07](docs/DECISOES_PENDENTES.md#dp-07), [DP-08](docs/DECISOES_PENDENTES.md#dp-08) e [DP-09](docs/DECISOES_PENDENTES.md#dp-09).
+- **Responsáveis:** Desenvolvimento a definir, revisão técnica a definir e validação funcional a definir.
+- **Data de início:** 2026-12-26.
+- **Entrega técnica:** Concluída no plano documental. [Arquitetura](docs/ARQUITETURA.md) com módulos, dependências, ordem da simulação, divisão sugerida, testes e rastreabilidade acadêmica.
+- **Validação:** Cobertura dos requisitos, fluxo do Game Design, grafo de dependências, links internos e indicadores conferidos documentalmente. Revisão técnica e validação humanas pendentes.
+- **Referência Git:** Branch `docs/03-arquitetura-projeto`.
 
 ## Fase 04
 
