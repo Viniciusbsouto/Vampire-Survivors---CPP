@@ -153,8 +153,13 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Identificador:** 04.
 - **Objetivo:** Aprofundar as instruções de trabalho com as decisões e convenções documentadas, identificando as que ainda aguardam revisão ou validação.
 - **Dependência técnica:** Arquitetura da [Fase 03](#fase-03) tecnicamente concluída e consultável em uma revisão de referência. Os registros de revisão humana e validação funcional da arquitetura seguem independentes da preparação documental.
-- **Status:** ⚪ PENDENTE.
+- **Status:** 🟠 AGUARDANDO REVISÃO.
 - **Critérios de conclusão:** Regras, convenções e procedimentos de validação consolidados e coerentes com a documentação do projeto.
+- **Base Git:** `docs/04-agents-definitivo` depende de `docs/ajuste-fluxo-revisao` no commit `979701446c16693ed9aacc45ddfda0d906f5fd0d`. A base inclui a arquitetura integrada pelo PR #3 em `a3b17db` e o ajuste de revisão, ainda fora de `origin/main`.
+- **Responsáveis:** Desenvolvimento a definir, revisão técnica a definir e validação funcional a definir.
+- **Data de início:** 2026-12-26.
+- **Entrega técnica:** [AGENTS.md](AGENTS.md) consolidado com leitura contextual, reserva de tarefas, fluxo de revisão, controles de qualidade, comandos em linguagem natural e recuperação de sessão.
+- **Validação:** Dez cenários conceituais e consistência documental conferidos. Revisão humana, validação funcional e integração na `main` pendentes.
 
 ## Fase 05
 
