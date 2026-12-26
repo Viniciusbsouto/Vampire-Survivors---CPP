@@ -1,0 +1,327 @@
+# Decisões pendentes
+
+[Início](../README.md) · [Requisitos](REQUISITOS.md) · [Análise](ANALISE_REQUISITOS.md)
+
+O registro cobre decisões do grupo e pontos cuja interpretação precisa ser confirmada com o professor. As recomendações são preliminares e cada decisão permanece com status **PENDENTE**.
+
+| Tema | Decisões |
+| --- | --- |
+| Ambiente, bibliotecas e distribuição | [DP-01](#dp-01) a [DP-06](#dp-06), [DP-20](#dp-20) |
+| Arquitetura, testes e organização | [DP-07](#dp-07) a [DP-09](#dp-09), [DP-24](#dp-24) |
+| Apresentação, controle e conteúdo | [DP-10](#dp-10) a [DP-15](#dp-15), [DP-25](#dp-25) |
+| Jogabilidade, progressão e adicionais | [DP-16](#dp-16) a [DP-19](#dp-19), [DP-21](#dp-21) a [DP-23](#dp-23) |
+| Entrega acadêmica | [DP-26](#dp-26) |
+
+## Registro
+
+### DP-01
+
+**Padrão de C++**
+
+- **Questão** — Qual edição adotar no Windows?
+- **Contexto** — O jogo é em C++ e o relatório deve explicar os recursos do padrão adotado. A versão fica em aberto.
+- **Alternativas e trade-offs** — C++17 amplia a compatibilidade, com menos recursos recentes. C++20 permite recursos adicionais, mas exige verificar compiladores e dependências. C++23 amplia as opções, com maior esforço de validação do ambiente.
+- **Impacto** — Afeta compilação, exemplos do relatório e portabilidade.
+- **Recomendação preliminar** — Comparar C++17 e C++20 usando os requisitos reais e a instalação disponível para avaliação.
+- **Requisitos relacionados** — [DA-01](REQUISITOS.md#da-01).
+- **Status** — PENDENTE.
+
+### DP-02
+
+**Biblioteca gráfica**
+
+- **Questão** — Qual biblioteca atende janela, entrada e desenho de muitas entidades?
+- **Contexto** — O menu é gráfico e as hordas precisam manter atualização adequada.
+- **Alternativas e trade-offs** — Biblioteca multimídia integrada reduz a quantidade de ferramentas, mas concentra a integração em um fornecedor. Biblioteca gráfica mais especializada permite escolher outras camadas e aumenta o trabalho de composição.
+- **Impacto** — Afeta ferramentas de compilação, controles, apresentação e desempenho.
+- **Recomendação preliminar** — Comparar as opções pela implantação no Windows, pela licença e pelo custo de desenhar hordas.
+- **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-03
+
+**Biblioteca de áudio**
+
+- **Questão** — Usar o áudio da biblioteca gráfica ou uma biblioteca dedicada?
+- **Contexto** — O jogo deve fornecer feedback sonoro nos eventos importantes.
+- **Alternativas e trade-offs** — Áudio integrado reduz dependências e pode limitar o controle de canais. Biblioteca dedicada amplia o controle e acrescenta esforço de configuração e distribuição.
+- **Impacto** — Afeta formatos de recursos, mixagem e reprodução simultânea de efeitos.
+- **Recomendação preliminar** — Comparar o disparo de sons curtos e a capacidade de limitar sobreposição durante ondas.
+- **Requisitos relacionados** — [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-04
+
+**Sistema de compilação**
+
+- **Questão** — Como reproduzir a compilação em diferentes máquinas Windows?
+- **Contexto** — O ambiente de desenvolvimento previsto é Windows com PowerShell.
+- **Alternativas e trade-offs** — Projeto dedicado à IDE facilita o fluxo local, com maior dependência da IDE. Um gerador de projetos como CMake pode atender a mais de um ambiente, com custo inicial de configuração.
+- **Impacto** — Afeta execução de testes, documentação do ambiente e pacote final.
+- **Recomendação preliminar** — Escolher depois de alinhar o compilador, as bibliotecas candidatas e o ambiente de avaliação.
+- **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02), [DA-01](REQUISITOS.md#da-01).
+- **Status** — PENDENTE.
+
+### DP-05
+
+**Gerenciamento de dependências**
+
+- **Questão** — Como obter e versionar bibliotecas e runtimes?
+- **Contexto** — A interface, o áudio e o banco terão dependências a serem reproduzidas em outra máquina.
+- **Alternativas e trade-offs** — Gerenciador com manifesto favorece versões reproduzíveis e acrescenta uma ferramenta. Distribuição manual oferece controle direto e eleva o custo de atualização. Dependências trazidas pelo fluxo de compilação simplificam a entrada e podem exigir rede durante a preparação.
+- **Impacto** — Afeta reprodutibilidade e preparação da demonstração.
+- **Recomendação preliminar** — Comparar versões fixadas, compatibilidade de licenças e facilidade de preparar uma compilação limpa.
+- **Requisitos relacionados** — [RNF01](REQUISITOS.md#rnf01), [RNF05](REQUISITOS.md#rnf05).
+- **Status** — PENDENTE.
+
+### DP-06
+
+**Banco de dados relacional**
+
+- **Questão** — Qual banco e quais dados do ranking armazenar?
+- **Contexto** — O enunciado cita SQLite, MySQL e PostgreSQL. A classificação do ranking deve sobreviver a reinícios.
+- **Alternativas e trade-offs** — SQLite permite banco local sem serviço separado e limita cenários de uso compartilhado. MySQL ou PostgreSQL oferecem uma opção centralizada e acrescentam serviço, configuração e dependências. O conjunto mínimo pode ser nome e pontuação com campos necessários ao desempate. Métricas extras facilitam conferência e aumentam o esquema.
+- **Impacto** — Afeta integridade, consulta, configuração de demonstração e local dos dados.
+- **Recomendação preliminar** — Comparar primeiro a opção embarcada para uma demonstração local. Decidir o esquema junto da fórmula e do desempate.
+- **Requisitos relacionados** — [RF32](REQUISITOS.md#rf32), [RF33](REQUISITOS.md#rf33), [RF34](REQUISITOS.md#rf34), [RNF01](REQUISITOS.md#rnf01).
+- **Status** — PENDENTE.
+
+### DP-07
+
+**Arquitetura**
+
+- **Questão** — Como estruturar as responsabilidades do jogo?
+- **Contexto** — Modularidade é obrigatória. O professor cita MVC como exemplo.
+- **Alternativas e trade-offs** — MVC oferece uma separação conhecida e exige adaptar o laço do jogo. Módulos por sistema com estado explícito favorecem a ordem da simulação e exigem contratos claros. Uma organização por entidades e componentes pode facilitar composições e acrescentar complexidade inicial.
+- **Impacto** — Afeta manutenção, reprodução de eventos e isolamento de testes.
+- **Recomendação preliminar** — Comparar com base em dois fluxos concretos, derrota de inimigo até a subida de nível e resultado até o ranking.
+- **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02), [RF03](REQUISITOS.md#rf03), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-08
+
+**Estratégia de testes**
+
+- **Questão** — Quais níveis de teste adotar e qual a expectativa de avaliação de RNF03?
+- **Contexto** — O título de RNF03 indica boa prática opcional e o corpo usa ‘deverá’.
+- **Alternativas e trade-offs** — Roteiros manuais tornam a demonstração visível, com maior custo de repetição. Testes unitários cobrem fórmulas e temporizadores com baixo custo por execução. Testes de integração e carga cobrem persistência e hordas, com maior preparação.
+- **Impacto** — Afeta evidência de aceite e detecção de regressões.
+- **Recomendação preliminar** — Confirmar RNF03 e considerar testes unitários para regras críticas, integração do ranking e roteiro manual para os fluxos gráficos.
+- **Requisitos relacionados** — [RNF03](REQUISITOS.md#rnf03), [RNF06](REQUISITOS.md#rnf06), [RNF01](REQUISITOS.md#rnf01).
+- **Status** — PENDENTE.
+
+### DP-09
+
+**Estrutura de diretórios**
+
+- **Questão** — Como organizar fontes, testes, recursos e arquivos de distribuição quando existirem?
+- **Contexto** — A estrutura atual cobre a documentação da Fase 00.
+- **Alternativas e trade-offs** — Pastas pela função do arquivo facilitam localização inicial, com maior dispersão de mudanças em um sistema. Organização por sistema aproxima arquivos relacionados e exige convenção para recursos e código compartilhados.
+- **Impacto** — Afeta descoberta de arquivos, compilação, testes e revisão.
+- **Recomendação preliminar** — Definir a organização junto com os limites de responsabilidade e o fluxo de compilação.
+- **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02).
+- **Status** — PENDENTE.
+
+### DP-10
+
+**Estilo visual**
+
+- **Questão** — Qual direção artística gótica e qual técnica visual adotar?
+- **Contexto** — A direção temática inclui vampiros, monstros, hordas e sobrevivência.
+- **Alternativas e trade-offs** — Pixel art original facilita uma estética consistente com um conjunto contido de recursos, mas exige leitura de escala. Ilustração 2D com sprites maiores favorece detalhes e amplia o custo de animação e de legibilidade sob carga.
+- **Impacto** — Afeta criação de recursos, reconhecimento de personagens e contraste entre ataques e hordas.
+- **Recomendação preliminar** — Comparar silhuetas e contraste de cenário, ameaças e itens em uma tela com muitos elementos.
+- **Requisitos relacionados** — [RF02](REQUISITOS.md#rf02), [RF22-A](REQUISITOS.md#rf22-a), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-11
+
+**Resolução e janela**
+
+- **Questão** — Qual resolução de referência, proporção e política de redimensionamento usar?
+- **Contexto** — O material não define resolução nem modo de exibição.
+- **Alternativas e trade-offs** — Área lógica fixa com escala simplifica composição, mas pode gerar barras. Interface adaptável usa melhor janelas diferentes e exige testes de posicionamento. Tela cheia pode facilitar a demonstração e acrescenta casos de foco e troca de modo.
+- **Impacto** — Afeta legibilidade, controles por mouse e medição de desempenho.
+- **Recomendação preliminar** — Acordar uma resolução de referência para a avaliação após identificar o ambiente de demonstração.
+- **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-12
+
+**Controles**
+
+- **Questão** — Qual dispositivo, mapeamento e regra de orientação usar?
+- **Contexto** — RF04 permite teclado ou mouse. RF07 exige direcionamento automático das armas.
+- **Alternativas e trade-offs** — Teclado permite movimentação direta, com tratamento de diagonais e foco de janela. Mouse permite movimento para um ponto, com necessidade de converter coordenadas e tratar interação com a interface. Suportar ambos amplia o acesso e os casos de teste.
+- **Impacto** — Afeta movimento, direção do personagem e instruções.
+- **Recomendação preliminar** — Escolher pelo comportamento desejado de movimento e validar a direção das armas quando o personagem estiver parado.
+- **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RF07](REQUISITOS.md#rf07).
+- **Status** — PENDENTE.
+
+### DP-13
+
+**Personagens**
+
+- **Questão** — Quais perfis e atributos iniciais adotar para os personagens góticos originais?
+- **Contexto** — RF02 exige no mínimo dois perfis com atributos e passivas próprios. RF16 e RF17 ilustram HP, regeneração e arma inicial.
+- **Alternativas e trade-offs** — Perfis distintos por atributos e arma inicial são fáceis de demonstrar e ainda exigem passivas próprias. Passivas acionadas por eventos acrescentam identidade e aumentam o custo de balanceamento. Valores de regeneração diferentes permitem contraste e precisam de teste temporal.
+- **Impacto** — Afeta seleção, cura, armas iniciais e progressão.
+- **Recomendação preliminar** — Preservar HP, regeneração e arma inicial como campos dos perfis até confirmar a abrangência dos exemplos.
+- **Requisitos relacionados** — [RF02](REQUISITOS.md#rf02), [RF16](REQUISITOS.md#rf16), [RF17](REQUISITOS.md#rf17), [RF39](REQUISITOS.md#rf39).
+- **Status** — PENDENTE.
+
+### DP-14
+
+**Armas e equipamento**
+
+- **Questão** — Quais armas, alvos, aprimoramentos e regras de espaços equipados usar?
+- **Contexto** — Catálogo com pelo menos quatro armas e máximo inicial de duas equipadas.
+- **Alternativas e trade-offs** — Armas de área e projéteis com políticas de alvo próprias ampliam a variedade, com mais colisões e casos de teste. Manter duas armas durante toda a partida reduz casos de inventário. Capacidade que cresce ou troca de armas oferece mais escolhas e exige regras para espaços preenchidos e compatibilidade de itens.
+- **Impacto** — Afeta combate, desempenho, evolução e recompensa de baús.
+- **Recomendação preliminar** — Descrever alvo, comportamento sem alvo e cooldown de cada arma candidata e confirmar se a capacidade pode crescer.
+- **Requisitos relacionados** — [RF06](REQUISITOS.md#rf06), [RF07](REQUISITOS.md#rf07), [RF14](REQUISITOS.md#rf14), [RF15](REQUISITOS.md#rf15), [RF18](REQUISITOS.md#rf18), [RF19](REQUISITOS.md#rf19), [RF20](REQUISITOS.md#rf20).
+- **Status** — PENDENTE.
+
+### DP-15
+
+**Inimigos e chefe**
+
+- **Questão** — O que entra no mínimo de três inimigos e quais perfis e condições de surgimento adotar?
+- **Contexto** — RF22-A exige pelo menos três inimigos e RF22-B exige pelo menos um chefe distinto.
+- **Alternativas e trade-offs** — Três comuns mais chefe demonstram os dois mínimos separadamente e têm maior custo de conteúdo. Incluir o chefe entre os três reduz o esforço e depende de confirmação. Contar inimigos especiais no mínimo comum tem impacto semelhante e depende do entendimento docente.
+- **Impacto** — Afeta conteúdo, XP, dificuldade, onda inicial e aceite.
+- **Recomendação preliminar** — Confirmar a contagem e levantar atributos, recompensas e regras de surgimento para cada perfil.
+- **Requisitos relacionados** — [RF05](REQUISITOS.md#rf05), [RF11](REQUISITOS.md#rf11), [RF22-A](REQUISITOS.md#rf22-a), [RF22-B](REQUISITOS.md#rf22-b), [RF36](REQUISITOS.md#rf36).
+- **Status** — PENDENTE.
+
+### DP-16
+
+**Progressão e tela de evolução**
+
+- **Questão** — Definir nível inicial, fórmula de XP, forma de ganho, excedente e escolha simultânea de níveis.
+- **Contexto** — RF11–RF14 definem ganho, acúmulo, fórmula e escolha durante pausa.
+- **Alternativas e trade-offs** — XP direto simplifica a contabilização e o teste. XP coletável cria decisão de movimento e exige itens ou coleta. XP cumulativo simplifica a consulta do total. Consumo com sobra facilita expressar o progresso do nível corrente. Sequenciar múltiplas escolhas torna cada ganho visível, com interrupções adicionais.
+- **Impacto** — Afeta ritmo, quantidade de escolhas, surgimento por nível e pontuação.
+- **Recomendação preliminar** — Documentar cenários no limiar, com XP excedente e com múltiplos níveis em um evento.
+- **Requisitos relacionados** — [RF11](REQUISITOS.md#rf11), [RF12](REQUISITOS.md#rf12), [RF13](REQUISITOS.md#rf13), [RF14](REQUISITOS.md#rf14), [RF05](REQUISITOS.md#rf05).
+- **Status** — PENDENTE.
+
+### DP-17
+
+**Vitória e fim de jogo**
+
+- **Questão** — Qual condição de vitória usar e como resolver morte, derrota de chefe e baú no mesmo instante?
+- **Contexto** — O aluno define a condição de vitória. Derrota por HP zero e baú após derrotar chefe são exigidos.
+- **Alternativas e trade-offs** — Vitória por tempo simplifica o gatilho e precisa deixar o encontro com o chefe verificável. Vitória por chefe cria um objetivo claro e pode concorrer com o fluxo do baú. Condição combinada dá controle sobre o encerramento e acrescenta estados.
+- **Impacto** — Afeta relógio, chefe, baús, resultado e critérios de teste.
+- **Recomendação preliminar** — Escolher uma condição com sequência de eventos demonstrável e regra explícita para resultados simultâneos.
+- **Requisitos relacionados** — [RF09](REQUISITOS.md#rf09), [RF22-B](REQUISITOS.md#rf22-b), [RF26](REQUISITOS.md#rf26), [RF30](REQUISITOS.md#rf30), [RF32](REQUISITOS.md#rf32).
+- **Status** — PENDENTE.
+
+### DP-18
+
+**Balanceamento e ondas**
+
+- **Questão** — Como escalar a ameaça e definir dano, intervalos, atributos e limites de cura?
+- **Contexto** — RF05 considera nível e regras de cada inimigo. RF28 permite escalar por tempo ou nível. RF29 requer intensidades diferentes ao longo do tempo.
+- **Alternativas e trade-offs** — Escalar por tempo dá ritmo previsível e exige ajuste para jogadores com pouco XP. Escalar por nível acompanha o poder e pode induzir picos. Combinar ambos oferece mais controle e aumenta a dificuldade de isolar causas em testes.
+- **Impacto** — Afeta viabilidade da curva XP–dificuldade, acesso ao chefe e custo de CPU.
+- **Recomendação preliminar** — Definir um conjunto inicial comparável e medir o começo da partida, as transições de onda e o encontro com o chefe.
+- **Requisitos relacionados** — [RF05](REQUISITOS.md#rf05), [RF08](REQUISITOS.md#rf08), [RF20](REQUISITOS.md#rf20), [RF27](REQUISITOS.md#rf27), [RF28](REQUISITOS.md#rf28), [RF29](REQUISITOS.md#rf29), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-19
+
+**Requisitos adicionais**
+
+- **Questão** — Quais pelo menos dois adicionais selecionar e como demonstrá-los?
+- **Contexto** — Há cinco opções, três delas com mínimo interno de dois. RF39 se sobrepõe a RF02.
+- **Alternativas e trade-offs** — RF35 e RF38 reaproveitam ondas e itens, mas exigem testes de aleatoriedade e objetos quebráveis. RF35 e RF36 concentram o trabalho em ondas e comportamentos, com risco maior de carga. RF37 amplia a progressão, com dependência do inventário. RF39 reaproveita os perfis e depende de esclarecer sua distinção de RF02.
+- **Impacto** — Afeta escopo e validabilidade dos requisitos adicionais.
+- **Recomendação preliminar** — Comparar após definir o fluxo básico de itens. A análise contém a avaliação individual de esforço.
+- **Requisitos relacionados** — [RF35](REQUISITOS.md#rf35), [RF36](REQUISITOS.md#rf36), [RF37](REQUISITOS.md#rf37), [RF38](REQUISITOS.md#rf38), [RF39](REQUISITOS.md#rf39).
+- **Status** — PENDENTE.
+
+### DP-20
+
+**Distribuição do executável**
+
+- **Questão** — Como entregar o jogo para execução em outra máquina Windows?
+- **Contexto** — O formato de entrega acadêmica e as condições da máquina de avaliação permanecem a confirmar.
+- **Alternativas e trade-offs** — Pacote portátil é fácil de compartilhar e precisa organizar executável, recursos e bibliotecas. Instalador automatiza a colocação de arquivos e acrescenta etapa de empacotamento. Ligação estática, quando viável, reduz DLLs externas e exige avaliar tamanho, licenças e compatibilidade.
+- **Impacto** — Afeta demonstração, permissões de escrita do banco e instruções de execução.
+- **Recomendação preliminar** — Confirmar o formato esperado e planejar um teste em Windows sem o ambiente de desenvolvimento.
+- **Requisitos relacionados** — [RNF01](REQUISITOS.md#rnf01), [RNF05](REQUISITOS.md#rnf05), [DA-01](REQUISITOS.md#da-01).
+- **Status** — PENDENTE.
+
+### DP-21
+
+**Relógio e pausas**
+
+- **Questão** — Quais relógios usar e quais sistemas avançam durante a escolha de evolução?
+- **Contexto** — RF14 interrompe a ação e RF30 registra a sobrevivência.
+- **Alternativas e trade-offs** — Usar tempo de simulação ativo favorece consistência com ondas, cooldown e pontuação. Usar tempo corrido de sessão é simples de medir e inclui tempo em menus de evolução. Separar medição interna e duração exibida atende mais cenários, com maior custo de explicação.
+- **Impacto** — Afeta RF09, tempo de sobrevivência, eventos simultâneos, cadência e comparabilidade de pontuações.
+- **Recomendação preliminar** — Avaliar excluir a pausa do relógio de combate e documentar como isso se reflete no ranking.
+- **Requisitos relacionados** — [RF06](REQUISITOS.md#rf06), [RF14](REQUISITOS.md#rf14), [RF20](REQUISITOS.md#rf20), [RF29](REQUISITOS.md#rf29), [RF30](REQUISITOS.md#rf30), [RF32](REQUISITOS.md#rf32).
+- **Status** — PENDENTE.
+
+### DP-22
+
+**Baús e cura**
+
+- **Questão** — Como o chefe concede baús, quais recompensas oferecem e de onde vem o item de cura?
+- **Contexto** — RF26 exige geração após derrotar chefe. RF19 menciona aprimoramento em baús ou na subida de nível. Os exemplos de raridades somam 95%.
+- **Alternativas e trade-offs** — Baú garantido com recompensa fixa minimiza regras e variação. Raridades com distribuição completa aumentam a variedade e pedem validação de probabilidades. Cura em item separado facilita demonstrar RF27. Cura por objetos do cenário pode reusar RF38 e depende da seleção desse adicional.
+- **Impacto** — Afeta combate, inventário, fim de partida e prova de aceite do baú.
+- **Recomendação preliminar** — Confirmar o alcance de RF19, definir a sequência após a derrota de um chefe e especificar o limite da cura.
+- **Requisitos relacionados** — [RF19](REQUISITOS.md#rf19), [RF22-B](REQUISITOS.md#rf22-b), [RF26](REQUISITOS.md#rf26), [RF27](REQUISITOS.md#rf27), [RF35](REQUISITOS.md#rf35), [RF38](REQUISITOS.md#rf38).
+- **Status** — PENDENTE.
+
+### DP-23
+
+**Pontuação, identificação e desempate**
+
+- **Questão** — Quais dados determinam o resultado e em que momento coletar o nome?
+- **Contexto** — RF32 e RF34 deixam a fórmula e o desempate ao grupo. RF33 exige vínculo da partida com o nome.
+- **Alternativas e trade-offs** — Pontuação por uma métrica é simples de entender e pode premiar um único estilo de jogo. Fórmula ponderada combina comportamentos e precisa de calibração. Solicitar o nome antes do início garante sua presença. Ao final, reduz a espera para jogar e exige regra para cancelamento. Empates podem usar tempo, nível ou ordem registrada, cada qual com efeitos distintos de classificação.
+- **Impacto** — Afeta validação da entrada, gravação relacional e transparência do ranking.
+- **Recomendação preliminar** — Planejar casos com empate, nomes repetidos ou vazios e apuração de resultado verificável.
+- **Requisitos relacionados** — [RF09](REQUISITOS.md#rf09), [RF32](REQUISITOS.md#rf32), [RF33](REQUISITOS.md#rf33), [RF34](REQUISITOS.md#rf34), [RNF01](REQUISITOS.md#rnf01).
+- **Status** — PENDENTE.
+
+### DP-24
+
+**Métrica de desempenho**
+
+- **Questão** — Qual cenário demonstra atualização adequada com hordas?
+- **Contexto** — O professor deixa sem valor numérico a taxa, o volume de inimigos e a referência de equipamento.
+- **Alternativas e trade-offs** — Medir FPS médio facilita comunicação, mas pode esconder travamentos breves. Tempos de quadro e percentis evidenciam oscilações e exigem instrumentação. Contagem de entidades por fase melhora a comparação e deve vir acompanhada de condições do teste.
+- **Impacto** — Afeta evidência de RNF06 e escolha de otimizações.
+- **Recomendação preliminar** — Acordar hardware, resolução, duração e carga. Registrar média e ocorrência de picos no cenário adotado.
+- **Requisitos relacionados** — [RF05](REQUISITOS.md#rf05), [RF29](REQUISITOS.md#rf29), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
+
+### DP-25
+
+**Mapa e interação com o cenário**
+
+- **Questão** — Qual extensão do mapa, tipo de limite e papel dos objetos no combate?
+- **Contexto** — RF03 requer criação do mapa no início. RF38 depende de elementos quebráveis se for selecionado.
+- **Alternativas e trade-offs** — Mapa fixo facilita demonstração, balanceamento e testes repetíveis. Variação controlada amplia rejogabilidade e exige revisar posição de surgimento e colisões. Obstáculos interativos favorecem drops, com custo adicional de estado e desenho.
+- **Impacto** — Afeta movimentação, escolha de alvos, surgimento e custo do adicional de drops.
+- **Recomendação preliminar** — Comparar a forma mais simples de mapa que sustente movimento, acesso a hordas e a condição de vitória prevista.
+- **Requisitos relacionados** — [RF03](REQUISITOS.md#rf03), [RF04](REQUISITOS.md#rf04), [RF05](REQUISITOS.md#rf05), [RF38](REQUISITOS.md#rf38).
+- **Status** — PENDENTE.
+
+### DP-26
+
+**Relatório acadêmico e condições de entrega**
+
+- **Questão** — Qual formato, prazo e forma de avaliação o professor espera?
+- **Contexto** — O DOCX dá o roteiro do relatório de C++. Os materiais localizados não detalham prazo, formato final, etapas posteriores ou máquina de demonstração.
+- **Alternativas e trade-offs** — Usar um roteiro de evidências desde o início reduz o custo de recuperar exemplos e lições, com manutenção documental contínua. Consolidar exemplos ao final permite selecionar casos maduros, com risco de perder decisões e dificuldades observadas.
+- **Impacto** — Afeta a preparação do relatório e a distribuição do jogo.
+- **Recomendação preliminar** — Confirmar as condições de avaliação e usar o roteiro de tópicos do DOCX para planejar a coleta futura de evidências.
+- **Requisitos relacionados** — [DA-01](REQUISITOS.md#da-01), [RNF03](REQUISITOS.md#rnf03), [RNF06](REQUISITOS.md#rnf06).
+- **Status** — PENDENTE.
