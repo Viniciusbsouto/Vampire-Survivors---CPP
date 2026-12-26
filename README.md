@@ -4,12 +4,15 @@ Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O ob
 
 ## Estado do projeto
 
-A **Fase 00** documenta as exigências do professor, propõe critérios de aceite e registra as questões das próximas fases. A aplicação ainda não foi implementada. Os requisitos e as decisões estão com status **PENDENTE**.
+O projeto está em preparação documental. O [STATUS.md](STATUS.md) é a referência principal para acompanhar o progresso, a fase atual e a próxima atividade.
 
 ## Documentação
 
 | Documento | Conteúdo |
 | --- | --- |
+| [Painel de progresso](STATUS.md) | Estado atual, indicadores, entregas recentes e ponto de retomada. |
+| [Backlog](BACKLOG.md) | Planejamento, dependências e critérios de conclusão das fases. |
+| [Instruções para agentes](AGENTS.md) | Regras de organização, validação e continuidade do trabalho. |
 | [Requisitos acadêmicos](docs/REQUISITOS.md) | Catálogo, fontes, exemplos, critérios de aceite e matriz de rastreabilidade. |
 | [Análise de requisitos](docs/ANALISE_REQUISITOS.md) | Escopo, relações entre sistemas, riscos, ambiguidades e comparação dos adicionais. |
 | [Decisões pendentes](docs/DECISOES_PENDENTES.md) | Alternativas, impactos e pontos a esclarecer antes das decisões de implementação. |

@@ -656,5 +656,5 @@ Cada linha liga a origem, o item e seu critério de aceite à área que fornece 
 | [RNF02](#rnf02) | PDF, p. 6 | Transversal | Inspeção de responsabilidades e módulos |
 | [RNF05](#rnf05) | PDF, p. 6 | Apresentação | Observação dos sinais visuais e sonoros |
 | [RNF06](#rnf06) | PDF, p. 6 | Transversal | Medição em cenário de carga |
-| [RNF03](#rnf03) | PDF, p. 6 | Relatório acadêmico | Execução de testes das regras centrais |
+| [RNF03](#rnf03) | PDF, p. 6 | Qualidade de código e testes | Execução de testes das regras centrais |
 | [DA-01](#da-01) | DOCX, Etapa 1 | Relatório acadêmico | Revisão do relatório de C++ pelo roteiro de tópicos e referências. |
