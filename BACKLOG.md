@@ -4,6 +4,8 @@ Este arquivo é a fonte principal das tarefas. A [Fase 02](#fase-02) reúne a ta
 
 **Estados** · ⚪ PENDENTE · 🔵 EM ANDAMENTO · 🟠 AGUARDANDO REVISÃO · 🟡 AGUARDANDO VALIDAÇÃO · 🔴 BLOQUEADO · 🟢 CONCLUÍDO
 
+Nas fases exclusivamente documentais, as dependências indicam os insumos técnicos necessários à preparação da próxima entrega autorizada. Uma entrega tecnicamente concluída e consultável pode fornecer esse insumo enquanto aguarda revisão humana e validação funcional. Registrar esses três marcos e a integração na `main` separadamente. Para insumos fora da `main`, usar uma branch dependente e registrar a revisão de origem. Os critérios de conclusão continuam valendo, e entregas de implementação exigem revisão técnica e validação funcional da equipe antes da integração definitiva. [Política de dependências](AGENTS.md#dependências-técnicas-e-revisões-humanas)
+
 ## Fase 00
 
 **Documentação e análise de requisitos**
@@ -149,8 +151,8 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 **Consolidação do AGENTS.md**
 
 - **Identificador:** 04.
-- **Objetivo:** Aprofundar as instruções de trabalho com as decisões e convenções aprovadas.
-- **Dependências:** [Fase 03](#fase-03).
+- **Objetivo:** Aprofundar as instruções de trabalho com as decisões e convenções documentadas, identificando as que ainda aguardam revisão ou validação.
+- **Dependência técnica:** Arquitetura da [Fase 03](#fase-03) tecnicamente concluída e consultável em uma revisão de referência. Os registros de revisão humana e validação funcional da arquitetura seguem independentes da preparação documental.
 - **Status:** ⚪ PENDENTE.
 - **Critérios de conclusão:** Regras, convenções e procedimentos de validação consolidados e coerentes com a documentação do projeto.
 

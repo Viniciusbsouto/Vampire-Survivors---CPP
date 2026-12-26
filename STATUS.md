@@ -11,7 +11,7 @@
 | Última atualização | 2026-12-26 |
 | Fase atual | [03 — Arquitetura e padrões](BACKLOG.md#fase-03) |
 | Situação geral | 🟠 AGUARDANDO REVISÃO — arquitetura documentada e revisões da Fase 02 pendentes |
-| Próxima ação | Revisar e validar as entregas [02.01](BACKLOG.md#0201--definição-do-padrão-de-c), [02.02](BACKLOG.md#0202--consolidação-das-tecnologias-do-projeto) e [03](BACKLOG.md#fase-03) |
+| Próxima ação | Preparar a [Fase 04](BACKLOG.md#fase-04) quando autorizada. Revisão humana e validação funcional de 02.01, 02.02 e 03 seguem pendentes. |
 
 ## Resumo executivo
 
@@ -79,21 +79,21 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 
 ## Acompanhamento das entregas
 
-| Entrega | Estado | Entrega técnica | Revisão e validação humanas |
-| --- | --- | --- | --- |
-| [02.01 — Definição do padrão de C++](BACKLOG.md#0201--definição-do-padrão-de-c) | 🟠 AGUARDANDO REVISÃO | Concluída · C++20 registrado em [DP-01](docs/DECISOES_PENDENTES.md#dp-01) | Pendentes. O [PR #1](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/1) foi integrado à `main` e não tem revisão registrada. |
-| [02.02 — Consolidação das tecnologias do projeto](BACKLOG.md#0202--consolidação-das-tecnologias-do-projeto) | 🟠 AGUARDANDO REVISÃO | Concluída · Stack e estratégia de ambiente documentadas | Pendentes. O [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2) foi integrado à `main` e não tem revisão registrada. |
-| [03 — Arquitetura e padrões](BACKLOG.md#fase-03) | 🟠 AGUARDANDO REVISÃO | Concluída · Módulos, contratos, diretórios e testes documentados | Pendentes. Responsáveis a definir no backlog. |
+| Entrega | Estado | Conclusão técnica | Revisão humana | Validação funcional | Integração na `main` |
+| --- | --- | --- | --- | --- | --- |
+| [02.01 — Definição do padrão de C++](BACKLOG.md#0201--definição-do-padrão-de-c) | 🟠 AGUARDANDO REVISÃO | Concluída · C++20 registrado em [DP-01](docs/DECISOES_PENDENTES.md#dp-01) | Pendente | Pendente | [PR #1](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/1) integrado |
+| [02.02 — Consolidação das tecnologias do projeto](BACKLOG.md#0202--consolidação-das-tecnologias-do-projeto) | 🟠 AGUARDANDO REVISÃO | Concluída · Stack e estratégia de ambiente documentadas | Pendente | Pendente | [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2) integrado |
+| [03 — Arquitetura e padrões](BACKLOG.md#fase-03) | 🟠 AGUARDANDO REVISÃO | Concluída · Módulos, contratos, diretórios e testes documentados | Pendente | Pendente | [PR #3](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/3) integrado em `a3b17db` |
 
 ## Últimas alterações
 
 | Data | Etapa | Entrega | Resultado da validação |
 | --- | --- | --- | --- |
+| 2026-12-26 | Ajuste de fluxo | Dependências técnicas e revisões humanas separadas no planejamento documental. | Política, estados e base da arquitetura conferidos. |
 | 2026-12-26 | 03 | Arquitetura modular, estrutura de diretórios e estratégia de testes e colaboração. | Grafo de dependências, cobertura, links e indicadores conferidos documentalmente. Revisão e validação humanas pendentes. |
 | 2026-12-26 | 02.02 | Consolidação das tecnologias, inventário local e plano de preparação do ambiente. | Compatibilidade esperada, fontes, critérios e indicadores conferidos documentalmente. Validação prática prevista para a Fase 06. |
 | 2026-12-26 | 02.01 | Comparação das edições de C++ e escolha técnica de C++20. | Critérios e escopo conferidos documentalmente. Revisão técnica e validação funcional humanas pendentes. |
 | 2026-12-26 | Organização da equipe | Fluxo de trabalho para três integrantes e nove tarefas planejadas para a Fase 02. | Links, identificadores, dependências, estados e escopo conferidos documentalmente. |
-| 2026-12-26 | 01 | Game Design de Vigília do Ossário, rastreabilidade e decisões de gameplay. | Cobertura, links, transições, fórmulas e exemplos verificados. |
 
 Entregas anteriores permanecem no histórico do Git.
 
@@ -106,7 +106,7 @@ Entregas anteriores permanecem no histórico do Git.
 
 ## Continuidade do desenvolvimento
 
-1. **Ponto de retomada.** Revisar e validar as entregas [02.01](BACKLOG.md#0201--definição-do-padrão-de-c), [02.02](BACKLOG.md#0202--consolidação-das-tecnologias-do-projeto) e [03](BACKLOG.md#fase-03) com a equipe. A [Fase 04](BACKLOG.md#fase-04) permanece pendente, condicionada à conclusão da Fase 03 e à autorização para iniciá-la.
+1. **Ponto de retomada.** A [Fase 04](BACKLOG.md#fase-04) permanece pendente de autorização. A [arquitetura da Fase 03](docs/ARQUITETURA.md) já fornece o insumo técnico e está integrada à `main`. Quando autorizada, usar uma base que contenha a arquitetura e a política de revisão vigente. Se este ajuste ainda estiver fora da `main`, usar uma branch dependente dele e registrar a referência. As revisões e validações humanas anteriores seguem pendentes. [Política de dependências](AGENTS.md#dependências-técnicas-e-revisões-humanas)
 2. **Consulta inicial.** Ler [AGENTS.md](AGENTS.md) e [BACKLOG.md](BACKLOG.md), verificar o Git e consultar o [Game Design](docs/GAME_DESIGN.md), os [requisitos](docs/REQUISITOS.md), a [análise](docs/ANALISE_REQUISITOS.md) e as [decisões](docs/DECISOES_PENDENTES.md).
 3. **Diretrizes estabelecidas.** C++ em Windows com PowerShell. Fantasia gótica original, arena limitada, combate automático, chefe com coleta de baú antes da vitória e RF35/RF38 como adicionais selecionados.
 4. **Restrições.** Seguir a ordem e as dependências do backlog. Registrar as evidências técnicas e as revisões ou validações humanas efetivamente realizadas. Manter o progresso no repositório e o histórico no Git, sem ZIP, relatórios externos ou cópias por fase. Pacotes de distribuição final somente por solicitação explícita.

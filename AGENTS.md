@@ -19,6 +19,19 @@ Versão preliminar das regras de organização e continuidade do projeto. A [Fas
 - Definir um objetivo verificável, critérios de aceite e uma alteração que possa ser revisada separadamente para cada tarefa.
 - Encerrar a execução após concluir a tarefa autorizada e aguardar orientação para iniciar a próxima.
 
+### Dependências técnicas e revisões humanas
+
+| Marco | Evidência a registrar |
+| --- | --- |
+| Conclusão técnica | Entrega em uma revisão consultável, com as verificações técnicas pertinentes registradas. |
+| Revisão humana | Registro do integrante revisor e do resultado da revisão técnica da entrega. |
+| Validação funcional | Registro do integrante que conferiu o resultado pelos critérios de aceite aplicáveis, inclusive nas entregas documentais. |
+| Integração na `main` | Referência ao PR integrado ou ao commit presente na `main`. A integração, por si só, não comprova revisão humana nem validação funcional. |
+
+- Em fases exclusivamente documentais, a etapa seguinte pode ser preparada quando houver autorização e o insumo técnico anterior estiver concluído e consultável. Revisão humana e validação funcional pendentes continuam registradas no backlog e no status. Uma dependência técnica ausente, incompatível ou ainda sem decisão bloqueia o trabalho que precisa dela.
+- Se o insumo técnico existir fora da `main`, criar a branch da entrega seguinte a partir da revisão que o contém. Registrar no backlog a branch de origem, o commit ou PR de referência e a dependência. Se a base mudar durante a revisão, conferir o impacto na entrega dependente.
+- Em tarefas de implementação, exigir revisão técnica e validação funcional da equipe, com evidências registradas, antes da integração definitiva na `main`.
+
 ## Trabalho em equipe
 
 O projeto tem três integrantes. As responsabilidades de desenvolvimento, revisão técnica e validação funcional podem ser alternadas entre eles. Registrar no [backlog](BACKLOG.md), para cada tarefa:
