@@ -16,7 +16,7 @@ O projeto está em preparação documental. O [STATUS.md](STATUS.md) é a refer�
 | [Game Design — Vigília do Ossário](docs/GAME_DESIGN.md) | Visão do jogo, regras de partida, direção visual e cobertura planejada dos requisitos. |
 | [Requisitos acadêmicos](docs/REQUISITOS.md) | Catálogo, fontes, exemplos, critérios de aceite e matriz de rastreabilidade. |
 | [Análise de requisitos](docs/ANALISE_REQUISITOS.md) | Escopo, relações entre sistemas, riscos, ambiguidades e comparação dos adicionais. |
-| [Tecnologias](docs/TECNOLOGIAS.md) | Comparação, decisão técnica sobre o padrão de C++ e referências. |
+| [Tecnologias](docs/TECNOLOGIAS.md) | Padrão de C++, stack consolidada, inventário e preparação futura do ambiente Windows. |
 | [Decisões pendentes](docs/DECISOES_PENDENTES.md) | Alternativas, impactos e pontos a esclarecer antes das decisões de implementação. |
 
 ## Desenvolvimento incremental
