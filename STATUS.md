@@ -11,11 +11,13 @@
 | Última atualização | 2026-12-26 |
 | Fase atual | 01 — Visão e mecânicas do jogo |
 | Situação geral | 🟢 CONCLUÍDO — Game Design validado documentalmente |
-| Próxima etapa | [Fase 02 — Definição de tecnologias](BACKLOG.md#fase-02) |
+| Próxima tarefa | [02.01 — Definição do padrão de C++](BACKLOG.md#0201--definição-do-padrão-de-c), quando autorizada |
 
 ## Resumo executivo
 
 As fases 00 e 00-A estabeleceram os requisitos acadêmicos e o processo de acompanhamento. A Fase 01 define a visão de Vigília do Ossário, as regras da partida e a cobertura planejada dos requisitos. A aplicação aguarda definição de tecnologias, arquitetura e inicialização técnica. [Game Design](docs/GAME_DESIGN.md)
+
+A equipe de três integrantes trabalha em uma tarefa autorizada por vez, com objetivo, critérios de aceite e responsabilidades de desenvolvimento, revisão técnica e validação funcional. O backlog registra as evidências de cada tarefa. A Fase 02 tem nove tarefas planejadas e aguarda o início da 02.01. [Fluxo de trabalho](AGENTS.md) · [Fase 02](BACKLOG.md#fase-02)
 
 ## Indicadores de progresso
 
@@ -24,19 +26,27 @@ As fases 00 e 00-A estabeleceram os requisitos acadêmicos e o processo de acomp
 | Indicador | Estado |
 | --- | --- |
 | Fases concluídas | 3 |
-| Fases pendentes | 6 registros, incluindo o agrupamento das fases posteriores |
+| Fases pendentes | 5 macrofases (02 a 06) |
+| Fases posteriores | 1 agrupamento pendente, com quantidade de fases a definir |
 | Fases aguardando validação | 0 |
-| Tarefas concluídas | 3 macrofases |
-| Tarefas em andamento | 0 |
-| Tarefas aguardando validação | 0 |
-| Tarefas bloqueadas | 0 |
 | Decisões resolvidas | 9 |
 | Decisões provisórias | 5 |
 | Decisões pendentes | 12 |
 | RF obrigatórios contemplados no planejamento | 30 de 30 |
 | RNF analisados no planejamento | 5 de 5, incluindo 1 rotulado como opcional |
 
-As tarefas são contadas por macrofase até a Fase 05. O **percentual global ainda não é mensurável**. [Backlog](BACKLOG.md) · [Decisões](docs/DECISOES_PENDENTES.md) · [Rastreabilidade do design](docs/GAME_DESIGN.md#17-matriz-de-rastreabilidade)
+### Tarefas individuais
+
+| Estado | Tarefas da Fase 02 |
+| --- | ---: |
+| ⚪ PENDENTE | 9 |
+| 🔵 EM ANDAMENTO | 0 |
+| 🟠 AGUARDANDO REVISÃO | 0 |
+| 🟡 AGUARDANDO VALIDAÇÃO | 0 |
+| 🔴 BLOQUEADO | 0 |
+| 🟢 CONCLUÍDO | 0 |
+
+Os indicadores de tarefas contam somente os itens 02.01 a 02.09. Cada macrofase tem sua própria contagem. O **percentual global ainda não é mensurável**, pois o backlog das fases seguintes ainda será detalhado. [Backlog](BACKLOG.md) · [Decisões](docs/DECISOES_PENDENTES.md) · [Rastreabilidade do design](docs/GAME_DESIGN.md#17-matriz-de-rastreabilidade)
 
 ### Progresso de implementação
 
@@ -65,10 +75,24 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 | [Fase 06](BACKLOG.md#fase-06) | Inicialização técnica | ⚪ PENDENTE |
 | [Fases posteriores](BACKLOG.md#fases-posteriores) | Desenvolvimento incremental | ⚪ PENDENTE |
 
+## Acompanhamento da tarefa atual
+
+Nenhuma tarefa individual está em execução. O quadro acompanha a próxima tarefa planejada. [02.01 — Definição do padrão de C++](BACKLOG.md#0201--definição-do-padrão-de-c)
+
+| Campo | Situação |
+| --- | --- |
+| Estado | ⚪ PENDENTE |
+| Data de início | A definir |
+| Desenvolvimento | A definir |
+| Revisão técnica | A definir · Pendente |
+| Validação funcional | A definir · Pendente |
+| Evidências e referência Git | A registrar |
+
 ## Últimas alterações
 
 | Data | Etapa | Entrega | Resultado da validação |
 | --- | --- | --- | --- |
+| 2026-12-26 | Organização da equipe | Fluxo de trabalho para três integrantes e nove tarefas planejadas para a Fase 02. | Links, identificadores, dependências, estados e escopo conferidos documentalmente. |
 | 2026-12-26 | 01 | Game Design de Vigília do Ossário, rastreabilidade e decisões de gameplay. | Cobertura, links, transições, fórmulas e exemplos verificados. |
 | 2026-12-26 | 00-A | Governança documental e ajuste de RNF03 no commit `848e733`. | Links, estados, contagens e arquivos revisados. |
 | 2026-12-26 | 00 | Catálogo, análise e decisões iniciais no commit `998fae9`. | Documentação conferida com as fontes acadêmicas e validada no Git. |
@@ -82,8 +106,8 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 
 ## Continuidade do desenvolvimento
 
-1. **Ponto de retomada.** A Fase 01 está concluída. Quando autorizada, iniciar a [Fase 02](BACKLOG.md#fase-02) pela comparação das tecnologias necessárias.
+1. **Ponto de retomada.** A Fase 01 está concluída e a Fase 02 está pendente. Quando houver autorização, executar a [02.01 — Definição do padrão de C++](BACKLOG.md#0201--definição-do-padrão-de-c) e encerrar após sua entrega.
 2. **Consulta inicial.** Ler [AGENTS.md](AGENTS.md) e [BACKLOG.md](BACKLOG.md), verificar o Git e consultar o [Game Design](docs/GAME_DESIGN.md), os [requisitos](docs/REQUISITOS.md), a [análise](docs/ANALISE_REQUISITOS.md) e as [decisões](docs/DECISOES_PENDENTES.md).
 3. **Diretrizes estabelecidas.** C++ em Windows com PowerShell. Fantasia gótica original, arena limitada, combate automático, chefe com coleta de baú antes da vitória e RF35/RF38 como adicionais selecionados.
-4. **Restrições.** Respeitar escopo e fases. Manter o progresso no repositório e o histórico no Git, sem ZIP, relatórios externos ou cópias por fase. Pacotes de distribuição final somente por solicitação explícita.
+4. **Restrições.** Seguir a ordem e as dependências do backlog. Registrar as evidências técnicas e as revisões ou validações humanas efetivamente realizadas. Manter o progresso no repositório e o histórico no Git, sem ZIP, relatórios externos ou cópias por fase. Pacotes de distribuição final somente por solicitação explícita.
 5. **Validações futuras.** Comparar tecnologias pelos requisitos e pelo ambiente Windows. Validar critérios de aceite, balanceamento, desempenho, compilação e testes nas fases correspondentes.

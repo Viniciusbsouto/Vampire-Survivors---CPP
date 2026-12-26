@@ -10,11 +10,56 @@ Versão preliminar das regras de organização e continuidade do projeto. A [Fas
 4. Consultar os [requisitos acadêmicos](docs/REQUISITOS.md) relacionados.
 5. Verificar o estado do Git e identificar mudanças preexistentes antes de editar.
 6. Identificar dependências e pendências, consultando o [registro de decisões](docs/DECISOES_PENDENTES.md) quando pertinente.
-7. Respeitar o escopo solicitado.
+7. Confirmar a tarefa autorizada e o limite do seu escopo.
+
+## Desenvolvimento incremental
+
+- Executar uma tarefa por vez, seguindo a ordem e as dependências do backlog.
+- Tratar cada fase com várias tarefas independentes como uma sequência de entregas. Dividir tarefas excessivamente abrangentes no backlog antes da implementação.
+- Definir um objetivo verificável, critérios de aceite e uma alteração que possa ser revisada separadamente para cada tarefa.
+- Encerrar a execução após concluir a tarefa autorizada e aguardar orientação para iniciar a próxima.
+
+## Trabalho em equipe
+
+O projeto tem três integrantes. As responsabilidades de desenvolvimento, revisão técnica e validação funcional podem ser alternadas entre eles. Registrar no [backlog](BACKLOG.md), para cada tarefa:
+
+- Responsável pelo desenvolvimento, responsável pela revisão técnica e responsável pela validação funcional. Usar **A definir** enquanto a equipe não tiver atribuído uma responsabilidade.
+- Data de início, estado, dependências e critérios de aceite.
+- Evidências de validação e referência ao commit ou pull request, quando disponível.
+
+Registrar somente nomes, atribuições, aprovações e contribuições confirmados. Distinguir, nas evidências, as verificações técnicas executadas da revisão e da validação humanas efetivamente registradas. A validação funcional confere o resultado com os critérios de aceite, inclusive em entregas documentais.
+
+### Estados das tarefas
+
+| Estado | Quando usar |
+| --- | --- |
+| ⚪ PENDENTE | A tarefa ainda não foi iniciada. |
+| 🔵 EM ANDAMENTO | A tarefa foi iniciada e sua entrega técnica está em execução. |
+| 🟠 AGUARDANDO REVISÃO | A entrega técnica está pronta e a revisão técnica prevista está pendente. |
+| 🟡 AGUARDANDO VALIDAÇÃO | A validação funcional prevista está pendente após a revisão técnica, quando aplicável. |
+| 🔴 BLOQUEADO | Há um impedimento identificado. Registrar a causa e a condição para retomar. |
+| 🟢 CONCLUÍDO | Os critérios de aceite foram cumpridos e as revisões e validações exigidas pela tarefa estão registradas. |
+
+## Controle de versão
+
+- Preferir uma branch por tarefa durante o desenvolvimento colaborativo e um commit por tarefa concluída. Manter cada commit pequeno, com mensagem clara e mudanças relacionadas ao mesmo objetivo.
+- Preservar a autoria real dos commits e as configurações globais do Git.
+- Preservar o trabalho dos demais integrantes. Alterá-lo somente quando necessário à tarefa autorizada.
+- Executar push, merge ou publicação somente com autorização.
+
+| Prefixo | Uso |
+| --- | --- |
+| `feat:` | Nova funcionalidade |
+| `fix:` | Correção de defeito |
+| `docs:` | Documentação |
+| `refactor:` | Refatoração |
+| `test:` | Testes |
+| `build:` | Compilação e dependências |
+| `chore:` | Manutenção e organização |
 
 ## Durante a execução
 
-- Trabalhar incrementalmente e preservar funcionalidades e alterações preexistentes.
+- Preservar funcionalidades e alterações preexistentes.
 - Respeitar as decisões documentadas e evitar mudanças fora do escopo.
 - Registrar problemas relevantes nas tarefas, decisões ou pendências correspondentes.
 - Manter as fases futuras pendentes até autorização para iniciá-las.
@@ -36,7 +81,7 @@ Versão preliminar das regras de organização e continuidade do projeto. A [Fas
 10. Realizar o commit correspondente quando autorizado.
 11. Apresentar um resumo da entrega e das validações diretamente na conversa do Codex.
 
-Marcar uma atividade como concluída somente após validar todos os critérios exigidos pelo aceite. Incluir a implementação e suas atualizações documentais preferencialmente no mesmo commit. Contar requisitos atendidos apenas quando houver evidência de aceite e distinguir progresso documental do progresso de implementação.
+Incluir a implementação e suas atualizações documentais preferencialmente no mesmo commit. Contar requisitos atendidos apenas quando houver evidência de aceite e distinguir progresso documental do progresso de implementação.
 
 ## Registros do projeto
 
