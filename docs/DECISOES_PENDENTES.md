@@ -35,11 +35,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Qual biblioteca atende janela, entrada e desenho de muitas entidades?
 - **Contexto** — O menu é gráfico e as hordas precisam manter atualização adequada.
-- **Alternativas e trade-offs** — Biblioteca multimídia integrada reduz a quantidade de ferramentas, mas concentra a integração em um fornecedor. Biblioteca gráfica mais especializada permite escolher outras camadas e aumenta o trabalho de composição.
-- **Impacto** — Afeta ferramentas de compilação, controles, apresentação e desempenho.
-- **Recomendação preliminar** — Comparar as opções pela implantação no Windows, pela licença e pelo custo de desenhar hordas.
+- **Escolha técnica** — raylib para janela, entrada e gráficos 2D. A API e a licença atendem ao uso previsto e a biblioteca será compilada com o mesmo GCC do jogo.
+- **Alternativas** — SDL3 e SFML. A raylib reúne as funções necessárias em uma API adequada ao escopo acadêmico.
+- **Impacto** — Integrar a raylib por código-fonte e confirmar janela, entrada, compatibilidade com os drivers e desempenho sob carga. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
 - **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão humana e compatibilidade prática** — Pendentes.
 
 ### DP-03
 
@@ -47,11 +49,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Usar o áudio da biblioteca gráfica ou uma biblioteca dedicada?
 - **Contexto** — O jogo deve fornecer feedback sonoro nos eventos importantes.
-- **Alternativas e trade-offs** — Áudio integrado reduz dependências e pode limitar o controle de canais. Biblioteca dedicada amplia o controle e acrescenta esforço de configuração e distribuição.
-- **Impacto** — Afeta formatos de recursos, mixagem e reprodução simultânea de efeitos.
-- **Recomendação preliminar** — Comparar o disparo de sons curtos e a capacidade de limitar sobreposição durante ondas.
+- **Escolha técnica** — Áudio integrado da raylib (`raudio`, com miniaudio). A API fornece reprodução e controle de volume sem uma dependência direta de áudio separada.
+- **Alternativas** — miniaudio direto ou biblioteca dedicada, com maior controle e mais trabalho de integração.
+- **Impacto** — Confirmar o dispositivo de áudio da demonstração e medir sobreposição de efeitos durante ondas. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
 - **Requisitos relacionados** — [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão humana e compatibilidade prática** — Pendentes.
 
 ### DP-04
 
@@ -59,11 +63,13 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Como reproduzir a compilação em diferentes máquinas Windows?
 - **Contexto** — O ambiente de desenvolvimento previsto é Windows com PowerShell.
-- **Alternativas e trade-offs** — Projeto dedicado à IDE facilita o fluxo local, com maior dependência da IDE. Um gerador de projetos como CMake pode atender a mais de um ambiente, com custo inicial de configuração.
-- **Impacto** — Afeta execução de testes, documentação do ambiente e pacote final.
-- **Recomendação preliminar** — Escolher depois de alinhar o compilador, as bibliotecas candidatas e o ambiente de avaliação.
+- **Escolha técnica** — CMake com Ninja e GCC 16.1 ou superior com MinGW-w64 no MSYS2 UCRT64 x64. O fluxo usa uma configuração comum para compilação incremental e testes pelo PowerShell.
+- **Alternativas** — CMake com MinGW Makefiles ou projeto dedicado à IDE com MSVC.
+- **Impacto** — Registrar os pacotes, validar os presets e evitar mistura de runtimes e ferramentas. O GCC localizado responde às consultas de versão e alvo. A integração completa será verificada na Fase 06. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
 - **Requisitos relacionados** — [RNF02](REQUISITOS.md#rnf02), [DA-01](REQUISITOS.md#da-01).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão humana e compatibilidade prática** — Pendentes.
 
 ### DP-05
 
@@ -71,23 +77,27 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 
 - **Questão** — Como obter e versionar bibliotecas e runtimes?
 - **Contexto** — A interface, o áudio e o banco terão dependências a serem reproduzidas em outra máquina.
-- **Alternativas e trade-offs** — Gerenciador com manifesto favorece versões reproduzíveis e acrescenta uma ferramenta. Distribuição manual oferece controle direto e eleva o custo de atualização. Dependências trazidas pelo fluxo de compilação simplificam a entrada e podem exigir rede durante a preparação.
-- **Impacto** — Afeta reprodutibilidade e preparação da demonstração.
-- **Recomendação preliminar** — Comparar versões fixadas, compatibilidade de licenças e facilidade de preparar uma compilação limpa.
+- **Escolha técnica** — `pacman` para ferramentas do UCRT64 e `FetchContent` para fontes da raylib e do SQLite. Usar commit fixo para a raylib e artefato versionado com resumo de integridade para o SQLite.
+- **Alternativas** — vcpkg, Conan ou obtenção manual. A escolha reduz a quantidade de ferramentas e mantém as bibliotecas no mesmo fluxo de compilação.
+- **Impacto** — Fixar releases e registrar o conjunto de ferramentas validado na Fase 06. Preparar rede ou cache verificado para a primeira resolução e testar novamente após atualizações do ambiente. [Preparação futura](TECNOLOGIAS.md#preparação-futura-do-ambiente)
 - **Requisitos relacionados** — [RNF01](REQUISITOS.md#rnf01), [RNF05](REQUISITOS.md#rnf05).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão humana e compatibilidade prática** — Pendentes.
 
 ### DP-06
 
 **Banco de dados relacional**
 
-- **Questão** — Qual banco e quais dados do ranking armazenar?
+- **Questão** — Qual banco relacional usar para persistir o ranking?
 - **Contexto** — O enunciado cita SQLite, MySQL e PostgreSQL. A classificação do ranking deve sobreviver a reinícios.
-- **Alternativas e trade-offs** — SQLite permite banco local sem serviço separado e limita cenários de uso compartilhado. MySQL ou PostgreSQL oferecem uma opção centralizada e acrescentam serviço, configuração e dependências. O conjunto mínimo pode ser nome e pontuação com campos necessários ao desempate. Métricas extras facilitam conferência e aumentam o esquema.
-- **Impacto** — Afeta integridade, consulta, configuração de demonstração e local dos dados.
-- **Recomendação preliminar** — Comparar primeiro a opção embarcada para uma demonstração local. Decidir o esquema junto da fórmula e do desempate.
+- **Escolha técnica** — SQLite embarcado, compilado a partir da amalgamação oficial. A persistência relacional fica local e dispensa serviço dedicado.
+- **Alternativas** — MySQL ou PostgreSQL centralizariam o acesso, com custo adicional de configuração e execução.
+- **Impacto** — O jogo precisará de um diretório gravável e de verificações de persistência após reabrir, ordenação e integridade. Os dados seguem as [regras de ranking](GAME_DESIGN.md#14-pontuação-e-ranking). Esquema físico e migrações serão definidos na etapa correspondente. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
 - **Requisitos relacionados** — [RF32](REQUISITOS.md#rf32), [RF33](REQUISITOS.md#rf33), [RF34](REQUISITOS.md#rf34), [RNF01](REQUISITOS.md#rnf01).
-- **Status** — PENDENTE.
+- **Data** — 2026-12-26.
+- **Status** — RESOLVIDA.
+- **Revisão humana e compatibilidade prática** — Pendentes.
 
 ### DP-07
 
@@ -109,6 +119,7 @@ O registro reúne escolhas do projeto e pontos cuja interpretação precisa ser 
 - **Contexto** — O título de RNF03 indica boa prática opcional e o corpo usa ‘deverá’.
 - **Alternativas e trade-offs** — Roteiros manuais tornam a demonstração visível, com maior custo de repetição. Testes unitários cobrem fórmulas e temporizadores com baixo custo por execução. Testes de integração e carga cobrem persistência e hordas, com maior preparação.
 - **Impacto** — Afeta evidência de aceite e detecção de regressões.
+- **Ferramenta selecionada** — CTest do pacote CMake UCRT64 como executor dos testes previstos. A escolha é documental. Cobertura, níveis de teste, framework adicional e expectativa de RNF03 continuam a definir. [Stack consolidada](TECNOLOGIAS.md#stack-consolidada)
 - **Recomendação preliminar** — Confirmar RNF03 e considerar testes unitários para regras críticas, integração do ranking e roteiro manual para os fluxos gráficos.
 - **Requisitos relacionados** — [RNF03](REQUISITOS.md#rnf03), [RNF06](REQUISITOS.md#rnf06), [RNF01](REQUISITOS.md#rnf01).
 - **Status** — PENDENTE.
