@@ -441,6 +441,8 @@ Windows e PowerShell são o ambiente do projeto informado pelo aluno. Fantasia g
 
 ## Requisitos funcionais adicionais
 
+A Fase 01 selecionou RF35 e RF38 no planejamento, com a implementação ainda pendente. [Game Design, requisitos adicionais](GAME_DESIGN.md#12-requisitos-adicionais)
+
 ### RF35
 
 **Eventos aleatórios**

@@ -31,8 +31,9 @@ Este arquivo é a fonte principal das tarefas. O registro inicial abrange as mac
 - **Identificador:** 01.
 - **Objetivo:** Definir a proposta do jogo de sobrevivência gótico e descrever o ciclo de partida e suas mecânicas.
 - **Dependências:** [Fase 00-A](#fase-00-a).
-- **Status:** ⚪ PENDENTE.
+- **Status:** 🟢 CONCLUÍDO.
 - **Critérios de conclusão:** Visão, ciclo de partida e regras de jogabilidade documentados e conferidos com os requisitos. Dúvidas remanescentes registradas.
+- **Evidência:** [Game Design de Vigília do Ossário](docs/GAME_DESIGN.md), com regras e [matriz de rastreabilidade](docs/GAME_DESIGN.md#17-matriz-de-rastreabilidade).
 
 ## Fase 02
 

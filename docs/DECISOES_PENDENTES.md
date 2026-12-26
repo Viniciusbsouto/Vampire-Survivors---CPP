@@ -2,7 +2,7 @@
 
 [Início](../README.md) · [Requisitos](REQUISITOS.md) · [Análise](ANALISE_REQUISITOS.md)
 
-O registro cobre decisões do grupo e pontos cuja interpretação precisa ser confirmada com o professor. As recomendações são preliminares e cada decisão permanece com status **PENDENTE**.
+O registro reúne escolhas do grupo e pontos cuja interpretação precisa ser confirmada com o professor. **RESOLVIDA** indica uma escolha de design adotada. **PROVISÓRIA** indica uma escolha usada no planejamento com parâmetros ou efeitos a validar experimentalmente. **PENDENTE** indica uma decisão sem escolha registrada. A Fase 01 documentou 9 escolhas resolvidas e 5 provisórias. As outras 12 decisões continuam pendentes.
 
 | Tema | Decisões |
 | --- | --- |
@@ -132,7 +132,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta criação de recursos, reconhecimento de personagens e contraste entre ataques e hordas.
 - **Recomendação preliminar** — Comparar silhuetas e contraste de cenário, ameaças e itens em uma tela com muitos elementos.
 - **Requisitos relacionados** — [RF02](REQUISITOS.md#rf02), [RF22-A](REQUISITOS.md#rf22-a), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Pixel art moderna original, com fantasia gótica, contraste de silhueta e efeitos contidos.
+- **Justificativa** — Concentra esforço nos sinais necessários para ler jogador e perigos com hordas e define identidade sem exigir sprites de escala maior.
+- **Alternativas descartadas** — Ilustração em sprites maiores como base da entrega, pelo aumento de detalhe e custo de animação sob carga.
+- **Impactos da escolha** — Orienta arte, animações, feedback e testes de legibilidade.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#2-direção-visual).
+- **Status** — RESOLVIDA.
 
 ### DP-11
 
@@ -144,7 +149,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta legibilidade, controles por mouse e medição de desempenho.
 - **Recomendação preliminar** — Acordar uma resolução de referência para a avaliação após identificar o ambiente de demonstração.
 - **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RNF05](REQUISITOS.md#rnf05), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Janela redimensionável e tela cheia com campo lógico 16:9 e composição de referência em 1280 × 720.
+- **Justificativa** — Mantém o mesmo campo jogável e HUD legível em tamanhos diferentes, sem distorção de sprites.
+- **Alternativas descartadas** — Janela fixa e expansão da área visível conforme a proporção do monitor.
+- **Impactos da escolha** — Exige adaptação de layout, margens seguras e validação dos dois modos.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#2-direção-visual).
+- **Status** — RESOLVIDA.
 
 ### DP-12
 
@@ -156,7 +166,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta movimento, direção do personagem e instruções.
 - **Recomendação preliminar** — Escolher pelo comportamento desejado de movimento e validar a direção das armas quando o personagem estiver parado.
 - **Requisitos relacionados** — [RF01](REQUISITOS.md#rf01), [RF04](REQUISITOS.md#rf04), [RF07](REQUISITOS.md#rf07).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — WASD e setas em oito direções, diagonal normalizada, orientação pela última direção válida e pausa em Escape.
+- **Justificativa** — Controle direto combina com ataque automático e preserva velocidade igual nas diagonais.
+- **Alternativas descartadas** — Movimento por clique e suporte simultâneo a esquemas de mouse para movimentação.
+- **Impactos da escolha** — Permite instruções simples e demanda verificar diagonais, direções opostas e perda de foco.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#4-mapa-câmera-e-movimentação).
+- **Status** — RESOLVIDA.
 
 ### DP-13
 
@@ -168,7 +183,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta seleção, cura, armas iniciais e progressão.
 - **Recomendação preliminar** — Preservar HP, regeneração e arma inicial como campos dos perfis até confirmar a abrangência dos exemplos.
 - **Requisitos relacionados** — [RF02](REQUISITOS.md#rf02), [RF16](REQUISITOS.md#rf16), [RF17](REQUISITOS.md#rf17), [RF39](REQUISITOS.md#rf39).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Manter os perfis Steve e Alex e seus HP, regeneração e armas iniciais. Adotar Voto de Ferro e Passo da Vigília com arte própria.
+- **Justificativa** — Mantém os valores solicitados e oferece diferença entre resistência e mobilidade. Os números novos de velocidade e passiva dependem de teste.
+- **Alternativas descartadas** — Passivas idênticas, regeneração acumulada acima do máximo e perfis substitutos.
+- **Impactos da escolha** — Exige comparar desempenho dos dois personagens, em especial no início e no chefe.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#5-personagens).
+- **Status** — PROVISÓRIA.
 
 ### DP-14
 
@@ -180,7 +200,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta combate, desempenho, evolução e recompensa de baús.
 - **Recomendação preliminar** — Descrever alvo, comportamento sem alvo e cooldown de cada arma candidata e confirmar se a capacidade pode crescer.
 - **Requisitos relacionados** — [RF06](REQUISITOS.md#rf06), [RF07](REQUISITOS.md#rf07), [RF14](REQUISITOS.md#rf14), [RF15](REQUISITOS.md#rf15), [RF18](REQUISITOS.md#rf18), [RF19](REQUISITOS.md#rf19), [RF20](REQUISITOS.md#rf20).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Espada, arco, sino e lanterna, com duas armas equipadas máximas em toda a tentativa e melhorias até o nível IV.
+- **Justificativa** — Quatro geometrias de ataque oferecem opções de posicionamento, e dois espaços tornam a aquisição significativa. Os parâmetros novos exigem ajuste.
+- **Alternativas descartadas** — Aumentar a capacidade durante a partida, permitir troca e exigir combinações especiais no escopo inicial.
+- **Impactos da escolha** — Afeta direcionamento, cooldown, testes de colisão, escolhas de evolução e baús.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#6-sistema-de-armas).
+- **Status** — PROVISÓRIA.
 
 ### DP-15
 
@@ -192,7 +217,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta conteúdo, XP, dificuldade, onda inicial e aceite.
 - **Recomendação preliminar** — Confirmar a contagem e levantar atributos, recompensas e regras de surgimento para cada perfil.
 - **Requisitos relacionados** — [RF05](REQUISITOS.md#rf05), [RF11](REQUISITOS.md#rf11), [RF22-A](REQUISITOS.md#rf22-a), [RF22-B](REQUISITOS.md#rf22-b), [RF36](REQUISITOS.md#rf36).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Contar Penitente Oco, Morcego da Abóbada e Carrasco de Osso como três comuns. Conde do Último Sino é chefe separado.
+- **Justificativa** — Satisfaz ambos os mínimos sem depender da interpretação da contagem, e preserva acesso ao chefe em qualquer nível.
+- **Alternativas descartadas** — Contar o chefe ou inimigos especiais no mínimo de comuns desta entrega.
+- **Impactos da escolha** — A composição está definida. Atributos e cadência serão calibrados em DP-18.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#8-inimigos-e-chefe).
+- **Status** — RESOLVIDA.
 
 ### DP-16
 
@@ -204,7 +234,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta ritmo, quantidade de escolhas, surgimento por nível e pontuação.
 - **Recomendação preliminar** — Documentar cenários no limiar, com XP excedente e com múltiplos níveis em um evento.
 - **Requisitos relacionados** — [RF11](REQUISITOS.md#rf11), [RF12](REQUISITOS.md#rf12), [RF13](REQUISITOS.md#rf13), [RF14](REQUISITOS.md#rf14), [RF05](REQUISITOS.md#rf05).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Começar no nível 0, usar XP coletável e a fórmula sugerida, preservar sobra e processar uma fila com escolha por nível.
+- **Justificativa** — A coleta cria incentivo de deslocamento e a curva é crescente. A oferta é reavaliada, com Guarda de Cera disponível mesmo sob saturação.
+- **Alternativas descartadas** — Crédito direto de todo XP, descarte do excedente e resolução de escolhas múltiplas em uma só ficha.
+- **Impactos da escolha** — Define a pausa, a coleta e o modo de testar as fronteiras de nível. A taxa real de ganho será medida em DP-18.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#10-experiência-e-evolução).
+- **Status** — RESOLVIDA.
 
 ### DP-17
 
@@ -216,7 +251,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta relógio, chefe, baús, resultado e critérios de teste.
 - **Recomendação preliminar** — Escolher uma condição com sequência de eventos demonstrável e regra explícita para resultados simultâneos.
 - **Requisitos relacionados** — [RF09](REQUISITOS.md#rf09), [RF22-B](REQUISITOS.md#rf22-b), [RF26](REQUISITOS.md#rf26), [RF30](REQUISITOS.md#rf30), [RF32](REQUISITOS.md#rf32).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Vitória após derrotar o chefe, recolher o baú e finalizar as recompensas. Derrota prevalece se ambos morrerem juntos.
+- **Justificativa** — Concilia o encontro e a recompensa obrigatória. O chefe tem acesso garantido por tempo e a coleta congelada evita impedir a vitória por rota ou horda.
+- **Alternativas descartadas** — Vitória apenas por tempo, vitória instantânea na queda do chefe e derrota por extrapolar a janela estimada.
+- **Impactos da escolha** — Define prioridade de eventos, critérios de aceite e estatísticas finais. A duração da demonstração será calibrada em DP-18.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#13-vitória-derrota-e-encerramento).
+- **Status** — RESOLVIDA.
 
 ### DP-18
 
@@ -228,7 +268,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta viabilidade da curva XP–dificuldade, acesso ao chefe e custo de CPU.
 - **Recomendação preliminar** — Definir um conjunto inicial comparável e medir o começo da partida, as transições de onda e o encontro com o chefe.
 - **Requisitos relacionados** — [RF05](REQUISITOS.md#rf05), [RF08](REQUISITOS.md#rf08), [RF20](REQUISITOS.md#rf20), [RF27](REQUISITOS.md#rf27), [RF28](REQUISITOS.md#rf28), [RF29](REQUISITOS.md#rf29), [RNF06](REQUISITOS.md#rnf06).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Curva de ondas por tempo ativo, tipos liberados pelo nível ou por tempo de reserva, duas recuperações e chefe aos 5:00.
+- **Justificativa** — Impede início sem fonte de XP, modula densidade e preserva duração acadêmica planejada de 6 a 8 minutos ativos.
+- **Alternativas descartadas** — Escala exclusivamente por nível, escalada sem recuperações e geração contínua de reforços comuns após o chefe.
+- **Impactos da escolha** — Requer simular e testar frequências, limites, distribuição, atributos de inimigos e ritmo de XP por personagem.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#9-ondas-e-dificuldade).
+- **Status** — PROVISÓRIA.
 
 ### DP-19
 
@@ -240,7 +285,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta escopo e validabilidade dos requisitos adicionais.
 - **Recomendação preliminar** — Comparar após definir o fluxo básico de itens. A análise contém a avaliação individual de esforço.
 - **Requisitos relacionados** — [RF35](REQUISITOS.md#rf35), [RF36](REQUISITOS.md#rf36), [RF37](REQUISITOS.md#rf37), [RF38](REQUISITOS.md#rf38), [RF39](REQUISITOS.md#rf39).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Selecionar RF35 com Horda dos Sinos e Vigília de Cinzas e RF38 com urnas e relicários quebráveis.
+- **Justificativa** — Reúsa ondas, XP e itens de cura com evidências de aceite distintas. As passivas já atendem ao design de RF02, independentemente da contagem acadêmica de RF39.
+- **Alternativas descartadas** — RF36 e RF37 foram adiados, e RF39 não é contabilizado no escopo selecionado enquanto a distinção seguir em aberto.
+- **Impactos da escolha** — Fixa os dois adicionais planejados. Duração, chance e frequência são valores iniciais de teste.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#12-requisitos-adicionais).
+- **Status** — RESOLVIDA.
 
 ### DP-20
 
@@ -264,7 +314,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta RF09, tempo de sobrevivência, eventos simultâneos, cadência e comparabilidade de pontuações.
 - **Recomendação preliminar** — Avaliar excluir a pausa do relógio de combate e documentar como isso se reflete no ranking.
 - **Requisitos relacionados** — [RF06](REQUISITOS.md#rf06), [RF14](REQUISITOS.md#rf14), [RF20](REQUISITOS.md#rf20), [RF29](REQUISITOS.md#rf29), [RF30](REQUISITOS.md#rf30), [RF32](REQUISITOS.md#rf32).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Relógio ativo único para sobrevivência, eventos e combate. Congelar na pausa manual, escolhas, recompensas do baú e desfechos.
+- **Justificativa** — Mantém a duração comparável entre jogadores que levam tempos diferentes nos menus.
+- **Alternativas descartadas** — Tempo de parede para sobrevivência e cooldowns que avançam nas escolhas.
+- **Impactos da escolha** — Define comparabilidade de resultados e prioridade de transição em pausas.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#7-sistema-de-combate).
+- **Status** — RESOLVIDA.
 
 ### DP-22
 
@@ -276,7 +331,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta combate, inventário, fim de partida e prova de aceite do baú.
 - **Recomendação preliminar** — Confirmar o alcance de RF19, definir a sequência após a derrota de um chefe e especificar o limite da cura.
 - **Requisitos relacionados** — [RF19](REQUISITOS.md#rf19), [RF22-B](REQUISITOS.md#rf22-b), [RF26](REQUISITOS.md#rf26), [RF27](REQUISITOS.md#rf27), [RF35](REQUISITOS.md#rf35), [RF38](REQUISITOS.md#rf38).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Baú garantido após a morte do chefe, aprimoramentos em três raridades de 70/25/5 e conversão sob saturação. Cura de 4 HP por Ração da Vigília, inclusive em urnas garantidas.
+- **Justificativa** — Preserva a geração exigida e explicita uma distribuição completa. A conversão mantém a abertura válida com armas no limite.
+- **Alternativas descartadas** — Usar 85/10 sem definir a faixa restante, impedir abertura com armas no máximo ou vincular toda cura a sorteios.
+- **Impactos da escolha** — Requer validar raridades, valor da cura, disponibilidade e recompensas com equipamento saturado.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#11-baús-itens-e-recompensas).
+- **Status** — PROVISÓRIA.
 
 ### DP-23
 
@@ -288,7 +348,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta validação da entrada, gravação relacional e transparência do ranking.
 - **Recomendação preliminar** — Planejar casos com empate, nomes repetidos ou vazios e apuração de resultado verificável.
 - **Requisitos relacionados** — [RF09](REQUISITOS.md#rf09), [RF32](REQUISITOS.md#rf32), [RF33](REQUISITOS.md#rf33), [RF34](REQUISITOS.md#rf34), [RNF01](REQUISITOS.md#rnf01).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Pontuação pondera tempo limitado, abates, nível e vitória. Pedir nome ao salvar, mostrar até 10 posições e gravar uma vez por tentativa com desempate explícito.
+- **Justificativa** — Combina sobrevivência, combate e progressão, limita incentivo a prolongar a partida e preserva entradas distintas com a mesma pontuação.
+- **Alternativas descartadas** — Pontuação de uma única métrica, identificação obrigatória antes da partida ou deduplicação pelo nome e valor.
+- **Impactos da escolha** — Requer avaliar os pesos em partidas reais e testar empates, nomes, gravação repetida e recuperação de falhas. Banco permanece na Fase 02.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#14-pontuação-e-ranking).
+- **Status** — PROVISÓRIA.
 
 ### DP-24
 
@@ -312,7 +377,12 @@ O registro cobre decisões do grupo e pontos cuja interpretação precisa ser co
 - **Impacto** — Afeta movimentação, escolha de alvos, surgimento e custo do adicional de drops.
 - **Recomendação preliminar** — Comparar a forma mais simples de mapa que sustente movimento, acesso a hordas e a condição de vitória prevista.
 - **Requisitos relacionados** — [RF03](REQUISITOS.md#rf03), [RF04](REQUISITOS.md#rf04), [RF05](REQUISITOS.md#rf05), [RF38](REQUISITOS.md#rf38).
-- **Status** — PENDENTE.
+- **Alternativa escolhida em 2026-12-26** — Arena limitada com câmera seguidora, rotas alternativas, elementos quebráveis e regras de distância para surgimentos.
+- **Justificativa** — Facilita leitura espacial e repetição de cenários de teste. Permite controle do escopo e entrada previsível do chefe.
+- **Alternativas descartadas** — Mapa expansível e cenário de repetição controlada no escopo inicial.
+- **Impactos da escolha** — Dimensões e distâncias são parâmetros ensaiáveis. Layout deve preservar rotas e portões válidos.
+- **Detalhamento** — [Game Design](GAME_DESIGN.md#4-mapa-câmera-e-movimentação).
+- **Status** — RESOLVIDA.
 
 ### DP-26
 

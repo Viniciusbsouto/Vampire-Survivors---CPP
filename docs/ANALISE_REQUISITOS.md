@@ -62,7 +62,7 @@ A escolha precisa atingir **pelo menos dois itens distintos** entre RF35 e RF39.
 | RF38 · Drops de cenário | Médio | Reaproveita mapa, combate e itens. Pode aproveitar a coleta da cura, caso esse fluxo seja escolhido. | Modelar objetos quebráveis e verificar quebra, geração e coleta de diferentes itens. |
 | RF39 · Passivas únicas | Baixo a médio | Reusa seleção e perfis. Efeitos que escalam por nível podem alterar dano ou cooldown. | Demonstrar unicidade e esclarecer com o professor o que conta como adicional em relação ao RF02. |
 
-**Recomendação preliminar.** Avaliar RF35 em combinação com RF38 pelo potencial de reaproveitar ondas, XP e cura e por oferecer evidências distintas dos obrigatórios. Se o mapa envolver poucos elementos interativos, comparar o custo de RF38 com RF36. Evitar depender de RF39 para alcançar o mínimo até esclarecer a sobreposição.
+**Definição da Fase 01.** A arena limitada e os elementos interativos sustentam a escolha de RF35 e RF38, com evidências distintas dos obrigatórios. RF36 e RF37 passam a possibilidades futuras. As passivas dos personagens permanecem no design sem contabilizar RF39. [Game Design, requisitos adicionais](GAME_DESIGN.md#12-requisitos-adicionais)
 
 ## Riscos técnicos e recomendações
 

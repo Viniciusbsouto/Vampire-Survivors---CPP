@@ -1,4 +1,4 @@
-# Jogo acadêmico de sobrevivência em C++
+# Vigília do Ossário
 
 Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O objetivo é desenvolver em **C++**, para **Windows**, um jogo de sobrevivência com progressão em partida, combate automático e hordas de monstros. A direção temática é fantasia gótica, com vampiros e monstros. **Vampire Survivors** serve de referência temática e mecânica para um jogo original.
 
@@ -13,6 +13,7 @@ O projeto está em preparação documental. O [STATUS.md](STATUS.md) é a refer�
 | [Painel de progresso](STATUS.md) | Estado atual, indicadores, entregas recentes e ponto de retomada. |
 | [Backlog](BACKLOG.md) | Planejamento, dependências e critérios de conclusão das fases. |
 | [Instruções para agentes](AGENTS.md) | Regras de organização, validação e continuidade do trabalho. |
+| [Game Design — Vigília do Ossário](docs/GAME_DESIGN.md) | Visão do jogo, regras de partida, direção visual e cobertura planejada dos requisitos. |
 | [Requisitos acadêmicos](docs/REQUISITOS.md) | Catálogo, fontes, exemplos, critérios de aceite e matriz de rastreabilidade. |
 | [Análise de requisitos](docs/ANALISE_REQUISITOS.md) | Escopo, relações entre sistemas, riscos, ambiguidades e comparação dos adicionais. |
 | [Decisões pendentes](docs/DECISOES_PENDENTES.md) | Alternativas, impactos e pontos a esclarecer antes das decisões de implementação. |
