@@ -207,11 +207,11 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Responsáveis:** Implementação, revisão técnica e validação funcional a definir.
 - **Status:** 🟠 AGUARDANDO REVISÃO.
 - **Critérios de conclusão:** Fichas com limites, dependências, requisitos e aceites verificáveis. Marco mínimo delimitado, matriz acadêmica completa e fluxo de seleção e manutenção verificável.
-- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. O [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) foi integrado a `docs/04-agents-definitivo` em `7545b60`. Revisão humana, validação funcional e integração na `main` pendentes.
+- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. O [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) foi integrado a `docs/04-agents-definitivo` em `7545b60`. O [PR complementar #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) propõe para a `main` somente o commit original da Fase 05. Revisão humana, validação funcional e integração na `main` pendentes.
 
 ## Fase 06
 
-**Inicialização técnica** · 🔵 EM ANDAMENTO
+**Inicialização técnica** · 🟠 AGUARDANDO REVISÃO
 
 Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 identificadas, executável e testes iniciais compilados e revisão da integração da raylib registrada.
 
