@@ -211,7 +211,7 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 
 ## Fase 06
 
-**Inicialização técnica** · ⚪ PENDENTE
+**Inicialização técnica** · 🔵 EM ANDAMENTO
 
 Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 identificadas, executável e testes iniciais compilados e revisão da integração da raylib registrada.
 
