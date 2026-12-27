@@ -9,9 +9,9 @@
 | Semestre | 2026.2 |
 | Linguagem | C++20 |
 | Última atualização | 2026-12-26 |
-| Fase atual | [05 — Planejamento detalhado do backlog](BACKLOG.md#fase-05) |
-| Situação geral | 🟠 AGUARDANDO REVISÃO — backlog consolidado |
-| Próxima tarefa elegível | [06.01 — Ambiente Windows e acesso ao repositório](docs/backlog/06.md#0601), assim que a Fase 06 for autorizada e a base e a reserva forem confirmadas. |
+| Fase atual | [06 — Inicialização técnica](BACKLOG.md#fase-06) |
+| Situação geral | 🔵 EM ANDAMENTO — ambiente verificado na 06.01, com revisão humana pendente |
+| Próxima tarefa prevista | [06.02 — Build modular, primeiro executável e CTest](docs/backlog/06.md#0602). Confirmar autorização específica, base com a 06.01 e reserva antes de iniciar. |
 | Marco colaborativo | ⚪ PENDENTE · 0 de 7 tarefas concluídas. [Base inicial para desenvolvimento colaborativo](BACKLOG.md#base-inicial-para-desenvolvimento-colaborativo) |
 
 ## Resumo executivo
@@ -20,7 +20,7 @@ As fases 00, 00-A e 01 registraram os requisitos, o acompanhamento e a visão de
 
 A Fase 04 documentou o fluxo colaborativo de agentes. O [PR #4](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/4) ainda estava aberto na preparação da Fase 05. A branch de planejamento parte da versão tecnicamente concluída desse guia, com a dependência registrada no backlog. [Base da Fase 05](BACKLOG.md#fase-05)
 
-A Fase 05 detalhou as tarefas de desenvolvimento, os testes por entrega e a cobertura acadêmica. Os primeiros sete itens conduzem à base executável para os colegas. A execução técnica do jogo começa na Fase 06 quando autorizada.
+A Fase 05 detalhou as tarefas de desenvolvimento, os testes por entrega e a cobertura acadêmica. A Fase 06 começou pela 06.01, que instalou e verificou a toolchain UCRT64 nesta máquina. Os primeiros sete itens conduzem à base executável para os colegas. [Preparo e diagnóstico](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell)
 
 ## Indicadores de progresso
 
@@ -30,12 +30,12 @@ A Fase 05 detalhou as tarefas de desenvolvimento, os testes por entrega e a cobe
 | --- | --- |
 | Macrofases | 14 |
 | Macrofases concluídas | 3 (00, 00-A e 01) |
-| Macrofases em andamento | 1 (02) |
+| Macrofases em andamento | 2 (02 e 06) |
 | Macrofases aguardando revisão | 3 (03, 04 e 05) |
 | Macrofases aguardando validação | 0 |
 | Macrofases bloqueadas | 0 |
-| Macrofases pendentes | 7 (06 a 12) |
-| Conclusão técnica documentada com revisão pendente | 5 tarefas (02.01, 02.02, 03, 04 e 05) |
+| Macrofases pendentes | 6 (07 a 12) |
+| Entregas técnicas com revisão pendente | 6 tarefas (02.01, 02.02, 03, 04, 05 e 06.01) |
 | Decisões resolvidas no registro técnico | 18, incluindo DP-01 a DP-09 com revisão humana pendente |
 | Decisões provisórias | 5 |
 | Decisões pendentes | 3 (DP-20, DP-24 e DP-26) |
@@ -45,9 +45,9 @@ A Fase 05 detalhou as tarefas de desenvolvimento, os testes por entrega e a cobe
 
 | Estado | Total | Documentação (00 a 05) | Desenvolvimento e entrega (06 a 12) |
 | --- | ---: | ---: | ---: |
-| ⚪ PENDENTE | 53 | 0 | 53 |
+| ⚪ PENDENTE | 52 | 0 | 52 |
 | 🔵 EM ANDAMENTO | 0 | 0 | 0 |
-| 🟠 AGUARDANDO REVISÃO | 5 | 5 | 0 |
+| 🟠 AGUARDANDO REVISÃO | 6 | 5 | 1 |
 | 🟡 AGUARDANDO VALIDAÇÃO | 0 | 0 | 0 |
 | 🔴 BLOQUEADO | 0 | 0 | 0 |
 | 🟢 CONCLUÍDO | 3 | 3 | 0 |
@@ -64,7 +64,7 @@ A macrofase 02 está aberta com suas duas tarefas em revisão. A contagem do bac
 | Requisitos adicionais atendidos | 0 |
 | Requisitos não funcionais atendidos | 0 de 5 |
 | Testes do jogo executados / aprovados / reprovados | 0 / 0 / 0 |
-| Estado da compilação | Pendente de inicialização técnica |
+| Estado da compilação | Sondas de C e C++20 aprovadas na 06.01. O build do jogo será criado na 06.02. |
 
 A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITOS.md#da-01)
 
@@ -79,7 +79,7 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 | [Fase 03](BACKLOG.md#fase-03) | Arquitetura e padrões | 🟠 AGUARDANDO REVISÃO |
 | [Fase 04](BACKLOG.md#fase-04) | Consolidação do AGENTS.md | 🟠 AGUARDANDO REVISÃO |
 | [Fase 05](BACKLOG.md#fase-05) | Planejamento detalhado do backlog | 🟠 AGUARDANDO REVISÃO |
-| [Fase 06](BACKLOG.md#fase-06) | Inicialização técnica | ⚪ PENDENTE |
+| [Fase 06](BACKLOG.md#fase-06) | Inicialização técnica | 🔵 EM ANDAMENTO |
 | [Fase 07](BACKLOG.md#fase-07) | Base executável e marco colaborativo | ⚪ PENDENTE |
 | [Fase 08](BACKLOG.md#fase-08) | Fundamentos da simulação | ⚪ PENDENTE |
 | [Fase 09](BACKLOG.md#fase-09) | Jogabilidade e regras da partida | ⚪ PENDENTE |
@@ -95,17 +95,18 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 | [02.02 — Consolidação das tecnologias do projeto](BACKLOG.md#0202--consolidação-das-tecnologias-do-projeto) | 🟠 AGUARDANDO REVISÃO | Concluída · Stack e estratégia de ambiente documentadas | Pendente | Pendente | [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2) integrado |
 | [03 — Arquitetura e padrões](BACKLOG.md#fase-03) | 🟠 AGUARDANDO REVISÃO | Concluída · Módulos, contratos, diretórios e testes documentados | Pendente | Pendente | [PR #3](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/3) integrado em `a3b17db` |
 | [04 — Consolidação do AGENTS.md](BACKLOG.md#fase-04) | 🟠 AGUARDANDO REVISÃO | Concluída · Guia operacional e dez simulações conceituais | Pendente | Pendente | Pendente · [PR #4](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/4) aberto na definição da base |
-| [05 — Planejamento detalhado do backlog](BACKLOG.md#fase-05) | 🟠 AGUARDANDO REVISÃO | Concluída · Backlog, marco, rastreabilidade e auditoria documental | Pendente | Pendente | Pendente · branch dependente registrada no backlog |
+| [05 — Planejamento detalhado do backlog](BACKLOG.md#fase-05) | 🟠 AGUARDANDO REVISÃO | Concluída · Backlog, marco, rastreabilidade e auditoria documental | Pendente | Pendente | Pendente · [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) aberto |
+| [06.01 — Ambiente Windows e acesso ao repositório](docs/backlog/06.md#0601) | 🟠 AGUARDANDO REVISÃO | Concluída · Ferramentas, acesso e sondas UCRT64 verificados em uma máquina | Pendente | Pendente | Pendente · [reserva](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/6) |
 
 ## Últimas alterações
 
 | Data | Etapa | Entrega | Resultado da validação |
 | --- | --- | --- | --- |
+| 2026-12-26 | 06.01 | Preparação Windows/UCRT64 e guia reproduzível. | Origem, versões e alvo verificados. C e C++20 compilaram e executaram em sondas isoladas. As demais máquinas ainda precisam de verificação. |
 | 2026-12-26 | 05 | Backlog definitivo, marco colaborativo e cobertura acadêmica. | Dependências, aceites, links, indicadores e dez cenários de continuidade conferidos. Revisão e validação humanas pendentes. |
 | 2026-12-26 | 04 | Guia operacional para agentes e fluxo colaborativo. | Dez cenários conceituais, links internos e indicadores conferidos. Revisão e validação humanas pendentes. |
 | 2026-12-26 | Ajuste de fluxo | Dependências técnicas e revisões humanas separadas no planejamento documental. | Política, estados e base da arquitetura conferidos. |
 | 2026-12-26 | 03 | Arquitetura modular, estrutura de diretórios e estratégia de testes e colaboração. | Grafo de dependências, cobertura, links e indicadores conferidos documentalmente. Revisão e validação humanas pendentes. |
-| 2026-12-26 | 02.02 | Consolidação das tecnologias, inventário local e plano de preparação do ambiente. | Compatibilidade esperada, fontes, critérios e indicadores conferidos documentalmente. Validação prática prevista para a Fase 06. |
 
 Entregas anteriores permanecem no histórico do Git.
 
@@ -113,13 +114,13 @@ Entregas anteriores permanecem no histórico do Git.
 
 - **Balanceamento experimental.** Validar ritmo de XP e ondas, duração e dificuldade do chefe, atributos complementares, recompensas e pesos do ranking. [Game Design](docs/GAME_DESIGN.md#18-revisão-documental-e-ensaios-futuros)
 - **Esclarecimentos acadêmicos.** Confirmar expectativa de RNF03, o que diferenciaria RF39 de RF02 e as condições de entrega acadêmica. O design já planeja três inimigos comuns mais o chefe e aprimoramentos tanto na subida de nível quanto nos baús. [Análise](docs/ANALISE_REQUISITOS.md#ambiguidades-inconsistências-e-lacunas)
-- **Ambiente Windows.** Confirmar as ferramentas e permissões nas máquinas da equipe e da apresentação. Nesta máquina, CMake e Ninja de UCRT64 ainda precisam ser instalados na Fase 06. [Inventário](docs/TECNOLOGIAS.md#inventário-local)
-- **Revisão e validação humanas.** A equipe ainda deve revisar e validar 02.01, 02.02, 03, 04 e 05. A verificação da versão mínima de GCC segue no checklist da 02.02. [Acompanhamento das entregas](#acompanhamento-das-entregas) · [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2)
-- **Liberação da inicialização técnica.** A Fase 06 aguarda autorização. Conferir a revisão de referência e a reserva da 06.01 antes de iniciar.
+- **Ambiente Windows.** GCC/G++, CMake, Ninja e CTest de UCRT64 estão disponíveis no ambiente verificado. Cada integrante deve validar ferramentas, permissões e acesso em sua máquina. O ambiente da apresentação também está pendente. [Diagnóstico da 06.01](docs/TECNOLOGIAS.md#diagnóstico-da-0601)
+- **Revisão e validação humanas.** A equipe ainda deve revisar e validar 02.01, 02.02, 03, 04, 05 e 06.01. A verificação da versão mínima de GCC segue no checklist da 02.02. [Acompanhamento das entregas](#acompanhamento-das-entregas) · [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2)
+- **Próxima execução.** A autorização atual cobre a 06.01. Para a 06.02, confirmar autorização, a revisão que fornece a configuração da 06.01 e a reserva por ID.
 
 ## Continuidade do desenvolvimento
 
-1. **Ponto de retomada.** Quando a Fase 06 for autorizada, abrir [06.01](docs/backlog/06.md#0601) e confirmar a base, o ambiente e a reserva. Para qualquer preparação dependente de documentos ainda fora da `main`, aplicar a política documentada de branches e registrar a origem. [AGENTS.md](AGENTS.md#dependências-técnicas-e-revisões-humanas)
+1. **Ponto de retomada.** A [06.01](docs/backlog/06.md#0601) tem evidências locais e aguarda revisão. Para iniciar a [06.02](docs/backlog/06.md#0602), confirmar autorização, uma revisão consultável com a 06.01 e a reserva. Repetir o diagnóstico UCRT64 na sessão de trabalho. Para insumos fora da `main`, registrar a revisão de origem e seguir as regras de revisão e integração. [AGENTS.md](AGENTS.md#dependências-técnicas-e-revisões-humanas)
 2. **Consulta inicial.** Usar o protocolo do [AGENTS.md](AGENTS.md#1-iniciar-ou-retomar), o [índice do backlog](BACKLOG.md#índice-por-macrofase) e as fontes vinculadas à ficha. Verificar a ocupação compartilhada e a dependência real antes de editar.
 3. **Marco para a equipe.** A passagem aos colegas ocorre após [07.04](docs/backlog/07.md#0704). As frentes de regras, apresentação e dados ou qualidade seguem os contratos e as dependências descritos no [planejamento de colaboração](BACKLOG.md#trabalho-em-paralelo).
 4. **Diretrizes e validações pendentes.** Preservar a fantasia gótica original, a arena, a escolha dos adicionais RF35/RF38 e a arquitetura com simulação separada. Validar stack, compilação e CTest em Windows, e medir o desempenho e a curva de jogo nos cenários planejados. [Tecnologias](docs/TECNOLOGIAS.md#preparação-futura-do-ambiente) · [Testes](docs/ARQUITETURA.md#7-estratégia-de-testes)
