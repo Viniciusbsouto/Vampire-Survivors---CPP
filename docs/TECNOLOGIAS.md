@@ -192,7 +192,7 @@ Procedimento da [06.01](backlog/06.md#0601). Use a revisão de trabalho indicada
 
 4. Confirme arquitetura `X64`, GCC e G++ da mesma versão, pelo menos 16.1 conforme DP-04, e alvo `x86_64-w64-mingw32`. Para GCC, G++, CMake, Ninja e CTest, a resolução deve apontar para o mesmo `ucrt64\bin`. O alvo do GCC também aparece em outros ambientes MinGW. Use a origem do executável e o pacote `mingw-w64-ucrt-x86_64-*` para distinguir UCRT64 de MINGW64. Se uma ferramenta apontar para Git, OSGeo4W ou outro ambiente, corrija a precedência da sessão. Confira também se `CC`, `CXX` ou variáveis `CMAKE_*` alteram a configuração pretendida antes de configurar um build. [Ambientes MSYS2](https://www.msys2.org/docs/environments/)
 
-A 06.02 define os presets e o primeiro build do projeto. A raylib e o SQLite serão obtidos pelo build nas tarefas [06.03](backlog/06.md#0603) e [11.01](backlog/11.md#1101), respectivamente.
+Com a sessão preparada, siga o [build inicial da 06.02](#build-inicial-da-0602). A raylib e o SQLite serão obtidos pelo build nas tarefas [06.03](backlog/06.md#0603) e [11.01](backlog/11.md#1101), respectivamente.
 
 ### Diagnóstico da 06.01
 
@@ -211,4 +211,27 @@ A atualização completa do MSYS2 instalou CMake, CTest e Ninja e atualizou GCC/
 
 As sondas locais de C e C++20 foram compiladas a partir da entrada padrão, vinculadas e executadas com código de saída zero. A sonda C++ verificou o modo C++20, largura de ponteiro de 64 bits e uso de `std::span`. A inspeção do executável mostrou importações `api-ms-win-crt-*` e `libstdc++-6.dll`. Os binários temporários foram removidos.
 
-A verificação ainda precisa ser repetida nas outras duas máquinas e no ambiente da apresentação. Configuração e compilação CMake/Ninja do jogo, descoberta de testes do projeto pelo CTest e validação em checkout limpo serão feitas nas tarefas correspondentes.
+A verificação ainda precisa ser repetida nas outras duas máquinas e no ambiente da apresentação. A [06.02](#build-inicial-da-0602) registra a primeira compilação do projeto e a [07.04](backlog/07.md#0704) prevê a validação do marco em checkout limpo.
+
+### Build inicial da 06.02
+
+Use uma revisão que contenha a [06.02](backlog/06.md#0602), na raiz do repositório, na mesma sessão PowerShell em que o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell) foi conferido. O build inicial declara CMake 3.21 como mínimo pelo esquema 3 dos presets. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. A versão mínima declarada não foi executada. [Presets](https://cmake.org/cmake/help/v3.21/manual/cmake-presets.7.html)
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+.\build\debug\vigilia_do_ossario.exe
+ctest --preset debug -N
+ctest --preset debug
+
+cmake --preset release
+cmake --build --preset release
+.\build\release\vigilia_do_ossario.exe
+ctest --preset release
+```
+
+O diagnóstico deve exibir `C++ standard macro: 202002` e `Pointer width: 64 bits`. O CTest deve descobrir e aprovar `core.build_info`. Em caso de falha, confira a saída do comando antes de passar ao próximo. Com uma configuração reusada, confira os caminhos de compilador e Ninja em `CMakeCache.txt` e o modo de linguagem em `compile_commands.json`. Após trocar a toolchain, escolha um diretório novo, por exemplo com `cmake --preset debug -B build/verificacao-debug`, seguido de `cmake --build build/verificacao-debug` e `ctest --test-dir build/verificacao-debug --output-on-failure --no-tests=error`.
+
+Os presets compartilham Ninja, seleção de `gcc` e `g++` pela sessão e descoberta obrigatória de testes. Debug e Release usam diretórios e caches próprios em `build/`. O CMake detecta compiladores C e C++, usa C++20 ISO nos alvos atuais e aplica avisos do GCC aos alvos do projeto. `ossario_core` fornece o diagnóstico por valor. `vigilia_do_ossario` imprime esse diagnóstico e `ossario_build_info_test` verifica os dados diretamente, sem depender do executável da aplicação. Os dois executáveis dependem de `ossario_core`. O teste é habilitado pelo `BUILD_TESTING` e usa códigos de saída que funcionam também em Release. [CTest](https://cmake.org/cmake/help/v3.21/module/CTest.html)
+
+Mantenha artefatos em `build/`, ajustes pessoais em `CMakeUserPresets.json` e dados locais em `data/` caso precise desses diretórios. Esses caminhos estão no `.gitignore`. A execução de desenvolvimento usa as DLLs resolvidas pela sessão UCRT64. A distribuição final permanece em [DP-20](DECISOES_PENDENTES.md#dp-20).
