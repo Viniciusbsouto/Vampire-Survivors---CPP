@@ -17,10 +17,15 @@ add_library(ossario_core STATIC src/core/build_info.cpp)
 target_include_directories(ossario_core PUBLIC src/core/public)
 target_compile_features(ossario_core PUBLIC cxx_std_20)
 
-add_executable(vigilia_do_ossario src/application/main.cpp)
-target_link_libraries(vigilia_do_ossario PRIVATE ossario_core)
+set(window_source src/presentation/window.cpp)
+add_library(ossario_presentation STATIC ${window_source})
+target_include_directories(ossario_presentation PUBLIC src/presentation/public)
+target_link_libraries(ossario_presentation PRIVATE raylib)
 
-set(project_targets ossario_core vigilia_do_ossario)
+add_executable(vigilia_do_ossario src/application/main.cpp)
+target_link_libraries(vigilia_do_ossario PRIVATE ossario_presentation)
+
+set(project_targets ossario_core ossario_presentation vigilia_do_ossario)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -32,7 +37,15 @@ if(BUILD_TESTING)
     target_link_libraries(ossario_raylib_link_test PRIVATE raylib)
     add_test(NAME raylib.link COMMAND ossario_raylib_link_test)
 
-    list(APPEND project_targets ossario_build_info_test ossario_raylib_link_test)
+    # Compile the real window code against test definitions of the raylib calls.
+    add_executable(ossario_window_lifecycle_test tests/unit/window_lifecycle_test.cpp ${window_source})
+    target_include_directories(ossario_window_lifecycle_test PRIVATE
+        src/presentation/public
+        $<TARGET_PROPERTY:raylib,INTERFACE_INCLUDE_DIRECTORIES>
+    )
+    add_test(NAME presentation.window_lifecycle COMMAND ossario_window_lifecycle_test)
+
+    list(APPEND project_targets ossario_build_info_test ossario_raylib_link_test ossario_window_lifecycle_test)
 endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")

@@ -1,10 +1,17 @@
-#include "ossario/core/build_info.hpp"
+#include "ossario/presentation/window.hpp"
 
+#include <cstdlib>
 #include <iostream>
 
 int main() {
-    const auto info = ossario::core::buildInfo();
-    std::cout << "Vigilia do Ossario\n"
-              << "C++ standard macro: " << info.cppStandard << '\n'
-              << "Pointer width: " << info.pointerBits << " bits\n";
+    const ossario::presentation::Window window;
+    if (!window.isReady()) {
+        std::cerr << "Vigilia do Ossario: falha ao inicializar a janela grafica.\n";
+        return EXIT_FAILURE;
+    }
+
+    while (!window.shouldClose()) {
+        window.drawFrame();
+    }
+    return EXIT_SUCCESS;
 }

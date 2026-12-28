@@ -219,7 +219,7 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 
 ## Fase 07
 
-**Base executável e marco colaborativo** · ⚪ PENDENTE
+**Base executável e marco colaborativo** · 🔵 EM ANDAMENTO
 
 Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. Demonstrar a base em checkout limpo conforme 07.04.
 
