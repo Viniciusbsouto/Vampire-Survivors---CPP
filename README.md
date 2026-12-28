@@ -4,7 +4,9 @@ Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O ob
 
 ## Estado do projeto
 
-O projeto está em preparação documental. O [STATUS.md](STATUS.md) é a referência principal para acompanhar o progresso, a fase atual e a próxima atividade.
+O projeto está na inicialização técnica. A revisão da [tarefa 06.02](docs/backlog/06.md#0602) fornece um executável de diagnóstico em console e o primeiro teste pelo CTest. O [STATUS.md](STATUS.md) acompanha as entregas e o estado de integração de cada uma.
+
+Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell) e siga os [comandos de build, execução e testes](docs/TECNOLOGIAS.md#build-inicial-da-0602).
 
 ## Documentação
 
