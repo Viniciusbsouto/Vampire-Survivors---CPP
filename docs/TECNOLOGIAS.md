@@ -326,3 +326,71 @@ Use os [comandos de configuração, compilação, CTest e execução](#loop-e-va
 **Execução gráfica em um Windows.** Menu e instruções conferidos em 1280 × 720. Acentos, destaque, aviso das opções futuras e retorno à seleção ficaram legíveis. A minimização e a recuperação de foco preservaram as instruções. O redimensionamento revelou névoa fora da composição. O recorte da ilustração corrigiu o problema, conferido em 1280 × 501. Em janelas muito pequenas, a escala uniforme reduz também os textos. Sair e X em Release e Alt+F4 em Debug encerraram com código 0, liberação dos recursos gráficos, um fechamento por execução e nenhum processo restante.
 
 **Evidências locais.** Em `build/0703-validacao/`, os arquivos `menu.png`, `instrucoes.png` e `redimensionada.png` vieram do framebuffer da aplicação com captura temporária ligada à parte. Os executáveis dos presets dispensam essa instrumentação. Os logs `final-sair.log`, `release-x.log` e `final-alt.log` registram as saídas sem instrumentação. A revisão independente, a validação funcional humana e a reprodução em checkout limpo continuam pendentes.
+
+### Aceite em checkout limpo da 07.04
+
+O ensaio deve usar a revisão `20660052569725317e447643298b12edf40091ad`, que inclui o menu integrado pelo [PR #20](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/20). O PR registra builds limpos, CTest e ensaio gráfico da 07.03 em Windows. O [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) registra um checkout isolado da revisão anterior ao menu. O ensaio obrigatório da [07.04](backlog/07.md#0704) em um clone novo da revisão integrada permanece pendente.
+
+#### Roteiro Windows UCRT64
+
+1. Em PowerShell, clone o repositório em um diretório novo cujo caminho contenha espaços e acentos. Confirme a revisão, a árvore limpa e a ausência de build anterior.
+
+   ```powershell
+   $revisao = '20660052569725317e447643298b12edf40091ad'
+   $checkout = Join-Path $env:USERPROFILE 'Vampire Survivors - validação 07.04'
+   if (Test-Path -LiteralPath $checkout) { throw 'Escolha um caminho novo para o clone.' }
+
+   git clone https://github.com/Viniciusbsouto/Vampire-Survivors---CPP.git "$checkout"
+   if ($LASTEXITCODE -ne 0) { throw 'Falha no clone.' }
+   Set-Location -LiteralPath $checkout -ErrorAction Stop
+   git switch --detach $revisao
+   if ($LASTEXITCODE -ne 0) { throw 'Falha ao selecionar a revisão de aceite.' }
+   $confirmada = git rev-parse HEAD
+   if ($LASTEXITCODE -ne 0 -or $confirmada -ne $revisao) { throw 'Revisão de aceite divergente.' }
+   $alteracoes = git status --porcelain=v1 --untracked-files=all
+   if ($LASTEXITCODE -ne 0 -or $alteracoes) { throw 'O checkout deve estar limpo.' }
+   if (Test-Path -LiteralPath 'build') { throw 'O clone deve partir sem build anterior.' }
+   $confirmada
+   ```
+
+2. Abra a pasta clonada no Codex. Na raiz do clone, prepare o [PowerShell com UCRT64](#preparo-do-ambiente-windows-em-powershell) e registre a versão do Windows, a arquitetura, a origem dos executáveis e as versões de GCC, G++, CMake, Ninja e CTest. Use os presets versionados e a [raylib fixada](#integração-da-raylib-na-0603).
+
+3. Configure, compile, confira a descoberta dos seis testes e execute o CTest. Abra o jogo em cada preset. Interrompa ao encontrar falha e registre o comando e a saída.
+
+   ```powershell
+   foreach ($preset in 'debug', 'release') {
+       cmake --preset $preset
+       if ($LASTEXITCODE -ne 0) { throw "Falha ao configurar $preset." }
+       cmake --build --preset $preset
+       if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar $preset." }
+       ctest --preset $preset -N
+       if ($LASTEXITCODE -ne 0) { throw "Falha na descoberta dos testes em $preset." }
+       ctest --preset $preset --output-on-failure
+       if ($LASTEXITCODE -ne 0) { throw "Falha nos testes em $preset." }
+       & ".\build\$preset\vigilia_do_ossario.exe"
+       if ($LASTEXITCODE -ne 0) { throw "Saída diferente de zero em $preset." }
+   }
+   git status --porcelain=v1 --untracked-files=all
+   ```
+
+4. Na janela, confira o foco inicial, o destaque e a navegação circular com ↑ e ↓. Use Enter para abrir Instruções, Esc para voltar, e confirme que Iniciar Jogo e Ranking exibem “Em breve”. Encerre por Sair. Para conferir o fechamento pelo sistema, reabra e feche pelo X em uma execução separada. Registre o código de saída, o comportamento observado e a ausência do processo após fechar.
+
+5. Registre na [Issue #21](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/21) e na [ficha da 07.04](backlog/07.md#0704) o responsável, o ambiente, o caminho de teste, a revisão, os comandos e os resultados por preset. Registre separadamente o parecer de revisão técnica independente, o resultado da validação funcional e a integração do registro. Para selecionar a próxima tarefa após o marco, siga o [AGENTS.md](../AGENTS.md#2-seleção-reserva-e-estados) e confirme a disponibilidade no [backlog](../BACKLOG.md#seleção-e-registro-da-tarefa).
+
+#### Ensaio complementar em Linux
+
+Em 2026-12-28, no checkout local de `2066005`, a imagem `vigilia-dev:trixie` usou Debian 13.8 em Docker, GCC/G++ 14.2.0, CMake/CTest 3.31.6, Ninja 1.12.1 e raylib 6.2. Os presets Debug e Release configuraram e compilaram a aplicação, incluindo a produção do executável `vigilia_do_ossario` em cada configuração.
+
+| Teste nos logs do CTest | Debug | Release |
+| --- | --- | --- |
+| `core.build_info` | Passou | Passou |
+| `raylib.link` | Passou | Passou |
+| `presentation.window_lifecycle` | Passou | Passou |
+| `application.fixed_step` | Passou | Passou |
+| `application.game_loop` | Passou | Passou |
+| `application.menu` | Passou | Passou |
+| Total | 6/6 | 6/6 |
+
+Em ambos os presets, a janela X11 abriu em 1280 × 720 com renderização `llvmpipe`. O encerramento pelo evento `WM_DELETE_WINDOW` retornou código 0 e o log registrou `Window closed successfully` nas duas execuções. Guilherme Ribeiro Liebig registrou a aprovação de nove verificações manuais adicionais do menu em Linux, incluindo navegação, destaque, instruções, retorno, indicação de opções indisponíveis e encerramento.
+
+Os resultados acima foram conferidos nos logs locais `build/docker/ctest-presets.log`, `build/docker/ctest-final.log`, `build/docker/x11-debug.log` e `build/docker/x11-release.log`. O aceite da 07.04 continua condicionado ao ensaio Windows descrito acima.
