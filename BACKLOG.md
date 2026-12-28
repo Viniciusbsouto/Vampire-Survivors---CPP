@@ -194,7 +194,7 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Responsáveis:** Desenvolvimento a definir, revisão técnica a definir e validação funcional a definir.
 - **Data de início:** 2026-12-26.
 - **Entrega técnica:** [AGENTS.md](AGENTS.md) consolidado com leitura contextual, reserva de tarefas, fluxo de revisão, controles de qualidade, comandos em linguagem natural e recuperação de sessão.
-- **Validação:** Dez cenários conceituais e consistência documental conferidos. Revisão humana, validação funcional e integração na `main` pendentes.
+- **Validação:** Dez cenários conceituais e consistência documental conferidos. Revisão humana e validação funcional pendentes. O [PR #4](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/4) foi integrado à `main` em `1ae4ffe`.
 
 ## Fase 05
 
@@ -207,11 +207,11 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Responsáveis:** Implementação, revisão técnica e validação funcional a definir.
 - **Status:** 🟠 AGUARDANDO REVISÃO.
 - **Critérios de conclusão:** Fichas com limites, dependências, requisitos e aceites verificáveis. Marco mínimo delimitado, matriz acadêmica completa e fluxo de seleção e manutenção verificável.
-- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. Revisão humana, validação funcional e integração na `main` pendentes.
+- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. O [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) foi integrado a `docs/04-agents-definitivo` em `7545b60`. O [PR complementar #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) propõe para a `main` somente o commit original da Fase 05. Revisão humana, validação funcional e integração na `main` pendentes.
 
 ## Fase 06
 
-**Inicialização técnica** · ⚪ PENDENTE
+**Inicialização técnica** · 🟠 AGUARDANDO REVISÃO
 
 Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 identificadas, executável e testes iniciais compilados e revisão da integração da raylib registrada.
 
@@ -219,9 +219,9 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 
 ## Fase 07
 
-**Base executável e marco colaborativo** · ⚪ PENDENTE
+**Base executável e marco colaborativo** · 🔵 EM ANDAMENTO
 
-Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. Demonstrar a base em checkout limpo conforme 07.04.
+Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) aguardam revisão. Faltam o menu e a demonstração em checkout limpo conforme 07.04.
 
 [Consultar as 4 tarefas da Fase 07](docs/backlog/07.md).
 

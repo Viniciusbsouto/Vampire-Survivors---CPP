@@ -2,7 +2,7 @@
 
 [Projeto](../README.md) · [Acompanhamento](../STATUS.md) · [Backlog da Fase 02](../BACKLOG.md#fase-02) · [Registro de decisões](DECISOES_PENDENTES.md)
 
-[Stack consolidada](#stack-consolidada) · [Inventário local](#inventário-local) · [Preparação futura do ambiente](#preparação-futura-do-ambiente)
+[Stack consolidada](#stack-consolidada) · [Inventário local](#inventário-local) · [Preparação futura do ambiente](#preparação-futura-do-ambiente) · [Preparo em PowerShell](#preparo-do-ambiente-windows-em-powershell)
 
 ## Padrão de C++
 
@@ -124,7 +124,7 @@ A escolha técnica abaixo se baseia na documentação oficial e no inventário d
 
 ### Inventário local
 
-Levantamento somente de leitura em 2026-12-26. Consultados o `PATH` da sessão, o diretório `ucrt64/bin` da instalação encontrada e o catálogo de pacotes instalados do MSYS2. As versões abaixo descrevem esta máquina.
+Levantamento histórico da 02.02, somente de leitura, em 2026-12-26. Consultados o `PATH` da sessão, o diretório `ucrt64/bin` da instalação encontrada e o catálogo de pacotes instalados do MSYS2. As versões abaixo descrevem esta máquina.
 
 | Item | Resultado observado |
 | --- | --- |
@@ -136,7 +136,7 @@ Levantamento somente de leitura em 2026-12-26. Consultados o `PATH` da sessão, 
 | raylib e SQLite | Os pacotes UCRT64 de raylib e SQLite não constam no catálogo local instalado. O `sqlite3` `3.54.1` no `PATH` vem do OSGeo4W. O jogo futuramente usará a amalgamação fixada no build. |
 | Variáveis da sessão | `MSYSTEM` informa `MINGW64` e `MINGW_PREFIX` está definida. `CC`, `CXX`, `CMAKE_GENERATOR`, `CMAKE_PREFIX_PATH` e `MSYS2_PATH_TYPE` estão ausentes. O ambiente de compilação do projeto deverá selecionar explicitamente UCRT64. |
 
-Nesta máquina, os pacotes que faltam para o fluxo escolhido são CMake e Ninja de UCRT64, além da preparação do acesso ao GCC já instalado. Raylib e SQLite serão obtidos pelo build na preparação futura. A inspeção identificou ferramentas e versões. Compilação, linkagem e execução de testes continuam pendentes.
+No levantamento da 02.02, faltavam CMake e Ninja de UCRT64 e a preparação do acesso ao GCC já instalado. Consulte o [preparo em PowerShell](#preparo-do-ambiente-windows-em-powershell) para a configuração da 06.01. Raylib e SQLite serão obtidos pelo build na preparação futura. A inspeção identificou ferramentas e versões. Compilação, linkagem e execução de testes continuam pendentes.
 
 ### Preparação futura do ambiente
 
@@ -146,3 +146,173 @@ Nesta máquina, os pacotes que faltam para o fluxo escolhido são CMake e Ninja 
 4. **Fixar as bibliotecas e compilar.** Na primeira integração, selecionar releases oficiais compatíveis e registrar versão e commit da raylib, URL/versão e resumo de integridade do SQLite, licenças, flags relevantes e versões validadas de GCC, CMake e Ninja. O build comum declarará essas referências e poderá reutilizar fontes em cache se corresponderem às versões fixadas. Como o MSYS2 é de atualização contínua, repetir a compilação e os testes após atualizar o conjunto de ferramentas. Os presets compartilhados serão a entrada comum para configurar, compilar e executar testes. [FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html) · [SQLite](https://www.sqlite.org/download.html)
 5. **Executar e registrar testes.** Na inicialização técnica, verificar em checkout limpo a configuração, compilação, linkagem, descoberta de testes no CTest e execução dos testes disponíveis, com log de falhas. Confirmar os binários e dependências de runtime no ambiente de apresentação quando o executável estiver pronto. O formato de distribuição segue aberto em [DP-20](DECISOES_PENDENTES.md#dp-20).
 6. **Iniciar uma tarefa autorizada.** Com a base técnica validada, criar uma branch a partir da revisão de referência anunciada pela equipe. Implementar uma tarefa por vez e anexar as evidências de build e testes pertinentes à revisão. [Fluxo de trabalho](../AGENTS.md)
+
+### Preparo do ambiente Windows em PowerShell
+
+Procedimento da [06.01](backlog/06.md#0601). Use a revisão de trabalho indicada para a tarefa, com as decisões da 02.02 e o backlog da Fase 05 disponíveis. Cada integrante valida a própria máquina.
+
+1. Instale o [Git for Windows](https://git-scm.com/download/win) e o [MSYS2](https://www.msys2.org/) se estiverem ausentes. Em um PowerShell, clone o repositório se ainda não houver uma cópia e confira a raiz, o remoto e o acesso de leitura. Configure sua própria autoria no Git local ao repositório, se necessário.
+
+   ```powershell
+   git clone https://github.com/Viniciusbsouto/Vampire-Survivors---CPP.git
+   Set-Location -LiteralPath 'Vampire-Survivors---CPP'
+   git rev-parse --show-toplevel
+   git remote -v
+   git fetch origin
+   git ls-remote --exit-code origin HEAD
+   ```
+
+2. No terminal **MSYS2 UCRT64**, confira se `echo "$MSYSTEM"` retorna `UCRT64`. Atualize o conjunto inteiro com `pacman -Syu`. Se a atualização do núcleo encerrar o terminal, abra novamente o UCRT64 e repita `pacman -Syu` antes de instalar as ferramentas com os comandos abaixo.
+
+   ```bash
+   pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+   pacman -Q msys2-runtime pacman mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+   ```
+
+   CTest acompanha o pacote CMake. Registre as versões obtidas, pois o catálogo do MSYS2 é atualizado continuamente. Se houver erro de atualização ou assinatura, use o procedimento oficial antes de continuar. [Atualização do MSYS2](https://www.msys2.org/docs/updating/)
+
+3. Abra um PowerShell pelo Windows. Se a sessão foi herdada de MINGW64, use um PowerShell independente ou isole o ambiente do processo antes de resolver ferramentas. Use a raiz do MSYS2 da sua máquina no exemplo abaixo. A mudança de `PATH` vale para o processo atual e seus filhos. Preserve as configurações globais, a autoria dos colegas e os caminhos locais fora dos arquivos versionados.
+
+   ```powershell
+   $raizMsys2 = 'C:\msys64'
+   $binUcrt64 = (Resolve-Path -LiteralPath (Join-Path $raizMsys2 'ucrt64\bin')).Path
+   $env:Path = "$binUcrt64;$env:Path"
+
+   [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+   [System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture
+   Get-Command git, gcc, g++, cmake, ninja, ctest -CommandType Application
+   gcc -dumpfullversion
+   gcc -dumpmachine
+   g++ -dumpfullversion
+   g++ -dumpmachine
+   cmake --version
+   ninja --version
+   ctest --version
+   ```
+
+4. Confirme arquitetura `X64`, GCC e G++ da mesma versão, pelo menos 16.1 conforme DP-04, e alvo `x86_64-w64-mingw32`. Para GCC, G++, CMake, Ninja e CTest, a resolução deve apontar para o mesmo `ucrt64\bin`. O alvo do GCC também aparece em outros ambientes MinGW. Use a origem do executável e o pacote `mingw-w64-ucrt-x86_64-*` para distinguir UCRT64 de MINGW64. Se uma ferramenta apontar para Git, OSGeo4W ou outro ambiente, corrija a precedência da sessão. Confira também se `CC`, `CXX` ou variáveis `CMAKE_*` alteram a configuração pretendida antes de configurar um build. [Ambientes MSYS2](https://www.msys2.org/docs/environments/)
+
+Com a sessão preparada, siga os [comandos de build](#build-inicial-da-0602) e confira os [pré-requisitos da raylib](#integração-da-raylib-na-0603). O SQLite pertence à [11.01](backlog/11.md#1101).
+
+### Diagnóstico da 06.01
+
+Verificado em 2026-12-26, na máquina que iniciou a fase. Windows e processo `X64`, versão do sistema `10.0.26300` e Windows PowerShell `5.1.26100.10248`. O PowerShell inicial herdava `MSYSTEM=MINGW64` e não resolvia as ferramentas de compilação no `PATH`. Foi usada uma sessão de diagnóstico isolada, com `C:\msys64\ucrt64\bin` em primeiro lugar, sem as variáveis de seleção MINGW64 herdadas e sem alteração persistente do `PATH`.
+
+| Ferramenta | Versão verificada | Origem ou resultado |
+| --- | --- | --- |
+| Git | `2.48.1.windows.1` | Git for Windows. Raiz, associação ao repositório, autoria para commits, `git fetch origin` e leitura de `origin HEAD` verificados. |
+| GitHub CLI | `2.106.1` | GitHub CLI. Consulta autenticada aos PRs e à reserva da 06.01. Ferramenta opcional para a equipe. |
+| MSYS2 e gerenciador | `msys2-runtime 3.6.12-1`, `pacman 6.1.0-34` | Instalação `C:\msys64`, terminal UCRT64 e `usr\bin\pacman.exe`. |
+| GCC e G++ | `16.2.0`, pacote `16.2.0-9` | `ucrt64\bin\gcc.exe` e `ucrt64\bin\g++.exe`, ambos do pacote UCRT64, alvo `x86_64-w64-mingw32`. |
+| CMake e CTest | `4.5.2`, pacote `4.5.2-1` | `ucrt64\bin\cmake.exe` e `ucrt64\bin\ctest.exe`. CMake reportou o gerador Ninja. |
+| Ninja | `1.13.2`, pacote `1.13.2-1` | `ucrt64\bin\ninja.exe`. |
+
+A atualização completa do MSYS2 instalou CMake, CTest e Ninja e atualizou GCC/G++ de 16.1.0 para 16.2.0. Houve avisos de execução nos ganchos do índice de ajuda GNU Info na instalação inicial. A conferência a seguir, pelo shell UCRT64, terminou sem atualizações pendentes, sem erros do banco de pacotes e com zero arquivos ausentes nos pacotes GCC, CMake e Ninja. A presença do índice foi conferida. O conteúdo integral do índice de ajuda ficou sem validação.
+
+As sondas locais de C e C++20 foram compiladas a partir da entrada padrão, vinculadas e executadas com código de saída zero. A sonda C++ verificou o modo C++20, largura de ponteiro de 64 bits e uso de `std::span`. A inspeção do executável mostrou importações `api-ms-win-crt-*` e `libstdc++-6.dll`. Os binários temporários foram removidos.
+
+A verificação ainda precisa ser repetida nas outras duas máquinas e no ambiente da apresentação. A [06.02](#build-inicial-da-0602) registra a primeira compilação do projeto e a [07.04](backlog/07.md#0704) prevê a validação do marco em checkout limpo.
+
+### Build inicial da 06.02
+
+Este registro descreve o diagnóstico das revisões 06.02 e 06.03. Para a revisão que inclui a 07.01, consulte a [execução da janela](#janela-e-validação-da-0701). Na raiz do repositório, use a sessão PowerShell com o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell). A 06.02 declarou CMake 3.21 pelo esquema 3 dos presets. A [06.03](#integração-da-raylib-na-0603) elevou o mínimo a 3.22 para compilar a raylib. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. [Presets](https://cmake.org/cmake/help/v3.22/manual/cmake-presets.7.html)
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+.\build\debug\vigilia_do_ossario.exe
+ctest --preset debug -N
+ctest --preset debug
+
+cmake --preset release
+cmake --build --preset release
+.\build\release\vigilia_do_ossario.exe
+ctest --preset release
+```
+
+O diagnóstico deve exibir `C++ standard macro: 202002` e `Pointer width: 64 bits`. O CTest deve descobrir e aprovar `core.build_info`. Em caso de falha, confira a saída do comando antes de passar ao próximo. Com uma configuração reusada, confira os caminhos de compilador e Ninja em `CMakeCache.txt` e o modo de linguagem em `compile_commands.json`. Após trocar a toolchain, escolha um diretório novo, por exemplo com `cmake --preset debug -B build/verificacao-debug`, seguido de `cmake --build build/verificacao-debug` e `ctest --test-dir build/verificacao-debug --output-on-failure --no-tests=error`.
+
+Os presets compartilham Ninja, seleção de `gcc` e `g++` pela sessão e descoberta obrigatória de testes. Debug e Release usam diretórios e caches próprios em `build/`. O CMake detecta compiladores C e C++, usa C++20 ISO nos alvos atuais e aplica avisos do GCC aos alvos do projeto. `ossario_core` fornece o diagnóstico por valor. `vigilia_do_ossario` imprime esse diagnóstico e `ossario_build_info_test` verifica os dados diretamente, sem depender do executável da aplicação. Os dois executáveis dependem de `ossario_core`. O teste é habilitado pelo `BUILD_TESTING` e usa códigos de saída que funcionam também em Release. [CTest](https://cmake.org/cmake/help/v3.21/module/CTest.html)
+
+Mantenha artefatos em `build/`, ajustes pessoais em `CMakeUserPresets.json` e dados locais em `data/` caso precise desses diretórios. Esses caminhos estão no `.gitignore`. A execução de desenvolvimento usa as DLLs resolvidas pela sessão UCRT64. A distribuição final permanece em [DP-20](DECISOES_PENDENTES.md#dp-20).
+
+### Integração da raylib na 06.03
+
+A [06.03](backlog/06.md#0603) fixa a release oficial **raylib 6.2** (`6.2.0` nos componentes da versão), commit `02566453880e06bec97f5b8160fa6fe1e98397ca`. O projeto ainda não havia escolhido uma versão. Essa release usa CMake 3.22 como mínimo, adotado no projeto e nos presets. A compatibilidade foi conferida em Windows x64 com o conjunto UCRT64 listado acima. O CMake 3.22, como versão exata, e o ambiente dos demais integrantes ainda precisam de verificação prática. [Release 6.2](https://github.com/raysan5/raylib/releases/tag/6.2) · [CMake da release](https://github.com/raysan5/raylib/blob/02566453880e06bec97f5b8160fa6fe1e98397ca/CMakeLists.txt)
+
+O [módulo de build](../cmake/raylib/CMakeLists.txt) usa `FetchContent` com o arquivo oficial do commit e verifica o SHA-256 `46d2b8ab1960480d197d84e6d01620c1d920603c2970169c8964d5e6f7a1085a`. Os presets baixam as fontes para `build/<configuração>/_deps/`. Uma pasta de build nova precisa de HTTPS para `github.com` e seu redirecionamento para `codeload.github.com`, ou de fontes previamente verificadas. Sem rede, reutilize a pasta de build já populada. Para uma pasta nova, compare o SHA-256 do arquivo oficial antes de extrair e apontar `FETCHCONTENT_SOURCE_DIR_RAYLIB` para as fontes em um preset local. Essa opção substitui a aquisição automática e exige essa comparação manual. Se o hash divergir, confira a URL e obtenha o arquivo oficial novamente antes de configurar. [FetchContent](https://cmake.org/cmake/help/v3.22/module/FetchContent.html)
+
+O alvo `raylib` é estático e usa o backend `Desktop` com GLFW embutido em Win32 e OpenGL 3.3. A compilação inclui o módulo de áudio miniaudio da release. `BUILD_EXAMPLES` e o uso de GLFW externo estão desativados. As bibliotecas de sistema da linha de vínculo incluem `opengl32`, `glu32`, `winmm` e as importações Win32 fornecidas pelo MinGW-w64. Os pacotes da [06.01](#preparo-do-ambiente-windows-em-powershell) são suficientes para o build verificado. [Opções da raylib 6.2](https://github.com/raysan5/raylib/blob/6.2/CMakeOptions.txt) · [Configuração Desktop](https://github.com/raysan5/raylib/blob/6.2/cmake/LibraryConfigurations.cmake)
+
+A raylib usa licença zlib. Preserve os avisos das dependências em distribuições de fontes e consulte os avisos de GLFW, miniaudio e outros componentes embutidos ao preparar o pacote final. [Licença da raylib](https://github.com/raysan5/raylib/blob/6.2/LICENSE) · [Licença do GLFW embutido](https://github.com/raysan5/raylib/blob/6.2/src/external/glfw/LICENSE.md) · [Aviso no miniaudio](https://github.com/raysan5/raylib/blob/6.2/src/external/miniaudio.h) · [DP-20](DECISOES_PENDENTES.md#dp-20)
+
+Use os [presets Debug e Release](#build-inicial-da-0602). Na 06.03, o CTest deve aprovar `core.build_info` e `raylib.link` em ambos. A prova de ligação verifica a versão do cabeçalho e executa `GetColor` sobre um valor RGBA conhecido, sem janela, contexto gráfico ou dispositivo de áudio. A configuração do build completo prepara a dependência, enquanto o alvo isolado do teste de core dispensa sua compilação e seu vínculo.
+
+```powershell
+ctest --preset debug -V -R '^raylib\.link$'
+cmake --build --preset debug --target ossario_build_info_test
+ctest --preset debug -R '^core\.build_info$'
+```
+
+Se a configuração encontrar um compilador fora de UCRT64 ou falhar no vínculo, confira `Get-Command` e o `CMakeCache.txt`, ajuste a sessão e use um diretório de build novo. Se o acesso HTTPS falhar, confira rede, proxy e certificados ou use a cópia previamente verificada.
+
+### Janela e validação da 07.01
+
+Na revisão da [07.01](backlog/07.md#0701), use o PowerShell com UCRT64 e uma sessão interativa do Windows para executar o jogo. Uma configuração nova usa CMake 3.22 ou posterior e segue os [pré-requisitos da raylib](#integração-da-raylib-na-0603).
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+& .\build\debug\vigilia_do_ossario.exe
+$LASTEXITCODE
+
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+& .\build\release\vigilia_do_ossario.exe
+$LASTEXITCODE
+```
+
+Confira o título **Vigília do Ossário**, a área cliente solicitada de **1280 × 720** e o fundo provisório. Em telas menores, a área útil do monitor pode limitar as dimensões. Maximize ou redimensione e confira que a janela continua respondendo. Feche pelo botão X; repita com Alt+F4. Nas duas execuções, verifique saída `0`, mensagem `Window closed successfully` uma vez e ausência do processo. Escape mantém a janela aberta, pois será usado para pausa. A alternância para tela cheia e o layout 16:9 pertencem à evolução da interface. [DP-11](DECISOES_PENDENTES.md#dp-11) · [DP-12](DECISOES_PENDENTES.md#dp-12)
+
+O executável usa `ossario_presentation`, que possui o contexto da raylib. O ponto de entrada diagnostica falhas de abertura devolvidas por `InitWindow` e encerra com código diferente de zero. Falhas fatais de driver também podem ser diagnosticadas pela própria raylib. Janela pronta tem um único dono e é fechada na saída do escopo. Na 07.01, o laço apenas apresentava o quadro e permitia que o backend processasse eventos.
+
+O CTest passou com `core.build_info`, `raylib.link` e `presentation.window_lifecycle` em Debug e Release. O último exercita abertura, falha, tentativa de posse duplicada e liberação da implementação com substitutos da API, sem vincular a raylib. A execução gráfica em Windows/UCRT64 confirmou título, dimensões, OpenGL, responsividade e liberação de texturas e shader. A captura e os logs locais estão em `build/0701-validacao/`, diretório ignorado. Falhas de abertura foram exercitadas com substituto, e a janela real foi validada em um único ambiente gráfico.
+
+### Loop e validação da 07.02
+
+Na raiz do projeto, após o [preparo do PowerShell](#preparo-do-ambiente-windows-em-powershell), use os presets abaixo. Execute uma configuração por vez e feche a janela para conferir a saída.
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+& .\build\debug\vigilia_do_ossario.exe
+$LASTEXITCODE
+
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+& .\build\release\vigilia_do_ossario.exe
+$LASTEXITCODE
+```
+
+Para um build novo, use um diretório ainda inexistente por configuração, como no [roteiro de build](#build-inicial-da-0602). Em 2026-12-28, o Windows x64 10.0.26300 executou as sondas C e C++20 e confirmou GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2 da mesma instalação UCRT64. Os diretórios novos `build/0702-final-debug` e `build/0702-final-release` usaram fontes extraídas do arquivo local da [raylib 6.2](#integração-da-raylib-na-0603) após reconferir o SHA-256. Os presets usuais também foram executados.
+
+**Automação.** Builds completos e incrementais sem avisos do compilador. CTest 5/5 em cada configuração. Além de `core.build_info` e `raylib.link`, foram exercitados os seguintes contratos.
+
+| Teste | Evidência |
+| --- | --- |
+| `presentation.window_lifecycle` | Posse, falha, liberação única, alvo de FPS, Escape sem saída, teclas intercaladas na fila e filtragem sem foco ou minimizada. |
+| `application.fixed_step` | Delta zero, fronteira fracionária, passos múltiplos, recuperação limitada e 60 passos em um segundo com cinco cadências distintas. |
+| `application.game_loop` | Janela e relógio substitutos verificam ordem, retenção e consumo único, perda de foco, atraso e fechamento inclusive com ação pendente. |
+
+O build isolado de `ossario_build_info_test` em `build/0702-verified-core` compilou somente o core e seu teste, sem vínculo com raylib. Os testes novos também dispensam vínculo gráfico.
+
+**Janela real.** Acompanhe o [fluxo do loop](ARQUITETURA.md#loop-da-0702). Toque Escape, redimensione, minimize, restaure e toque Escape novamente. Feche por X. Em outra execução, use Alt+F4. Na saída, `frames` conta desenhos, `steps` conta passos de diagnóstico, `pauseRequests` conta toques entregues e `limitedFrames` conta quadros com descarte de atraso.
+
+- Em Debug, o fundo preencheu a área redimensionada e a janela recuperou o foco após minimizar. Os dois toques rápidos, antes perdidos pela leitura do estado instantâneo, geraram duas solicitações com a [fila da raylib](https://github.com/raysan5/raylib/blob/6.2/src/rcore.c). Foram 1.472 quadros, 1.474 passos e quatro quadros limitados durante o ensaio. X encerrou com código 0.
+- Em Release, Alt+F4 encerrou com código 0. Ambas as execuções registraram liberação das texturas e do shader, um único fechamento e nenhum processo remanescente. Logs locais em `build/0702-validacao/queue-x.log` e `queue-alt.log`.
+
+**Observação preliminar.** Em Release, 1280 × 720, Core i5-14600KF e GeForce RTX 3060, o alvo informado foi 16,667 ms por quadro. Foram 1.336 quadros em 23,15 s de processo (cerca de 57,7 FPS incluindo abertura e saída), 1.353 passos e zero quadros limitados. Nove amostras em 8,24 s indicaram 72,06 MiB de memória residente e uso médio de 0,44% da CPU total (20 processadores lógicos). A janela estava vazia, sem carga de jogo. Não houve medição de custo da simulação, ensaio com hordas ou aceite de [DP-24](DECISOES_PENDENTES.md#dp-24). A revisão e a validação pela equipe permanecem pendentes.
