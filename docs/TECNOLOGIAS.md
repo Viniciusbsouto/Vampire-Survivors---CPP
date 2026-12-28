@@ -2,7 +2,7 @@
 
 [Projeto](../README.md) · [Acompanhamento](../STATUS.md) · [Backlog da Fase 02](../BACKLOG.md#fase-02) · [Registro de decisões](DECISOES_PENDENTES.md)
 
-[Stack consolidada](#stack-consolidada) · [Inventário local](#inventário-local) · [Preparação futura do ambiente](#preparação-futura-do-ambiente)
+[Stack consolidada](#stack-consolidada) · [Inventário local](#inventário-local) · [Preparação futura do ambiente](#preparação-futura-do-ambiente) · [Preparo em PowerShell](#preparo-do-ambiente-windows-em-powershell)
 
 ## Padrão de C++
 
@@ -124,7 +124,7 @@ A escolha técnica abaixo se baseia na documentação oficial e no inventário d
 
 ### Inventário local
 
-Levantamento somente de leitura em 2026-12-26. Consultados o `PATH` da sessão, o diretório `ucrt64/bin` da instalação encontrada e o catálogo de pacotes instalados do MSYS2. As versões abaixo descrevem esta máquina.
+Levantamento histórico da 02.02, somente de leitura, em 2026-12-26. Consultados o `PATH` da sessão, o diretório `ucrt64/bin` da instalação encontrada e o catálogo de pacotes instalados do MSYS2. As versões abaixo descrevem esta máquina.
 
 | Item | Resultado observado |
 | --- | --- |
@@ -136,7 +136,7 @@ Levantamento somente de leitura em 2026-12-26. Consultados o `PATH` da sessão, 
 | raylib e SQLite | Os pacotes UCRT64 de raylib e SQLite não constam no catálogo local instalado. O `sqlite3` `3.54.1` no `PATH` vem do OSGeo4W. O jogo futuramente usará a amalgamação fixada no build. |
 | Variáveis da sessão | `MSYSTEM` informa `MINGW64` e `MINGW_PREFIX` está definida. `CC`, `CXX`, `CMAKE_GENERATOR`, `CMAKE_PREFIX_PATH` e `MSYS2_PATH_TYPE` estão ausentes. O ambiente de compilação do projeto deverá selecionar explicitamente UCRT64. |
 
-Nesta máquina, os pacotes que faltam para o fluxo escolhido são CMake e Ninja de UCRT64, além da preparação do acesso ao GCC já instalado. Raylib e SQLite serão obtidos pelo build na preparação futura. A inspeção identificou ferramentas e versões. Compilação, linkagem e execução de testes continuam pendentes.
+No levantamento da 02.02, faltavam CMake e Ninja de UCRT64 e a preparação do acesso ao GCC já instalado. Consulte o [preparo em PowerShell](#preparo-do-ambiente-windows-em-powershell) para a configuração da 06.01. Raylib e SQLite serão obtidos pelo build na preparação futura. A inspeção identificou ferramentas e versões. Compilação, linkagem e execução de testes continuam pendentes.
 
 ### Preparação futura do ambiente
 
@@ -146,3 +146,69 @@ Nesta máquina, os pacotes que faltam para o fluxo escolhido são CMake e Ninja 
 4. **Fixar as bibliotecas e compilar.** Na primeira integração, selecionar releases oficiais compatíveis e registrar versão e commit da raylib, URL/versão e resumo de integridade do SQLite, licenças, flags relevantes e versões validadas de GCC, CMake e Ninja. O build comum declarará essas referências e poderá reutilizar fontes em cache se corresponderem às versões fixadas. Como o MSYS2 é de atualização contínua, repetir a compilação e os testes após atualizar o conjunto de ferramentas. Os presets compartilhados serão a entrada comum para configurar, compilar e executar testes. [FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html) · [SQLite](https://www.sqlite.org/download.html)
 5. **Executar e registrar testes.** Na inicialização técnica, verificar em checkout limpo a configuração, compilação, linkagem, descoberta de testes no CTest e execução dos testes disponíveis, com log de falhas. Confirmar os binários e dependências de runtime no ambiente de apresentação quando o executável estiver pronto. O formato de distribuição segue aberto em [DP-20](DECISOES_PENDENTES.md#dp-20).
 6. **Iniciar uma tarefa autorizada.** Com a base técnica validada, criar uma branch a partir da revisão de referência anunciada pela equipe. Implementar uma tarefa por vez e anexar as evidências de build e testes pertinentes à revisão. [Fluxo de trabalho](../AGENTS.md)
+
+### Preparo do ambiente Windows em PowerShell
+
+Procedimento da [06.01](backlog/06.md#0601). Use a revisão de trabalho indicada para a tarefa, com as decisões da 02.02 e o backlog da Fase 05 disponíveis. Cada integrante valida a própria máquina.
+
+1. Instale o [Git for Windows](https://git-scm.com/download/win) e o [MSYS2](https://www.msys2.org/) se estiverem ausentes. Em um PowerShell, clone o repositório se ainda não houver uma cópia e confira a raiz, o remoto e o acesso de leitura. Configure sua própria autoria no Git local ao repositório, se necessário.
+
+   ```powershell
+   git clone https://github.com/Viniciusbsouto/Vampire-Survivors---CPP.git
+   Set-Location -LiteralPath 'Vampire-Survivors---CPP'
+   git rev-parse --show-toplevel
+   git remote -v
+   git fetch origin
+   git ls-remote --exit-code origin HEAD
+   ```
+
+2. No terminal **MSYS2 UCRT64**, confira se `echo "$MSYSTEM"` retorna `UCRT64`. Atualize o conjunto inteiro com `pacman -Syu`. Se a atualização do núcleo encerrar o terminal, abra novamente o UCRT64 e repita `pacman -Syu` antes de instalar as ferramentas com os comandos abaixo.
+
+   ```bash
+   pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+   pacman -Q msys2-runtime pacman mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+   ```
+
+   CTest acompanha o pacote CMake. Registre as versões obtidas, pois o catálogo do MSYS2 é atualizado continuamente. Se houver erro de atualização ou assinatura, use o procedimento oficial antes de continuar. [Atualização do MSYS2](https://www.msys2.org/docs/updating/)
+
+3. Abra um PowerShell pelo Windows. Se a sessão foi herdada de MINGW64, use um PowerShell independente ou isole o ambiente do processo antes de resolver ferramentas. Use a raiz do MSYS2 da sua máquina no exemplo abaixo. A mudança de `PATH` vale para o processo atual e seus filhos. Preserve as configurações globais, a autoria dos colegas e os caminhos locais fora dos arquivos versionados.
+
+   ```powershell
+   $raizMsys2 = 'C:\msys64'
+   $binUcrt64 = (Resolve-Path -LiteralPath (Join-Path $raizMsys2 'ucrt64\bin')).Path
+   $env:Path = "$binUcrt64;$env:Path"
+
+   [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+   [System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture
+   Get-Command git, gcc, g++, cmake, ninja, ctest -CommandType Application
+   gcc -dumpfullversion
+   gcc -dumpmachine
+   g++ -dumpfullversion
+   g++ -dumpmachine
+   cmake --version
+   ninja --version
+   ctest --version
+   ```
+
+4. Confirme arquitetura `X64`, GCC e G++ da mesma versão, pelo menos 16.1 conforme DP-04, e alvo `x86_64-w64-mingw32`. Para GCC, G++, CMake, Ninja e CTest, a resolução deve apontar para o mesmo `ucrt64\bin`. O alvo do GCC também aparece em outros ambientes MinGW. Use a origem do executável e o pacote `mingw-w64-ucrt-x86_64-*` para distinguir UCRT64 de MINGW64. Se uma ferramenta apontar para Git, OSGeo4W ou outro ambiente, corrija a precedência da sessão. Confira também se `CC`, `CXX` ou variáveis `CMAKE_*` alteram a configuração pretendida antes de configurar um build. [Ambientes MSYS2](https://www.msys2.org/docs/environments/)
+
+A 06.02 define os presets e o primeiro build do projeto. A raylib e o SQLite serão obtidos pelo build nas tarefas [06.03](backlog/06.md#0603) e [11.01](backlog/11.md#1101), respectivamente.
+
+### Diagnóstico da 06.01
+
+Verificado em 2026-12-26, na máquina que iniciou a fase. Windows e processo `X64`, versão do sistema `10.0.26300` e Windows PowerShell `5.1.26100.10248`. O PowerShell inicial herdava `MSYSTEM=MINGW64` e não resolvia as ferramentas de compilação no `PATH`. Foi usada uma sessão de diagnóstico isolada, com `C:\msys64\ucrt64\bin` em primeiro lugar, sem as variáveis de seleção MINGW64 herdadas e sem alteração persistente do `PATH`.
+
+| Ferramenta | Versão verificada | Origem ou resultado |
+| --- | --- | --- |
+| Git | `2.48.1.windows.1` | Git for Windows. Raiz, associação ao repositório, autoria para commits, `git fetch origin` e leitura de `origin HEAD` verificados. |
+| GitHub CLI | `2.106.1` | GitHub CLI. Consulta autenticada aos PRs e à reserva da 06.01. Ferramenta opcional para a equipe. |
+| MSYS2 e gerenciador | `msys2-runtime 3.6.12-1`, `pacman 6.1.0-34` | Instalação `C:\msys64`, terminal UCRT64 e `usr\bin\pacman.exe`. |
+| GCC e G++ | `16.2.0`, pacote `16.2.0-9` | `ucrt64\bin\gcc.exe` e `ucrt64\bin\g++.exe`, ambos do pacote UCRT64, alvo `x86_64-w64-mingw32`. |
+| CMake e CTest | `4.5.2`, pacote `4.5.2-1` | `ucrt64\bin\cmake.exe` e `ucrt64\bin\ctest.exe`. CMake reportou o gerador Ninja. |
+| Ninja | `1.13.2`, pacote `1.13.2-1` | `ucrt64\bin\ninja.exe`. |
+
+A atualização completa do MSYS2 instalou CMake, CTest e Ninja e atualizou GCC/G++ de 16.1.0 para 16.2.0. Houve avisos de execução nos ganchos do índice de ajuda GNU Info na instalação inicial. A conferência a seguir, pelo shell UCRT64, terminou sem atualizações pendentes, sem erros do banco de pacotes e com zero arquivos ausentes nos pacotes GCC, CMake e Ninja. A presença do índice foi conferida. O conteúdo integral do índice de ajuda ficou sem validação.
+
+As sondas locais de C e C++20 foram compiladas a partir da entrada padrão, vinculadas e executadas com código de saída zero. A sonda C++ verificou o modo C++20, largura de ponteiro de 64 bits e uso de `std::span`. A inspeção do executável mostrou importações `api-ms-win-crt-*` e `libstdc++-6.dll`. Os binários temporários foram removidos.
+
+A verificação ainda precisa ser repetida nas outras duas máquinas e no ambiente da apresentação. Configuração e compilação CMake/Ninja do jogo, descoberta de testes do projeto pelo CTest e validação em checkout limpo serão feitas nas tarefas correspondentes.
