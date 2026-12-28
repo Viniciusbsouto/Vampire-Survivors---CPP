@@ -13,7 +13,7 @@ Window::Window() noexcept {
     }
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    InitWindow(1280, 720, "Vigília do Ossário");
+    InitWindow(1280, 720, "Vampire Survivors");
     ownsContext_ = IsWindowReady();
     if (ownsContext_) {
         SetExitKey(KEY_NULL);  // The active screen handles Escape.

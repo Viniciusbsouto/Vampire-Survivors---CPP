@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| Projeto | Vigília do Ossário |
+| Projeto | Vampire Survivors |
 | Disciplina | Paradigmas da Programação |
 | Semestre | 2026.2 |
 | Linguagem | C++20 |
@@ -16,7 +16,7 @@
 
 ## Resumo executivo
 
-As fases 00, 00-A e 01 registraram os requisitos, o acompanhamento e a visão de Vigília do Ossário. As fases 02 e 03 estabeleceram a stack documental e a arquitetura, com revisões e validações humanas pendentes. [Game Design](docs/GAME_DESIGN.md) · [Tecnologias](docs/TECNOLOGIAS.md) · [Arquitetura](docs/ARQUITETURA.md)
+As fases 00, 00-A e 01 registraram os requisitos, o acompanhamento e a visão do projeto. As fases 02 e 03 estabeleceram a stack documental e a arquitetura, com revisões e validações humanas pendentes. [Game Design](docs/GAME_DESIGN.md) · [Tecnologias](docs/TECNOLOGIAS.md) · [Arquitetura](docs/ARQUITETURA.md)
 
 O backlog definitivo entrou na `main` pelo [PR #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) após os PRs intermediários #5 e #7 da cadeia documental e de ambiente. Os PRs #12, #10, #13 e #15 tiveram destinos intermediários. O [PR #17](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/17) integrou `f4e29ff` à branch da 07.01 em `a4973c0`. O [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) integrou essa branch à `main` em `8ed18d1`, já com a 07.02. [Acompanhamento das entregas](#acompanhamento-das-entregas)
 
@@ -117,6 +117,8 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 Entregas anteriores permanecem no histórico do Git.
 
 ## Pendências e bloqueios
+
+- **Nome público.** A correção para **Vampire Survivors** aguarda revisão independente na branch `fix/23-nome-publico`. Debug e Release passaram no CTest 6/6 em Linux/Docker, e Guilherme Ribeiro Liebig confirmou os dez testes manuais do menu e da janela. [Registro de manutenção](BACKLOG.md#manutenção-do-nome-público) · [Issue #23](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/23)
 
 - **Balanceamento experimental.** Validar ritmo de XP e ondas, duração e dificuldade do chefe, atributos complementares, recompensas e pesos do ranking. [Game Design](docs/GAME_DESIGN.md#18-revisão-documental-e-ensaios-futuros)
 - **Esclarecimentos acadêmicos.** Confirmar expectativa de RNF03, o que diferenciaria RF39 de RF02 e as condições de entrega acadêmica. O design já planeja três inimigos comuns mais o chefe e aprimoramentos tanto na subida de nível quanto nos baús. [Análise](docs/ANALISE_REQUISITOS.md#ambiguidades-inconsistências-e-lacunas)

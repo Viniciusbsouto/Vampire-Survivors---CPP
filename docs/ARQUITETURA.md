@@ -1,4 +1,4 @@
-# Arquitetura de Vigília do Ossário
+# Arquitetura de Vampire Survivors
 
 [Início](../README.md) · [Fase 03](../BACKLOG.md#fase-03) · [Game Design](GAME_DESIGN.md) · [Requisitos](REQUISITOS.md) · [Tecnologias](TECNOLOGIAS.md)
 

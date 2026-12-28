@@ -1,6 +1,6 @@
-# Vigília do Ossário
+# Vampire Survivors
 
-Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O objetivo é desenvolver em **C++**, para **Windows**, um jogo de sobrevivência com progressão em partida, combate automático e hordas de monstros. A direção temática é fantasia gótica, com vampiros e monstros. **Vampire Survivors** serve de referência temática e mecânica para um jogo original.
+Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O objetivo é desenvolver em **C++**, para **Windows**, um jogo de sobrevivência com progressão em partida, combate automático e hordas de monstros. O projeto acadêmico tem cenário e personagens próprios, com fantasia gótica, vampiros e monstros. O jogo comercial homônimo serve de referência temática e mecânica.
 
 ## Estado do projeto
 
@@ -15,7 +15,7 @@ Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLO
 | [Painel de progresso](STATUS.md) | Estado atual, indicadores, entregas recentes e ponto de retomada. |
 | [Backlog](BACKLOG.md) | Planejamento, dependências e critérios de conclusão das fases. |
 | [Instruções para agentes](AGENTS.md) | Regras de organização, validação e continuidade do trabalho. |
-| [Game Design — Vigília do Ossário](docs/GAME_DESIGN.md) | Visão do jogo, regras de partida, direção visual e cobertura planejada dos requisitos. |
+| [Game Design — Vampire Survivors](docs/GAME_DESIGN.md) | Visão do jogo, regras de partida, direção visual e cobertura planejada dos requisitos. |
 | [Requisitos acadêmicos](docs/REQUISITOS.md) | Catálogo, fontes, exemplos, critérios de aceite e matriz de rastreabilidade. |
 | [Análise de requisitos](docs/ANALISE_REQUISITOS.md) | Escopo, relações entre sistemas, riscos, ambiguidades e comparação dos adicionais. |
 | [Tecnologias](docs/TECNOLOGIAS.md) | Padrão de C++, stack consolidada, inventário e preparação futura do ambiente Windows. |

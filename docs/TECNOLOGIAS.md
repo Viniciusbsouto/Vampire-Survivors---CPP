@@ -1,4 +1,4 @@
-# Tecnologias de Vigília do Ossário
+# Tecnologias de Vampire Survivors
 
 [Projeto](../README.md) · [Acompanhamento](../STATUS.md) · [Backlog da Fase 02](../BACKLOG.md#fase-02) · [Registro de decisões](DECISOES_PENDENTES.md)
 
@@ -10,7 +10,7 @@
 
 ### Contexto e critérios
 
-Vigília do Ossário é um jogo 2D em Windows desenvolvido por três estudantes de Paradigmas da Programação. A edição escolhida precisa viabilizar a compilação pela equipe e a defesa acadêmica, além de oferecer recursos úteis para a atualização de hordas, a ordem dos eventos de combate, a temporização com pausas e a integração audiovisual. O enunciado exige C++ e deixa a edição em aberto. [Game Design](GAME_DESIGN.md) · [Restrições acadêmicas](REQUISITOS.md#limites-e-restrições-transversais) · [DA-01](REQUISITOS.md#da-01)
+Vampire Survivors é um projeto acadêmico de jogo 2D para Windows desenvolvido por três estudantes de Paradigmas da Programação. A edição escolhida precisa viabilizar a compilação pela equipe e a defesa acadêmica, além de oferecer recursos úteis para a atualização de hordas, a ordem dos eventos de combate, a temporização com pausas e a integração audiovisual. O enunciado exige C++ e deixa a edição em aberto. [Game Design](GAME_DESIGN.md) · [Restrições acadêmicas](REQUISITOS.md#limites-e-restrições-transversais) · [DA-01](REQUISITOS.md#da-01)
 
 A avaliação dá prioridade à reprodutibilidade entre máquinas e à compatibilidade com as dependências. Entre as edições viáveis, favorece benefícios concretos para o jogo que os três integrantes consigam explicar e manter. A documentação dos fornecedores estabelece compatibilidade esperada. Versões do Windows, arquiteturas, ferramentas instaladas e permissões nas três máquinas e no ambiente de apresentação ainda precisam de confirmação. Nenhuma coluna da matriz representa teste de compilação local ou garantia de desempenho.
 
@@ -38,7 +38,7 @@ O suporte por ferramenta está descrito nas tabelas dos fornecedores. [Microsoft
 
 ### Recursos úteis ao projeto
 
-| Recurso | Primeira edição ISO ou origem | Aplicação possível em Vigília do Ossário |
+| Recurso | Primeira edição ISO ou origem | Aplicação possível em Vampire Survivors |
 | --- | --- | --- |
 | RAII | Idioma anterior ao C++98, apoiado em construção, destruição e tempo de vida já padronizados em C++98. | Vincular a liberação de arquivos, texturas e sons à vida dos objetos que os possuem. Preferir os tipos por valor quando forem suficientes. |
 | Smart pointers | `std::auto_ptr` em C++98, posteriormente removido. `std::unique_ptr`, `std::shared_ptr` e `std::weak_ptr` em C++11. | Usar `std::unique_ptr` quando houver posse exclusiva de objeto dinâmico. Reservar `std::shared_ptr` para posse realmente compartilhada e `std::weak_ptr` para observação sem estender a vida nesses casos. |
@@ -274,7 +274,7 @@ ctest --preset release
 $LASTEXITCODE
 ```
 
-Confira o título **Vigília do Ossário**, a área cliente solicitada de **1280 × 720** e o fundo provisório. Em telas menores, a área útil do monitor pode limitar as dimensões. Maximize ou redimensione e confira que a janela continua respondendo. Feche pelo botão X; repita com Alt+F4. Nas duas execuções, verifique saída `0`, mensagem `Window closed successfully` uma vez e ausência do processo. Escape mantém a janela aberta, pois será usado para pausa. A alternância para tela cheia e o layout 16:9 pertencem à evolução da interface. [DP-11](DECISOES_PENDENTES.md#dp-11) · [DP-12](DECISOES_PENDENTES.md#dp-12)
+Confira o título da revisão em teste, a área cliente solicitada de **1280 × 720** e o fundo provisório. A manutenção do nome público adota **Vampire Survivors**. O título original da 07.01 consta na [ficha histórica](backlog/07.md#0701). Em telas menores, a área útil do monitor pode limitar as dimensões. Maximize ou redimensione e confira que a janela continua respondendo. Feche pelo botão X; repita com Alt+F4. Nas duas execuções, verifique saída `0`, mensagem `Window closed successfully` uma vez e ausência do processo. Escape mantém a janela aberta, pois será usado para pausa. A alternância para tela cheia e o layout 16:9 pertencem à evolução da interface. [DP-11](DECISOES_PENDENTES.md#dp-11) · [DP-12](DECISOES_PENDENTES.md#dp-12)
 
 O executável usa `ossario_presentation`, que possui o contexto da raylib. O ponto de entrada diagnostica falhas de abertura devolvidas por `InitWindow` e encerra com código diferente de zero. Falhas fatais de driver também podem ser diagnosticadas pela própria raylib. Janela pronta tem um único dono e é fechada na saída do escopo. Na 07.01, o laço apenas apresentava o quadro e permitia que o backend processasse eventos.
 
