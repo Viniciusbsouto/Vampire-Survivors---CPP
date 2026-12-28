@@ -4,6 +4,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <span>
 
 namespace {
 
@@ -11,6 +12,12 @@ struct WindowCalls {
     bool initSucceeds{};
     bool ready{};
     bool closeRequested{};
+    bool focused{};
+    bool minimized{};
+    std::span<const int> keys{};
+    int keyReads{};
+    int exitKey{-1};
+    int targetFps{};
     int opens{};
     int closes{};
     int frames{};
@@ -22,7 +29,7 @@ bool handlesFailedInitialization() {
     calls = {};
     {
         const ossario::presentation::Window window;
-        if (window.isReady() || !window.shouldClose()) {
+        if (window.isReady() || !window.shouldClose() || !window.readInput().closeRequested) {
             return false;
         }
         window.drawFrame();
@@ -55,6 +62,27 @@ bool releasesOwnedContextOnce() {
     return calls.opens == 1 && calls.closes == 1 && calls.frames == 1 && !calls.ready;
 }
 
+bool translatesFrameInput() {
+    static constexpr int keys[]{KEY_ESCAPE, KEY_ENTER, KEY_ESCAPE};
+    calls = {.initSucceeds = true, .focused = true, .keys = keys};
+    const ossario::presentation::Window window;
+    const auto input = window.readInput();
+    if (input.closeRequested || !input.focused || input.pauseRequests != 2 ||
+        calls.exitKey != KEY_NULL || calls.targetFps != 60 || calls.keyReads != 4 ||
+        window.readInput().pauseRequests != 0) {
+        return false;
+    }
+    calls.minimized = true;
+    const auto minimized = window.readInput();
+    calls.minimized = false;
+    calls.focused = false;
+    const auto unfocused = window.readInput();
+    calls.focused = true;
+    calls.closeRequested = true;
+    return !minimized.focused && !minimized.pauseRequests && !unfocused.focused &&
+           !unfocused.pauseRequests && window.readInput().closeRequested && calls.keyReads == 5;
+}
+
 }
 
 extern "C" {
@@ -67,9 +95,20 @@ void InitWindow(int, int, const char*) {
 }
 
 void SetConfigFlags(unsigned int) {}
-void SetExitKey(int) {}
-void SetTargetFPS(int) {}
+void SetExitKey(int key) { calls.exitKey = key; }
+void SetTargetFPS(int fps) { calls.targetFps = fps; }
 bool WindowShouldClose() { return calls.closeRequested; }
+bool IsWindowFocused() { return calls.focused; }
+bool IsWindowMinimized() { return calls.minimized; }
+int GetKeyPressed() {
+    ++calls.keyReads;
+    if (calls.keys.empty()) {
+        return KEY_NULL;
+    }
+    const int key = calls.keys.front();
+    calls.keys = calls.keys.subspan(1);
+    return key;
+}
 
 void CloseWindow() {
     ++calls.closes;
@@ -89,6 +128,10 @@ int main() {
     }
     if (!releasesOwnedContextOnce()) {
         std::cerr << "Only the owning window must release the context, exactly once\n";
+        return EXIT_FAILURE;
+    }
+    if (!translatesFrameInput()) {
+        std::cerr << "Escape, focus or close input was translated incorrectly\n";
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;

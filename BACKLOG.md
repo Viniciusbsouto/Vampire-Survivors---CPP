@@ -221,7 +221,7 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 
 **Base executável e marco colaborativo** · 🔵 EM ANDAMENTO
 
-Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. Demonstrar a base em checkout limpo conforme 07.04.
+Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) aguardam revisão. Faltam o menu e a demonstração em checkout limpo conforme 07.04.
 
 [Consultar as 4 tarefas da Fase 07](docs/backlog/07.md).
 

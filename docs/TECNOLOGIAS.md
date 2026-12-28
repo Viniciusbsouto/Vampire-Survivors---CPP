@@ -276,6 +276,43 @@ $LASTEXITCODE
 
 Confira o título **Vigília do Ossário**, a área cliente solicitada de **1280 × 720** e o fundo provisório. Em telas menores, a área útil do monitor pode limitar as dimensões. Maximize ou redimensione e confira que a janela continua respondendo. Feche pelo botão X; repita com Alt+F4. Nas duas execuções, verifique saída `0`, mensagem `Window closed successfully` uma vez e ausência do processo. Escape mantém a janela aberta, pois será usado para pausa. A alternância para tela cheia e o layout 16:9 pertencem à evolução da interface. [DP-11](DECISOES_PENDENTES.md#dp-11) · [DP-12](DECISOES_PENDENTES.md#dp-12)
 
-O executável usa `ossario_presentation`, que possui o contexto da raylib. O ponto de entrada diagnostica falhas de abertura devolvidas por `InitWindow` e encerra com código diferente de zero. Falhas fatais de driver também podem ser diagnosticadas pela própria raylib. Janela pronta tem um único dono e é fechada na saída do escopo. O laço atual só apresenta o quadro e permite que o backend processe eventos.
+O executável usa `ossario_presentation`, que possui o contexto da raylib. O ponto de entrada diagnostica falhas de abertura devolvidas por `InitWindow` e encerra com código diferente de zero. Falhas fatais de driver também podem ser diagnosticadas pela própria raylib. Janela pronta tem um único dono e é fechada na saída do escopo. Na 07.01, o laço apenas apresentava o quadro e permitia que o backend processasse eventos.
 
 O CTest passou com `core.build_info`, `raylib.link` e `presentation.window_lifecycle` em Debug e Release. O último exercita abertura, falha, tentativa de posse duplicada e liberação da implementação com substitutos da API, sem vincular a raylib. A execução gráfica em Windows/UCRT64 confirmou título, dimensões, OpenGL, responsividade e liberação de texturas e shader. A captura e os logs locais estão em `build/0701-validacao/`, diretório ignorado. Falhas de abertura foram exercitadas com substituto, e a janela real foi validada em um único ambiente gráfico.
+
+### Loop e validação da 07.02
+
+Na raiz do projeto, após o [preparo do PowerShell](#preparo-do-ambiente-windows-em-powershell), use os presets abaixo. Execute uma configuração por vez e feche a janela para conferir a saída.
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+& .\build\debug\vigilia_do_ossario.exe
+$LASTEXITCODE
+
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+& .\build\release\vigilia_do_ossario.exe
+$LASTEXITCODE
+```
+
+Para um build novo, use um diretório ainda inexistente por configuração, como no [roteiro de build](#build-inicial-da-0602). Em 2026-12-28, o Windows x64 10.0.26300 executou as sondas C e C++20 e confirmou GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2 da mesma instalação UCRT64. Os diretórios novos `build/0702-final-debug` e `build/0702-final-release` usaram fontes extraídas do arquivo local da [raylib 6.2](#integração-da-raylib-na-0603) após reconferir o SHA-256. Os presets usuais também foram executados.
+
+**Automação.** Builds completos e incrementais sem avisos do compilador. CTest 5/5 em cada configuração. Além de `core.build_info` e `raylib.link`, foram exercitados os seguintes contratos.
+
+| Teste | Evidência |
+| --- | --- |
+| `presentation.window_lifecycle` | Posse, falha, liberação única, alvo de FPS, Escape sem saída, teclas intercaladas na fila e filtragem sem foco ou minimizada. |
+| `application.fixed_step` | Delta zero, fronteira fracionária, passos múltiplos, recuperação limitada e 60 passos em um segundo com cinco cadências distintas. |
+| `application.game_loop` | Janela e relógio substitutos verificam ordem, retenção e consumo único, perda de foco, atraso e fechamento inclusive com ação pendente. |
+
+O build isolado de `ossario_build_info_test` em `build/0702-verified-core` compilou somente o core e seu teste, sem vínculo com raylib. Os testes novos também dispensam vínculo gráfico.
+
+**Janela real.** Acompanhe o [fluxo do loop](ARQUITETURA.md#loop-da-0702). Toque Escape, redimensione, minimize, restaure e toque Escape novamente. Feche por X. Em outra execução, use Alt+F4. Na saída, `frames` conta desenhos, `steps` conta passos de diagnóstico, `pauseRequests` conta toques entregues e `limitedFrames` conta quadros com descarte de atraso.
+
+- Em Debug, o fundo preencheu a área redimensionada e a janela recuperou o foco após minimizar. Os dois toques rápidos, antes perdidos pela leitura do estado instantâneo, geraram duas solicitações com a [fila da raylib](https://github.com/raysan5/raylib/blob/6.2/src/rcore.c). Foram 1.472 quadros, 1.474 passos e quatro quadros limitados durante o ensaio. X encerrou com código 0.
+- Em Release, Alt+F4 encerrou com código 0. Ambas as execuções registraram liberação das texturas e do shader, um único fechamento e nenhum processo remanescente. Logs locais em `build/0702-validacao/queue-x.log` e `queue-alt.log`.
+
+**Observação preliminar.** Em Release, 1280 × 720, Core i5-14600KF e GeForce RTX 3060, o alvo informado foi 16,667 ms por quadro. Foram 1.336 quadros em 23,15 s de processo (cerca de 57,7 FPS incluindo abertura e saída), 1.353 passos e zero quadros limitados. Nove amostras em 8,24 s indicaram 72,06 MiB de memória residente e uso médio de 0,44% da CPU total (20 processadores lógicos). A janela estava vazia, sem carga de jogo. Não houve medição de custo da simulação, ensaio com hordas ou aceite de [DP-24](DECISOES_PENDENTES.md#dp-24). A revisão e a validação pela equipe permanecem pendentes.

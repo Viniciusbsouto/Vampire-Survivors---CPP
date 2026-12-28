@@ -3,6 +3,12 @@
 
 namespace ossario::presentation {
 
+struct FrameInput {
+    bool closeRequested{};
+    bool focused{};
+    unsigned int pauseRequests{};
+};
+
 class Window final {
 public:
     Window() noexcept;
@@ -13,6 +19,7 @@ public:
 
     [[nodiscard]] bool isReady() const noexcept;
     [[nodiscard]] bool shouldClose() const noexcept;
+    [[nodiscard]] FrameInput readInput() const noexcept;
     void drawFrame() const noexcept;
 
 private:

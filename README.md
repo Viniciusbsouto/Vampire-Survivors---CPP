@@ -4,9 +4,9 @@ Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O ob
 
 ## Estado do projeto
 
-O projeto está na Fase 07. A revisão da [tarefa 07.01](docs/backlog/07.md#0701) abre a primeira janela gráfica de Vigília do Ossário. O [STATUS.md](STATUS.md) acompanha as entregas e o estado de integração de cada uma.
+O projeto está na Fase 07. A [07.02](docs/backlog/07.md#0702) mantém a janela gráfica aberta com entrada, passos fixos de diagnóstico e desenho. O fundo é provisório. O menu está previsto na 07.03. O [STATUS.md](STATUS.md) acompanha as entregas e a integração.
 
-Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell) e siga os [comandos de build, execução e validação da janela](docs/TECNOLOGIAS.md#janela-e-validação-da-0701).
+Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell) e siga os [comandos de build, testes e execução do loop](docs/TECNOLOGIAS.md#loop-e-validação-da-0702).
 
 ## Documentação
 

@@ -33,6 +33,24 @@ bool Window::shouldClose() const noexcept {
     return !ownsContext_ || WindowShouldClose();
 }
 
+FrameInput Window::readInput() const noexcept {
+    if (shouldClose()) {
+        return {.closeRequested = true};
+    }
+    if (!IsWindowFocused() || IsWindowMinimized()) {
+        return {};
+    }
+
+    FrameInput input{.focused = true};
+    // Both press and release can arrive during the same event poll.
+    for (int key = GetKeyPressed(); key != KEY_NULL; key = GetKeyPressed()) {
+        if (key == KEY_ESCAPE) {
+            ++input.pauseRequests;
+        }
+    }
+    return input;
+}
+
 void Window::drawFrame() const noexcept {
     if (!ownsContext_) {
         return;

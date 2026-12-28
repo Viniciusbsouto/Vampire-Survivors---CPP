@@ -111,6 +111,18 @@ A aplicação possui uma tentativa por vez. Configuração de regra e catálogo 
 
 **Reprodução.** Gravar como dados de teste a configuração, versão do cenário, semente e sequência ordenada de comandos por passo, incluindo escolhas em telas congeladas. Fixar ordem de consumo dos sorteios e desempates por dados da simulação, sem depender de endereços, ordem de tabelas hash, relógio real ou tamanho da janela. Comparar estados e fatos em checkpoints. A meta inicial é reprodução no mesmo ambiente e versão. Igualdade binária entre toolchains fica fora do compromisso inicial. Usar avaliação exata para contagens e HP nos termos do design e tolerâncias explícitas para grandezas geométricas.
 
+### Loop da 07.02
+
+O [ponto de entrada](../src/application/main.cpp) cria a janela, verifica a abertura e fornece o relógio monotônico `std::chrono::steady_clock` e um passo de diagnóstico ao [coordenador](../src/application/game_loop.hpp). Os objetos pertencem ao escopo da chamada. A janela é emprestada ao loop e libera o contexto por RAII após o retorno.
+
+1. `Window::readInput` entrega um `FrameInput` por valor. O pedido de saída prevalece sobre teclado e tempo. Sem ele, a apresentação consulta o foco e a minimização. Com foco, esvazia a fila de teclas uma vez, contando toques em Escape mesmo quando a soltura chega no mesmo quadro. A 07.03 deverá traduzir a navegação nessa mesma leitura.
+2. `runLoop` mede o intervalo real entre amostras. O tempo de quadro fica disponível para a futura interface. Apenas o [acumulador](../src/application/fixed_step.hpp) converte o intervalo elegível em passos. A duração inteira `Step` usa a razão 1/60 s. A unidade comum com nanossegundos preserva frações entre quadros sem arredondar a duração de cada passo.
+3. A recuperação aceita até 100 ms por quadro, ou seis passos, e preserva a fração anterior. Esse limite inicial permite absorver interrupções curtas e limita o trabalho antes do próximo desenho. O excedente é descartado e cada quadro limitado entra no diagnóstico. O valor pode ser revisto após medições.
+4. O primeiro passo devido recebe a quantidade de toques pendentes e zera a contagem. Sem passo, ela passa ao quadro seguinte. Ao observar perda de foco ou minimização, o loop limpa pendências e frações. O primeiro quadro de volta ignora o intervalo fora de foco. Isso se aplica ao passo de teste. A retomada de uma partida dependerá de ação explícita na futura sessão.
+5. `Window::drawFrame` desenha uma vez depois dos passos, inclusive quando nenhum é devido. Não recebe estado mutável da aplicação. A raylib apresenta o quadro, aplica o alvo de 60 FPS e processa eventos para a próxima leitura. O backend pode aguardar eventos ao minimizar. O fechamento observado na leitura seguinte retorna sem novo passo ou desenho.
+
+O passo de teste conta execuções e solicitações de pausa. Ainda não há tela de pausa, animação de interface, sessão nem tempo ativo. A [08.01](backlog/08.md#0801) fará a integração com o relógio da partida e a interrupção de lotes por transições. [Verificações da 07.02](TECNOLOGIAS.md#loop-e-validação-da-0702)
+
 ### Fluxo principal de execução
 
 ```mermaid
