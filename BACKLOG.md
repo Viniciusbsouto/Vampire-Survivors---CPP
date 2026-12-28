@@ -221,7 +221,7 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 
 **Base executável e marco colaborativo** · 🔵 EM ANDAMENTO
 
-A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) estão na `main` em `8ed18d1`. O [menu](docs/backlog/07.md#0703) tem entrega técnica local, com evidência parcial de RF01. As três tarefas aguardam revisão independente e validação funcional. A [07.04](docs/backlog/07.md#0704) permanece pendente.
+A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) estão na `main` em `8ed18d1`. O [menu](docs/backlog/07.md#0703) entrou na `main` em `2066005` pelo [PR #20](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/20), com evidência parcial de RF01. As três tarefas aguardam revisão independente e validação funcional da equipe. A [07.04](docs/backlog/07.md#0704) está reservada a Guilherme Ribeiro Liebig e bloqueada até a execução em checkout limpo no Windows. [Issue #21](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/21)
 
 [Consultar as 4 tarefas da Fase 07](docs/backlog/07.md).
 
@@ -267,7 +267,7 @@ Consolidar evidências, ajustar a experiência e preparar demonstração e distr
 
 ## Base inicial para desenvolvimento colaborativo
 
-**Marco pendente.** São seis entregas técnicas, cinco delas na `main` e nenhuma das sete com todos os marcos comprovados. A sequência para a equipe segue abaixo.
+**Marco pendente.** Seis das sete tarefas têm entrega técnica integrada à `main`. Nenhuma tem todos os marcos comprovados. A 07.04 tem roteiro e evidência complementar em Linux. O ensaio obrigatório em Windows ainda está pendente.
 
 | ID | Resultado necessário |
 | --- | --- |

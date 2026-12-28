@@ -10,8 +10,8 @@
 | Linguagem | C++20 |
 | Última atualização | 2026-12-28 |
 | Fase atual | [07 — Base executável e marco colaborativo](BACKLOG.md#fase-07) |
-| Situação geral | 🔵 EM ANDAMENTO. 06.01 a 07.02 integradas à `main`. Menu 07.03 local, em revisão. |
-| Próxima tarefa prevista | [07.04 — Aceite em checkout limpo e passagem aos colegas](docs/backlog/07.md#0704). Pendente de autorização e reserva. |
+| Situação geral | 🔵 EM ANDAMENTO. 06.01 a 07.03 integradas à `main`. 07.04 com roteiro documentado e aceite Windows pendente. |
+| Próxima ação | Retomar a [07.04](docs/backlog/07.md#0704) em Windows/UCRT64. Reserva de Guilherme Ribeiro Liebig na [Issue #21](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/21). |
 | Marco colaborativo | ⚪ PENDENTE · 0 de 7 tarefas concluídas. [Base inicial para desenvolvimento colaborativo](BACKLOG.md#base-inicial-para-desenvolvimento-colaborativo) |
 
 ## Resumo executivo
@@ -20,7 +20,7 @@ As fases 00, 00-A e 01 registraram os requisitos, o acompanhamento e a visão de
 
 O backlog definitivo entrou na `main` pelo [PR #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) após os PRs intermediários #5 e #7 da cadeia documental e de ambiente. Os PRs #12, #10, #13 e #15 tiveram destinos intermediários. O [PR #17](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/17) integrou `f4e29ff` à branch da 07.01 em `a4973c0`. O [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) integrou essa branch à `main` em `8ed18d1`, já com a 07.02. [Acompanhamento das entregas](#acompanhamento-das-entregas)
 
-A Fase 06 verificou a toolchain UCRT64, os presets CMake/Ninja e o vínculo estático da raylib 6.2. A 07.01 abriu a janela gráfica. A 07.02 separou entrada, passos de diagnóstico e desenho. A [07.03](docs/backlog/07.md#0703) acrescentou menu e instruções. Das sete tarefas do marco, seis têm entrega técnica e cinco estão na `main`. A equipe ainda precisa registrar as revisões independentes e as validações funcionais.
+A Fase 06 verificou a toolchain UCRT64, os presets CMake/Ninja e o vínculo estático da raylib 6.2. A 07.01 abriu a janela gráfica. A 07.02 separou entrada, passos de diagnóstico e desenho. A [07.03](docs/backlog/07.md#0703) acrescentou menu e instruções. Seis das sete tarefas do marco têm entrega técnica integrada à `main`. A 07.04 registra a reprodução em Linux e aguarda o checkout limpo em Windows. Revisões independentes e validações funcionais da equipe permanecem pendentes.
 
 ## Indicadores de progresso
 
@@ -45,11 +45,11 @@ A Fase 06 verificou a toolchain UCRT64, os presets CMake/Ninja e o vínculo est�
 
 | Estado | Total | Documentação (00 a 05) | Desenvolvimento e entrega (06 a 12) |
 | --- | ---: | ---: | ---: |
-| ⚪ PENDENTE | 47 | 0 | 47 |
+| ⚪ PENDENTE | 46 | 0 | 46 |
 | 🔵 EM ANDAMENTO | 0 | 0 | 0 |
 | 🟠 AGUARDANDO REVISÃO | 11 | 5 | 6 |
 | 🟡 AGUARDANDO VALIDAÇÃO | 0 | 0 | 0 |
-| 🔴 BLOQUEADO | 0 | 0 | 0 |
+| 🔴 BLOQUEADO | 1 | 0 | 1 |
 | 🟢 CONCLUÍDO | 3 | 3 | 0 |
 | **Total planejado** | **61** | **8** | **53** |
 
@@ -101,7 +101,8 @@ A entrega acadêmica DA-01 está pendente. [Catálogo acadêmico](docs/REQUISITO
 | [06.03 — Integração da raylib no build](docs/backlog/06.md#0603) | 🟠 AGUARDANDO REVISÃO | Concluída · raylib 6.2 estática com prova sem janela e core isolado | Pendente | Pendente | [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) em `8ed18d1` após [PR #13](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/13) |
 | [07.01 — Janela e ciclo de vida](docs/backlog/07.md#0701) | 🟠 AGUARDANDO REVISÃO | Concluída · Abertura, resposta a comandos do Windows e saída verificadas | Pendente | Pendente | [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) em `8ed18d1` após [PR #15](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/15) |
 | [07.02 — Loop principal e agendamento de passos](docs/backlog/07.md#0702) | 🟠 AGUARDANDO REVISÃO | Concluída · Ordem, tempo, entrada, foco e encerramento verificados | Pendente | Pendente | [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18) em `8ed18d1` após [PR #17](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/17) |
-| [07.03 — Menu inicial](docs/backlog/07.md#0703) | 🟠 AGUARDANDO REVISÃO | Concluída · Navegação, instruções e saída verificadas | Pendente | Pendente | Local · [Issue #19](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/19) |
+| [07.03 — Menu inicial](docs/backlog/07.md#0703) | 🟠 AGUARDANDO REVISÃO | Concluída · Navegação, instruções e saída verificadas | Pendente | Aceite da equipe pendente | [PR #20](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/20) em `2066005` |
+| [07.04 — Aceite em checkout limpo](docs/backlog/07.md#0704) | 🔴 BLOQUEADO | Roteiro documentado e verificação Linux com CTest 6/6 nos dois presets | Pendente · A definir | Nove verificações do menu em Linux aprovadas por Guilherme. Aceite em clone Windows pendente | Pendente · [Issue #21](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/21) |
 
 ## Últimas alterações
 
@@ -122,11 +123,11 @@ Entregas anteriores permanecem no histórico do Git.
 - **Esclarecimentos acadêmicos.** Confirmar expectativa de RNF03, o que diferenciaria RF39 de RF02 e as condições de entrega acadêmica. O design já planeja três inimigos comuns mais o chefe e aprimoramentos tanto na subida de nível quanto nos baús. [Análise](docs/ANALISE_REQUISITOS.md#ambiguidades-inconsistências-e-lacunas)
 - **Ambiente Windows.** GCC/G++, CMake, Ninja e CTest de UCRT64 estão disponíveis no ambiente verificado. Cada integrante deve validar ferramentas, permissões e acesso em sua máquina. O ambiente da apresentação também está pendente. [Diagnóstico da 06.01](docs/TECNOLOGIAS.md#diagnóstico-da-0601)
 - **Revisão e validação humanas.** A equipe ainda deve revisar e validar as onze entregas em revisão. A verificação da versão mínima de GCC segue no checklist da 02.02. [Acompanhamento das entregas](#acompanhamento-das-entregas) · [PR #2](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/2)
-- **Integração.** A versão local da 07.03 aguarda autorização para publicação. Os merges anteriores comprovam a integração. Ainda faltam os pareceres e resultados funcionais da equipe.
+- **Aceite da 07.04.** Falta executar o roteiro em Windows/UCRT64, em clone separado com espaços e acentos no caminho, e registrar o aceite, a revisão independente e a integração do registro. [Roteiro](docs/TECNOLOGIAS.md#aceite-em-checkout-limpo-da-0704)
 
 ## Continuidade do desenvolvimento
 
-1. **Ponto de retomada.** Avaliar a [07.03](docs/backlog/07.md#0703) em `feature/07.03-menu-inicial`. Publicar somente com autorização, obter revisão independente e validação funcional e confirmar a integração. Para a 07.04, confirmar autorização, reserva e revisão acessível com o menu. [AGENTS.md](AGENTS.md#dependências-técnicas-e-revisões-humanas)
+1. **Ponto de retomada.** Reproduzir a revisão `2066005` em checkout limpo no Windows. Registrar responsável, ambiente e resultados na [07.04](docs/backlog/07.md#0704) e acompanhar a revisão pela [Issue #21](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/21).
 2. **Consulta inicial.** Usar o protocolo do [AGENTS.md](AGENTS.md#1-iniciar-ou-retomar), o [índice do backlog](BACKLOG.md#índice-por-macrofase) e as fontes vinculadas à ficha. Verificar a ocupação compartilhada e a dependência real antes de editar.
-3. **Marco para a equipe.** A passagem aos colegas ocorre após [07.04](docs/backlog/07.md#0704). As frentes de regras, apresentação e dados ou qualidade seguem os contratos e as dependências descritos no [planejamento de colaboração](BACKLOG.md#trabalho-em-paralelo).
+3. **Marco para a equipe.** Após o aceite, a revisão e a integração da [07.04](docs/backlog/07.md#0704), confirmar a liberação e a reserva da [08.01](docs/backlog/08.md#0801). As demais frentes seguem o [planejamento de colaboração](BACKLOG.md#trabalho-em-paralelo).
 4. **Diretrizes e validações pendentes.** Preservar a fantasia gótica original, a arena, a escolha dos adicionais RF35/RF38 e a arquitetura com simulação separada. Reproduzir o build e o CTest nas demais máquinas e medir o desempenho e a curva de jogo nos cenários planejados. [Tecnologias](docs/TECNOLOGIAS.md#build-inicial-da-0602) · [Testes](docs/ARQUITETURA.md#7-estratégia-de-testes)
