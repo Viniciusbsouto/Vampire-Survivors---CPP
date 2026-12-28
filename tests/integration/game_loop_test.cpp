@@ -36,12 +36,12 @@ struct ScriptedWindow {
         return frame.input;
     }
 
-    void drawFrame() const { trace += "D "; }
+    void drawFrame(const ossario::presentation::MenuView&) const { trace += "D "; }
 };
 
 constexpr FrameInput focused{.focused = true};
-constexpr FrameInput escape{.focused = true, .pauseRequests = 1};
-constexpr Frame closeFrame{1s, {.closeRequested = true, .focused = true, .pauseRequests = 1}};
+constexpr FrameInput escape{.focused = true, .actions = {ossario::presentation::Action::back}, .count = 1};
+constexpr Frame closeFrame{1s, {.closeRequested = true, .focused = true, .actions = {ossario::presentation::Action::back}, .count = 1}};
 
 bool checkLoop(std::span<const Frame> script, const std::string& expectedTrace,
                const std::vector<std::uint64_t>& expectedRequests, std::uint64_t limitedFrames) {

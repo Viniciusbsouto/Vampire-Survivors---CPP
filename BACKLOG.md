@@ -207,13 +207,13 @@ Por solicitação do responsável pelo projeto, as atividades documentais origin
 - **Responsáveis:** Implementação, revisão técnica e validação funcional a definir.
 - **Status:** 🟠 AGUARDANDO REVISÃO.
 - **Critérios de conclusão:** Fichas com limites, dependências, requisitos e aceites verificáveis. Marco mínimo delimitado, matriz acadêmica completa e fluxo de seleção e manutenção verificável.
-- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. O [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) foi integrado a `docs/04-agents-definitivo` em `7545b60`. O [PR complementar #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) propõe para a `main` somente o commit original da Fase 05. Revisão humana, validação funcional e integração na `main` pendentes.
+- **Entrega técnica:** Concluída no plano documental. Cadernos por macrofase, grafo de dependências, cobertura acadêmica e dez cenários de continuidade conferidos. O [PR #5](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/5) foi integrado a `docs/04-agents-definitivo` em `7545b60`. O [PR complementar #9](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/9) integrou a Fase 05 à `main` em `163d16e`. Revisão independente e validação funcional pendentes.
 
 ## Fase 06
 
 **Inicialização técnica** · 🟠 AGUARDANDO REVISÃO
 
-Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 identificadas, executável e testes iniciais compilados e revisão da integração da raylib registrada.
+Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 identificadas, executável e testes iniciais compilados e raylib vinculada. As três entregas chegaram à `main` pelo [PR #18](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/pull/18). Revisão independente e validação funcional pendentes.
 
 [Consultar as 3 tarefas da Fase 06](docs/backlog/06.md).
 
@@ -221,7 +221,7 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 
 **Base executável e marco colaborativo** · 🔵 EM ANDAMENTO
 
-Entregar uma aplicação gráfica mínima que a equipe possa reproduzir. A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) aguardam revisão. Faltam o menu e a demonstração em checkout limpo conforme 07.04.
+A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) estão na `main` em `8ed18d1`. O [menu](docs/backlog/07.md#0703) tem entrega técnica local, com evidência parcial de RF01. As três tarefas aguardam revisão independente e validação funcional. A [07.04](docs/backlog/07.md#0704) permanece pendente.
 
 [Consultar as 4 tarefas da Fase 07](docs/backlog/07.md).
 
@@ -267,7 +267,7 @@ Consolidar evidências, ajustar a experiência e preparar demonstração e distr
 
 ## Base inicial para desenvolvimento colaborativo
 
-**Marco pendente.** A menor sequência para o responsável pela inicialização é:
+**Marco pendente.** São seis entregas técnicas, cinco delas na `main` e nenhuma das sete com todos os marcos comprovados. A sequência para a equipe segue abaixo.
 
 | ID | Resultado necessário |
 | --- | --- |
@@ -279,7 +279,7 @@ Consolidar evidências, ajustar a experiência e preparar demonstração e distr
 | [07.03](docs/backlog/07.md#0703) | Menu gráfico simples, navegação por teclado, instruções e saída. |
 | [07.04](docs/backlog/07.md#0704) | Build, teste e execução confirmados em checkout limpo, com revisão, validação e referência para os colegas. |
 
-A base é disponibilizada pela revisão integrada e acessível à equipe. O aceite de [07.04](docs/backlog/07.md#0704) cobre a reprodução do fluxo por outra sessão. Jogo e ranking ainda terão entradas identificadas como indisponíveis. Sessão de gameplay, conteúdo final, áudio funcional e SQLite começam após o marco. Assim, o executável inicial oferece uma superfície comum sem exigir a implementação de regras antes da divisão do trabalho.
+A base é disponibilizada pela revisão integrada e acessível à equipe. O aceite de [07.04](docs/backlog/07.md#0704) cobre a reprodução do fluxo por outra sessão. Iniciar Jogo e Ranking estão identificados como indisponíveis na 07.03. Sessão de gameplay, conteúdo final, áudio funcional e SQLite começam após o marco. Assim, o executável inicial oferece uma superfície comum sem exigir a implementação de regras antes da divisão do trabalho.
 
 ## Trabalho em paralelo
 

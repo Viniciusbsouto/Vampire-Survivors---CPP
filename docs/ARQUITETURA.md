@@ -115,13 +115,21 @@ A aplicação possui uma tentativa por vez. Configuração de regra e catálogo 
 
 O [ponto de entrada](../src/application/main.cpp) cria a janela, verifica a abertura e fornece o relógio monotônico `std::chrono::steady_clock` e um passo de diagnóstico ao [coordenador](../src/application/game_loop.hpp). Os objetos pertencem ao escopo da chamada. A janela é emprestada ao loop e libera o contexto por RAII após o retorno.
 
-1. `Window::readInput` entrega um `FrameInput` por valor. O pedido de saída prevalece sobre teclado e tempo. Sem ele, a apresentação consulta o foco e a minimização. Com foco, esvazia a fila de teclas uma vez, contando toques em Escape mesmo quando a soltura chega no mesmo quadro. A 07.03 deverá traduzir a navegação nessa mesma leitura.
+1. `Window::readInput` entrega um `FrameInput` por valor. O pedido de saída prevalece sobre teclado e tempo. Com foco e sem minimização, a apresentação esvazia a fila uma vez, preservando a ordem de cada toque mesmo quando a soltura chega no mesmo quadro.
 2. `runLoop` mede o intervalo real entre amostras. O tempo de quadro fica disponível para a futura interface. Apenas o [acumulador](../src/application/fixed_step.hpp) converte o intervalo elegível em passos. A duração inteira `Step` usa a razão 1/60 s. A unidade comum com nanossegundos preserva frações entre quadros sem arredondar a duração de cada passo.
 3. A recuperação aceita até 100 ms por quadro, ou seis passos, e preserva a fração anterior. Esse limite inicial permite absorver interrupções curtas e limita o trabalho antes do próximo desenho. O excedente é descartado e cada quadro limitado entra no diagnóstico. O valor pode ser revisto após medições.
-4. O primeiro passo devido recebe a quantidade de toques pendentes e zera a contagem. Sem passo, ela passa ao quadro seguinte. Ao observar perda de foco ou minimização, o loop limpa pendências e frações. O primeiro quadro de volta ignora o intervalo fora de foco. Isso se aplica ao passo de teste. A retomada de uma partida dependerá de ação explícita na futura sessão.
+4. O primeiro passo devido recebe a quantidade de toques em Escape que a interface não consumiu e zera a contagem. Sem passo, ela passa ao quadro seguinte. Ao observar perda de foco ou minimização, o loop limpa pendências e frações. O primeiro quadro de volta ignora o intervalo fora de foco. Isso se aplica ao passo de teste. A retomada de uma partida dependerá de ação explícita na futura sessão.
 5. `Window::drawFrame` desenha uma vez depois dos passos, inclusive quando nenhum é devido. Não recebe estado mutável da aplicação. A raylib apresenta o quadro, aplica o alvo de 60 FPS e processa eventos para a próxima leitura. O backend pode aguardar eventos ao minimizar. O fechamento observado na leitura seguinte retorna sem novo passo ou desenho.
 
 O passo de teste conta execuções e solicitações de pausa. Ainda não há tela de pausa, animação de interface, sessão nem tempo ativo. A [08.01](backlog/08.md#0801) fará a integração com o relógio da partida e a interrupção de lotes por transições. [Verificações da 07.02](TECNOLOGIAS.md#loop-e-validação-da-0702)
+
+### Menu da 07.03
+
+A [janela](../src/presentation/window.cpp) traduz ↑, ↓, Enter (inclusive numérico) e Escape para [ações discretas](../src/presentation/public/ossario/presentation/menu.hpp). O lote tem espaço para os 16 toques da fila padrão da raylib fixada. Sem foco, a seleção é mantida e a interface ignora comandos.
+
+Com foco, [`updateMenu`](../src/application/menu.hpp) percorre o lote uma vez antes dos passos. Assim, a navegação responde inclusive sem passo devido e não se repete durante a recuperação de atraso. A seleção começa em Iniciar Jogo e circula nos dois sentidos. Enter em Iniciar Jogo ou Ranking mostra um aviso. Escape dispensa o aviso ou retorna das instruções à seleção anterior. Na raiz, Escape continua disponível apenas para o diagnóstico da 07.02. Sair interrompe o lote e o loop antes de nova atualização ou desenho.
+
+A aplicação possui o estado `MenuView` e o empresta como leitura para [desenho](../src/presentation/menu_draw.cpp). A apresentação centraliza a composição de 1280 × 720 com escala uniforme e margens. O [cenário](../src/presentation/landscape.cpp) usa primitivas em uma grade de 320 × 180. O título tem letras próprias e os demais textos usam a fonte interna. Essa solução provisória dispensa arquivos externos e permite substituir a arte sem mudar as transições. [Verificação do menu](TECNOLOGIAS.md#menu-e-validação-da-0703)
 
 ### Fluxo principal de execução
 
