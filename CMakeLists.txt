@@ -45,7 +45,16 @@ if(BUILD_TESTING)
     )
     add_test(NAME presentation.window_lifecycle COMMAND ossario_window_lifecycle_test)
 
-    list(APPEND project_targets ossario_build_info_test ossario_raylib_link_test ossario_window_lifecycle_test)
+    add_executable(ossario_fixed_step_test tests/unit/fixed_step_test.cpp)
+    target_include_directories(ossario_fixed_step_test PRIVATE src/application)
+    add_test(NAME application.fixed_step COMMAND ossario_fixed_step_test)
+
+    add_executable(ossario_game_loop_test tests/integration/game_loop_test.cpp)
+    target_include_directories(ossario_game_loop_test PRIVATE src/application src/presentation/public)
+    add_test(NAME application.game_loop COMMAND ossario_game_loop_test)
+
+    list(APPEND project_targets ossario_build_info_test ossario_raylib_link_test
+        ossario_window_lifecycle_test ossario_fixed_step_test ossario_game_loop_test)
 endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
