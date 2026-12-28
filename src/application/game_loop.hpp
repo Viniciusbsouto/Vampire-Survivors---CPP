@@ -2,6 +2,7 @@
 #define OSSARIO_APPLICATION_GAME_LOOP_HPP
 
 #include "fixed_step.hpp"
+#include "menu.hpp"
 
 #include <chrono>
 #include <cstdint>
@@ -16,6 +17,7 @@ struct LoopDiagnostics {
 
 [[nodiscard]] LoopDiagnostics runLoop(auto& window, auto now, auto&& updateStep) {
     LoopDiagnostics diagnostics;
+    presentation::MenuView menu;
     FixedStepAccumulator accumulator;
     std::uint64_t pendingPauses{};
     auto previous = now();
@@ -32,7 +34,11 @@ struct LoopDiagnostics {
         previous = current;
 
         if (input.focused) {
-            pendingPauses += input.pauseRequests;
+            const auto result = updateMenu(menu, input.pressed());
+            if (result.quit) {
+                return diagnostics;
+            }
+            pendingPauses += result.unhandledEscapes;
             // Do not recover time spent outside the window on the first frame back.
             const auto elapsed = wasFocused ? frameTime : std::chrono::nanoseconds::zero();
             const auto batch = accumulator.advance(elapsed);
@@ -46,7 +52,7 @@ struct LoopDiagnostics {
         }
         wasFocused = input.focused;
 
-        window.drawFrame();
+        window.drawFrame(menu);
         ++diagnostics.frames;
     }
 }

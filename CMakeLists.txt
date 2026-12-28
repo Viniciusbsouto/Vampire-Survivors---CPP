@@ -18,7 +18,8 @@ target_include_directories(ossario_core PUBLIC src/core/public)
 target_compile_features(ossario_core PUBLIC cxx_std_20)
 
 set(window_source src/presentation/window.cpp)
-add_library(ossario_presentation STATIC ${window_source})
+add_library(ossario_presentation STATIC ${window_source}
+    src/presentation/landscape.cpp src/presentation/menu_draw.cpp)
 target_include_directories(ossario_presentation PUBLIC src/presentation/public)
 target_link_libraries(ossario_presentation PRIVATE raylib)
 
@@ -53,7 +54,11 @@ if(BUILD_TESTING)
     target_include_directories(ossario_game_loop_test PRIVATE src/application src/presentation/public)
     add_test(NAME application.game_loop COMMAND ossario_game_loop_test)
 
-    list(APPEND project_targets ossario_build_info_test ossario_raylib_link_test
+    add_executable(ossario_menu_test tests/integration/menu_test.cpp)
+    target_include_directories(ossario_menu_test PRIVATE src/application src/presentation/public)
+    add_test(NAME application.menu COMMAND ossario_menu_test)
+
+    list(APPEND project_targets ossario_menu_test ossario_build_info_test ossario_raylib_link_test
         ossario_window_lifecycle_test ossario_fixed_step_test ossario_game_loop_test)
 endif()
 

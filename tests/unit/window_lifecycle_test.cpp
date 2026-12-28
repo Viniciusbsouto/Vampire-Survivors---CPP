@@ -2,9 +2,14 @@
 
 #include <raylib.h>
 
+#include <algorithm>
 #include <cstdlib>
 #include <iostream>
 #include <span>
+
+namespace ossario::presentation {
+void drawMenu(const MenuView&) noexcept {}
+}
 
 namespace {
 
@@ -32,7 +37,7 @@ bool handlesFailedInitialization() {
         if (window.isReady() || !window.shouldClose() || !window.readInput().closeRequested) {
             return false;
         }
-        window.drawFrame();
+        window.drawFrame({});
     }
     return calls.opens == 1 && calls.closes == 0 && calls.frames == 0;
 }
@@ -44,7 +49,7 @@ bool releasesOwnedContextOnce() {
         if (!owner.isReady() || owner.shouldClose()) {
             return false;
         }
-        owner.drawFrame();
+        owner.drawFrame({});
         {
             const ossario::presentation::Window duplicate;
             if (duplicate.isReady() || !duplicate.shouldClose()) {
@@ -63,13 +68,16 @@ bool releasesOwnedContextOnce() {
 }
 
 bool translatesFrameInput() {
-    static constexpr int keys[]{KEY_ESCAPE, KEY_ENTER, KEY_ESCAPE};
+    using ossario::presentation::Action;
+    static constexpr int keys[]{KEY_ESCAPE, KEY_ENTER, KEY_ESCAPE, KEY_DOWN, KEY_A, KEY_UP, KEY_KP_ENTER};
+    constexpr Action expected[]{Action::back, Action::confirm, Action::back,
+                                Action::down, Action::up, Action::confirm};
     calls = {.initSucceeds = true, .focused = true, .keys = keys};
     const ossario::presentation::Window window;
     const auto input = window.readInput();
-    if (input.closeRequested || !input.focused || input.pauseRequests != 2 ||
-        calls.exitKey != KEY_NULL || calls.targetFps != 60 || calls.keyReads != 4 ||
-        window.readInput().pauseRequests != 0) {
+    if (input.closeRequested || !input.focused || !std::ranges::equal(input.pressed(), expected) ||
+        calls.exitKey != KEY_NULL || calls.targetFps != 60 || calls.keyReads != 8 ||
+        !window.readInput().pressed().empty()) {
         return false;
     }
     calls.minimized = true;
@@ -79,8 +87,8 @@ bool translatesFrameInput() {
     const auto unfocused = window.readInput();
     calls.focused = true;
     calls.closeRequested = true;
-    return !minimized.focused && !minimized.pauseRequests && !unfocused.focused &&
-           !unfocused.pauseRequests && window.readInput().closeRequested && calls.keyReads == 5;
+    return !minimized.focused && minimized.pressed().empty() && !unfocused.focused &&
+           unfocused.pressed().empty() && window.readInput().closeRequested && calls.keyReads == 9;
 }
 
 }
