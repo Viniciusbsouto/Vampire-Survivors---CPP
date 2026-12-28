@@ -4,9 +4,9 @@ Projeto da disciplina **Paradigmas da Programação**, semestre **2026.2**. O ob
 
 ## Estado do projeto
 
-O projeto está na inicialização técnica. A revisão da [tarefa 06.02](docs/backlog/06.md#0602) fornece um executável de diagnóstico em console e o primeiro teste pelo CTest. O [STATUS.md](STATUS.md) acompanha as entregas e o estado de integração de cada uma.
+O projeto está na Fase 07. A revisão da [tarefa 07.01](docs/backlog/07.md#0701) abre a primeira janela gráfica de Vigília do Ossário. O [STATUS.md](STATUS.md) acompanha as entregas e o estado de integração de cada uma.
 
-Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell) e siga os [comandos de build, execução e testes](docs/TECNOLOGIAS.md#build-inicial-da-0602).
+Para compilar no Windows, prepare a [sessão PowerShell com UCRT64](docs/TECNOLOGIAS.md#preparo-do-ambiente-windows-em-powershell) e siga os [comandos de build, execução e validação da janela](docs/TECNOLOGIAS.md#janela-e-validação-da-0701).
 
 ## Documentação
 

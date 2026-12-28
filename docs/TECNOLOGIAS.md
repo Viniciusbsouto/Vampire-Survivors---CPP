@@ -215,7 +215,7 @@ A verificação ainda precisa ser repetida nas outras duas máquinas e no ambien
 
 ### Build inicial da 06.02
 
-Use uma revisão que contenha a [06.02](backlog/06.md#0602), na raiz do repositório, na mesma sessão PowerShell em que o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell) foi conferido. A 06.02 declarou CMake 3.21 pelo esquema 3 dos presets. A [06.03](#integração-da-raylib-na-0603) elevou o mínimo a 3.22 para compilar a raylib. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. [Presets](https://cmake.org/cmake/help/v3.22/manual/cmake-presets.7.html)
+Este registro descreve o diagnóstico das revisões 06.02 e 06.03. Para a revisão que inclui a 07.01, consulte a [execução da janela](#janela-e-validação-da-0701). Na raiz do repositório, use a sessão PowerShell com o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell). A 06.02 declarou CMake 3.21 pelo esquema 3 dos presets. A [06.03](#integração-da-raylib-na-0603) elevou o mínimo a 3.22 para compilar a raylib. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. [Presets](https://cmake.org/cmake/help/v3.22/manual/cmake-presets.7.html)
 
 ```powershell
 cmake --preset debug
@@ -246,7 +246,7 @@ O alvo `raylib` é estático e usa o backend `Desktop` com GLFW embutido em Win3
 
 A raylib usa licença zlib. Preserve os avisos das dependências em distribuições de fontes e consulte os avisos de GLFW, miniaudio e outros componentes embutidos ao preparar o pacote final. [Licença da raylib](https://github.com/raysan5/raylib/blob/6.2/LICENSE) · [Licença do GLFW embutido](https://github.com/raysan5/raylib/blob/6.2/src/external/glfw/LICENSE.md) · [Aviso no miniaudio](https://github.com/raysan5/raylib/blob/6.2/src/external/miniaudio.h) · [DP-20](DECISOES_PENDENTES.md#dp-20)
 
-Use os [presets Debug e Release](#build-inicial-da-0602). O CTest deve aprovar `core.build_info` e `raylib.link` em ambos. A prova de ligação verifica a versão do cabeçalho e executa `GetColor` sobre um valor RGBA conhecido, sem janela, contexto gráfico ou dispositivo de áudio. O executável de diagnóstico e o teste de `core` continuam vinculados apenas a `ossario_core`. A configuração do build completo prepara a dependência, enquanto o alvo isolado do teste de core dispensa sua compilação e seu vínculo.
+Use os [presets Debug e Release](#build-inicial-da-0602). Na 06.03, o CTest deve aprovar `core.build_info` e `raylib.link` em ambos. A prova de ligação verifica a versão do cabeçalho e executa `GetColor` sobre um valor RGBA conhecido, sem janela, contexto gráfico ou dispositivo de áudio. A configuração do build completo prepara a dependência, enquanto o alvo isolado do teste de core dispensa sua compilação e seu vínculo.
 
 ```powershell
 ctest --preset debug -V -R '^raylib\.link$'
@@ -254,4 +254,28 @@ cmake --build --preset debug --target ossario_build_info_test
 ctest --preset debug -R '^core\.build_info$'
 ```
 
-Se a configuração encontrar um compilador fora de UCRT64 ou falhar no vínculo, confira `Get-Command` e o `CMakeCache.txt`, ajuste a sessão e use um diretório de build novo. Se o acesso HTTPS falhar, confira rede, proxy e certificados ou use a cópia previamente verificada. O funcionamento de janela e driver gráfico será validado em [07.01](backlog/07.md#0701).
+Se a configuração encontrar um compilador fora de UCRT64 ou falhar no vínculo, confira `Get-Command` e o `CMakeCache.txt`, ajuste a sessão e use um diretório de build novo. Se o acesso HTTPS falhar, confira rede, proxy e certificados ou use a cópia previamente verificada.
+
+### Janela e validação da 07.01
+
+Na revisão da [07.01](backlog/07.md#0701), use o PowerShell com UCRT64 e uma sessão interativa do Windows para executar o jogo. Uma configuração nova usa CMake 3.22 ou posterior e segue os [pré-requisitos da raylib](#integração-da-raylib-na-0603).
+
+```powershell
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+& .\build\debug\vigilia_do_ossario.exe
+$LASTEXITCODE
+
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+& .\build\release\vigilia_do_ossario.exe
+$LASTEXITCODE
+```
+
+Confira o título **Vigília do Ossário**, a área cliente solicitada de **1280 × 720** e o fundo provisório. Em telas menores, a área útil do monitor pode limitar as dimensões. Maximize ou redimensione e confira que a janela continua respondendo. Feche pelo botão X; repita com Alt+F4. Nas duas execuções, verifique saída `0`, mensagem `Window closed successfully` uma vez e ausência do processo. Escape mantém a janela aberta, pois será usado para pausa. A alternância para tela cheia e o layout 16:9 pertencem à evolução da interface. [DP-11](DECISOES_PENDENTES.md#dp-11) · [DP-12](DECISOES_PENDENTES.md#dp-12)
+
+O executável usa `ossario_presentation`, que possui o contexto da raylib. O ponto de entrada diagnostica falhas de abertura devolvidas por `InitWindow` e encerra com código diferente de zero. Falhas fatais de driver também podem ser diagnosticadas pela própria raylib. Janela pronta tem um único dono e é fechada na saída do escopo. O laço atual só apresenta o quadro e permite que o backend processe eventos.
+
+O CTest passou com `core.build_info`, `raylib.link` e `presentation.window_lifecycle` em Debug e Release. O último exercita abertura, falha, tentativa de posse duplicada e liberação da implementação com substitutos da API, sem vincular a raylib. A execução gráfica em Windows/UCRT64 confirmou título, dimensões, OpenGL, responsividade e liberação de texturas e shader. A captura e os logs locais estão em `build/0701-validacao/`, diretório ignorado. Falhas de abertura foram exercitadas com substituto, e a janela real foi validada em um único ambiente gráfico.
