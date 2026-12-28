@@ -192,7 +192,7 @@ Procedimento da [06.01](backlog/06.md#0601). Use a revisão de trabalho indicada
 
 4. Confirme arquitetura `X64`, GCC e G++ da mesma versão, pelo menos 16.1 conforme DP-04, e alvo `x86_64-w64-mingw32`. Para GCC, G++, CMake, Ninja e CTest, a resolução deve apontar para o mesmo `ucrt64\bin`. O alvo do GCC também aparece em outros ambientes MinGW. Use a origem do executável e o pacote `mingw-w64-ucrt-x86_64-*` para distinguir UCRT64 de MINGW64. Se uma ferramenta apontar para Git, OSGeo4W ou outro ambiente, corrija a precedência da sessão. Confira também se `CC`, `CXX` ou variáveis `CMAKE_*` alteram a configuração pretendida antes de configurar um build. [Ambientes MSYS2](https://www.msys2.org/docs/environments/)
 
-Com a sessão preparada, siga o [build inicial da 06.02](#build-inicial-da-0602). A raylib e o SQLite serão obtidos pelo build nas tarefas [06.03](backlog/06.md#0603) e [11.01](backlog/11.md#1101), respectivamente.
+Com a sessão preparada, siga os [comandos de build](#build-inicial-da-0602) e confira os [pré-requisitos da raylib](#integração-da-raylib-na-0603). O SQLite pertence à [11.01](backlog/11.md#1101).
 
 ### Diagnóstico da 06.01
 
@@ -215,7 +215,7 @@ A verificação ainda precisa ser repetida nas outras duas máquinas e no ambien
 
 ### Build inicial da 06.02
 
-Use uma revisão que contenha a [06.02](backlog/06.md#0602), na raiz do repositório, na mesma sessão PowerShell em que o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell) foi conferido. O build inicial declara CMake 3.21 como mínimo pelo esquema 3 dos presets. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. A versão mínima declarada não foi executada. [Presets](https://cmake.org/cmake/help/v3.21/manual/cmake-presets.7.html)
+Use uma revisão que contenha a [06.02](backlog/06.md#0602), na raiz do repositório, na mesma sessão PowerShell em que o [preparo UCRT64](#preparo-do-ambiente-windows-em-powershell) foi conferido. A 06.02 declarou CMake 3.21 pelo esquema 3 dos presets. A [06.03](#integração-da-raylib-na-0603) elevou o mínimo a 3.22 para compilar a raylib. O conjunto verificado foi GCC/G++ 16.2.0, CMake/CTest 4.5.2 e Ninja 1.13.2, todos da mesma instalação UCRT64 x64. [Presets](https://cmake.org/cmake/help/v3.22/manual/cmake-presets.7.html)
 
 ```powershell
 cmake --preset debug
@@ -235,3 +235,23 @@ O diagnóstico deve exibir `C++ standard macro: 202002` e `Pointer width: 64 bit
 Os presets compartilham Ninja, seleção de `gcc` e `g++` pela sessão e descoberta obrigatória de testes. Debug e Release usam diretórios e caches próprios em `build/`. O CMake detecta compiladores C e C++, usa C++20 ISO nos alvos atuais e aplica avisos do GCC aos alvos do projeto. `ossario_core` fornece o diagnóstico por valor. `vigilia_do_ossario` imprime esse diagnóstico e `ossario_build_info_test` verifica os dados diretamente, sem depender do executável da aplicação. Os dois executáveis dependem de `ossario_core`. O teste é habilitado pelo `BUILD_TESTING` e usa códigos de saída que funcionam também em Release. [CTest](https://cmake.org/cmake/help/v3.21/module/CTest.html)
 
 Mantenha artefatos em `build/`, ajustes pessoais em `CMakeUserPresets.json` e dados locais em `data/` caso precise desses diretórios. Esses caminhos estão no `.gitignore`. A execução de desenvolvimento usa as DLLs resolvidas pela sessão UCRT64. A distribuição final permanece em [DP-20](DECISOES_PENDENTES.md#dp-20).
+
+### Integração da raylib na 06.03
+
+A [06.03](backlog/06.md#0603) fixa a release oficial **raylib 6.2** (`6.2.0` nos componentes da versão), commit `02566453880e06bec97f5b8160fa6fe1e98397ca`. O projeto ainda não havia escolhido uma versão. Essa release usa CMake 3.22 como mínimo, adotado no projeto e nos presets. A compatibilidade foi conferida em Windows x64 com o conjunto UCRT64 listado acima. O CMake 3.22, como versão exata, e o ambiente dos demais integrantes ainda precisam de verificação prática. [Release 6.2](https://github.com/raysan5/raylib/releases/tag/6.2) · [CMake da release](https://github.com/raysan5/raylib/blob/02566453880e06bec97f5b8160fa6fe1e98397ca/CMakeLists.txt)
+
+O [módulo de build](../cmake/raylib/CMakeLists.txt) usa `FetchContent` com o arquivo oficial do commit e verifica o SHA-256 `46d2b8ab1960480d197d84e6d01620c1d920603c2970169c8964d5e6f7a1085a`. Os presets baixam as fontes para `build/<configuração>/_deps/`. Uma pasta de build nova precisa de HTTPS para `github.com` e seu redirecionamento para `codeload.github.com`, ou de fontes previamente verificadas. Sem rede, reutilize a pasta de build já populada. Para uma pasta nova, compare o SHA-256 do arquivo oficial antes de extrair e apontar `FETCHCONTENT_SOURCE_DIR_RAYLIB` para as fontes em um preset local. Essa opção substitui a aquisição automática e exige essa comparação manual. Se o hash divergir, confira a URL e obtenha o arquivo oficial novamente antes de configurar. [FetchContent](https://cmake.org/cmake/help/v3.22/module/FetchContent.html)
+
+O alvo `raylib` é estático e usa o backend `Desktop` com GLFW embutido em Win32 e OpenGL 3.3. A compilação inclui o módulo de áudio miniaudio da release. `BUILD_EXAMPLES` e o uso de GLFW externo estão desativados. As bibliotecas de sistema da linha de vínculo incluem `opengl32`, `glu32`, `winmm` e as importações Win32 fornecidas pelo MinGW-w64. Os pacotes da [06.01](#preparo-do-ambiente-windows-em-powershell) são suficientes para o build verificado. [Opções da raylib 6.2](https://github.com/raysan5/raylib/blob/6.2/CMakeOptions.txt) · [Configuração Desktop](https://github.com/raysan5/raylib/blob/6.2/cmake/LibraryConfigurations.cmake)
+
+A raylib usa licença zlib. Preserve os avisos das dependências em distribuições de fontes e consulte os avisos de GLFW, miniaudio e outros componentes embutidos ao preparar o pacote final. [Licença da raylib](https://github.com/raysan5/raylib/blob/6.2/LICENSE) · [Licença do GLFW embutido](https://github.com/raysan5/raylib/blob/6.2/src/external/glfw/LICENSE.md) · [Aviso no miniaudio](https://github.com/raysan5/raylib/blob/6.2/src/external/miniaudio.h) · [DP-20](DECISOES_PENDENTES.md#dp-20)
+
+Use os [presets Debug e Release](#build-inicial-da-0602). O CTest deve aprovar `core.build_info` e `raylib.link` em ambos. A prova de ligação verifica a versão do cabeçalho e executa `GetColor` sobre um valor RGBA conhecido, sem janela, contexto gráfico ou dispositivo de áudio. O executável de diagnóstico e o teste de `core` continuam vinculados apenas a `ossario_core`. A configuração do build completo prepara a dependência, enquanto o alvo isolado do teste de core dispensa sua compilação e seu vínculo.
+
+```powershell
+ctest --preset debug -V -R '^raylib\.link$'
+cmake --build --preset debug --target ossario_build_info_test
+ctest --preset debug -R '^core\.build_info$'
+```
+
+Se a configuração encontrar um compilador fora de UCRT64 ou falhar no vínculo, confira `Get-Command` e o `CMakeCache.txt`, ajuste a sessão e use um diretório de build novo. Se o acesso HTTPS falhar, confira rede, proxy e certificados ou use a cópia previamente verificada. O funcionamento de janela e driver gráfico será validado em [07.01](backlog/07.md#0701).
