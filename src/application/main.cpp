@@ -9,7 +9,7 @@
 int main() {
     const ossario::presentation::Window window;
     if (!window.isReady()) {
-        std::cerr << "Vigilia do Ossario: falha ao inicializar a janela grafica.\n";
+        std::cerr << "Vampire Survivors: falha ao inicializar a janela grafica.\n";
         return EXIT_FAILURE;
     }
 

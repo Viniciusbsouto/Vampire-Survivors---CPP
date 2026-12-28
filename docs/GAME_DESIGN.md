@@ -1,10 +1,10 @@
-# Game Design — Vigília do Ossário
+# Game Design — Vampire Survivors
 
 [Início](../README.md) · [Status](../STATUS.md) · [Requisitos acadêmicos](REQUISITOS.md) · [Decisões](DECISOES_PENDENTES.md)
 
 ## 1. Visão geral
 
-**Vigília do Ossário** é um jogo 2D de ação roguelike e sobrevivência em hordas. Em um ossário cercado por ruínas góticas, o jogador escolhe um vigia, resiste à investida de monstros e derrota o vampiro que comanda o ataque. Vampire Survivors é a referência para combinação de movimento, ataques automáticos e escolhas de evolução em partida. Personagens, cenário, armas complementares e apresentação têm identidade própria.
+**Vampire Survivors** é um projeto acadêmico de ação roguelike 2D e sobrevivência em hordas. Em um ossário cercado por ruínas góticas, o jogador escolhe um vigia, resiste à investida de monstros e derrota o vampiro que comanda o ataque. O jogo comercial homônimo é a referência para a combinação de movimento, ataques automáticos e escolhas de evolução em partida. Personagens, cenário, armas complementares e apresentação têm identidade própria.
 
 O jogador deve sentir que escapou por escolher uma rota, ler uma ameaça ou combinar armas adequadas. O crescimento de poder é visível nas armas e nas possibilidades de posicionamento. O escopo mínimo é uma arena, dois personagens, quatro armas, três inimigos comuns, um chefe, progressão em partida, ranking e os adicionais RF35 e RF38. Novas arenas, inimigos especiais e evoluções por combinações são possibilidades futuras.
 

@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <span>
+#include <string_view>
 
 namespace ossario::presentation {
 void drawMenu(const MenuView&) noexcept {}
@@ -16,6 +17,7 @@ namespace {
 struct WindowCalls {
     bool initSucceeds{};
     bool ready{};
+    bool titleMatches{};
     bool closeRequested{};
     bool focused{};
     bool minimized{};
@@ -64,7 +66,7 @@ bool releasesOwnedContextOnce() {
             return false;
         }
     }
-    return calls.opens == 1 && calls.closes == 1 && calls.frames == 1 && !calls.ready;
+    return calls.opens == 1 && calls.titleMatches && calls.closes == 1 && calls.frames == 1 && !calls.ready;
 }
 
 bool translatesFrameInput() {
@@ -97,8 +99,9 @@ extern "C" {
 
 bool IsWindowReady() { return calls.ready; }
 
-void InitWindow(int, int, const char*) {
+void InitWindow(int, int, const char* title) {
     ++calls.opens;
+    calls.titleMatches = title != nullptr && std::string_view{title} == "Vampire Survivors";
     calls.ready = calls.initSucceeds;
 }
 
@@ -135,7 +138,7 @@ int main() {
         return EXIT_FAILURE;
     }
     if (!releasesOwnedContextOnce()) {
-        std::cerr << "Only the owning window must release the context, exactly once\n";
+        std::cerr << "Expected the public title and one release of the owned context\n";
         return EXIT_FAILURE;
     }
     if (!translatesFrameInput()) {

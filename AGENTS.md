@@ -1,6 +1,6 @@
 # Instruções para agentes
 
-Vigília do Ossário é um jogo acadêmico de sobrevivência 2D em C++20 para Windows, desenvolvido por três integrantes. Preserve a fantasia gótica, as mecânicas documentadas e a autoria do projeto. Use as fontes acadêmicas para distinguir exigências, sugestões e escolhas do grupo. Reaproveitar implementações anteriores exige avaliação e autorização específicas.
+Vampire Survivors é um jogo acadêmico de sobrevivência 2D em C++20 para Windows, desenvolvido por três integrantes. Preserve a fantasia gótica, as mecânicas documentadas e a autoria do projeto. Use as fontes acadêmicas para distinguir exigências, sugestões e escolhas do grupo. Reaproveitar implementações anteriores exige avaliação e autorização específicas.
 
 ## 1. Iniciar ou retomar
 

@@ -1,6 +1,6 @@
 # Backlog do projeto
 
-Fonte de seleção de tarefas de **Vigília do Ossário**. Consulte o [painel de progresso](STATUS.md) e siga o [AGENTS.md](AGENTS.md) para autorização, reserva, execução, revisão e aceite.
+Fonte de seleção de tarefas de **Vampire Survivors**. Consulte o [painel de progresso](STATUS.md) e siga o [AGENTS.md](AGENTS.md) para autorização, reserva, execução, revisão e aceite.
 
 [Seleção e registro](#seleção-e-registro-da-tarefa) · [Índice por macrofase](#índice-por-macrofase) · [Base para os colegas](#base-inicial-para-desenvolvimento-colaborativo) · [Trabalho em paralelo](#trabalho-em-paralelo) · [Rastreabilidade acadêmica](#rastreabilidade-acadêmica)
 
@@ -68,7 +68,7 @@ Fonte de seleção de tarefas de **Vigília do Ossário**. Consulte o [painel de
 - **Dependências:** [Fase 00-A](#fase-00-a).
 - **Status:** 🟢 CONCLUÍDO.
 - **Critérios de conclusão:** Visão, ciclo de partida e regras de jogabilidade documentados e conferidos com os requisitos. Dúvidas remanescentes registradas.
-- **Evidência:** [Game Design de Vigília do Ossário](docs/GAME_DESIGN.md), com regras e [matriz de rastreabilidade](docs/GAME_DESIGN.md#17-matriz-de-rastreabilidade).
+- **Evidência:** [Game Design de Vampire Survivors](docs/GAME_DESIGN.md), com regras e [matriz de rastreabilidade](docs/GAME_DESIGN.md#17-matriz-de-rastreabilidade).
 
 ## Fase 02
 
@@ -224,6 +224,14 @@ Validar a stack Windows e criar o build modular mínimo. Ferramentas UCRT64 iden
 A [janela](docs/backlog/07.md#0701) e o [loop](docs/backlog/07.md#0702) estão na `main` em `8ed18d1`. O [menu](docs/backlog/07.md#0703) tem entrega técnica local, com evidência parcial de RF01. As três tarefas aguardam revisão independente e validação funcional. A [07.04](docs/backlog/07.md#0704) permanece pendente.
 
 [Consultar as 4 tarefas da Fase 07](docs/backlog/07.md).
+
+### Manutenção do nome público
+
+[Issue #23](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/23) · 🟠 AGUARDANDO REVISÃO. Guilherme Ribeiro Liebig (`GuilhermeRLiebig`) iniciou a correção em 2026-12-28, na branch `fix/23-nome-publico` a partir de `origin/main` em `2066005`, com o menu da 07.03 integrado. A revisão técnica independente está **A definir**. A validação manual por Guilherme está registrada abaixo. A integração permanece pendente.
+
+O aceite desta manutenção exige **Vampire Survivors** na janela, no letreiro e na documentação pública atual, com a composição gótica e o comportamento do menu preservados. Em Linux/Docker, os builds Debug e Release passaram, com CTest 6/6 em ambos. Em Release, a janela X11 informou o título oficial, exibiu o letreiro completo em 1280 × 720 e 1280 × 501 e encerrou com código 0. Os logs e as capturas estão em `build/docker/` na cópia de trabalho da manutenção. O checkout Windows da 07.04 continua referenciado à revisão definida na Issue #21.
+
+Guilherme Ribeiro Liebig confirmou dez testes manuais nesta revisão: abertura do jogo, letreiro Vampire Survivors, título da janela, ausência de cortes ou sobreposições, preservação da identidade visual, navegação pelas setas e Enter, abertura das instruções, retorno com Esc, encerramento por Sair e encerramento pelo botão X. Todos passaram. Os resultados e as capturas são acompanhados na [Issue #23](https://github.com/Viniciusbsouto/Vampire-Survivors---CPP/issues/23).
 
 ## Fase 08
 
